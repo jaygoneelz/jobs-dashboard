@@ -247,6 +247,76 @@ def visa_filter_checks(browser, base):
 EXTRA.append(visa_filter_checks)
 
 
+def cv_switch_checks(browser, base):
+    errors = []
+    J = ROOT / 'samples' / 'cv_journalist.txt'
+    pg = page_for(browser, errors)
+    pg.goto(base + '#transferable', wait_until='networkidle')
+    pg.wait_for_selector('#jd-view #jobs .job')
+    pg.set_input_files('#jd-cv-file', str(J))
+    pg.wait_for_selector('#jd-view .fam .band')
+    pg.locator('#jd-view .fam button:has-text("Show openings")').first.click()
+    pg.select_option('#jd-view #f-strength', 'Strong')
+    pg.select_option('#jd-view #f-city', index=1)
+    city = pg.input_value('#jd-view #f-city')
+    pg.set_input_files('#jd-cv-file', str(CV))
+    pg.wait_for_timeout(800)
+    check(pg.input_value('#jd-view #f-family') == '' and pg.input_value('#jd-view #f-strength') == '',
+          'transferable: a new CV clears the previous CV\'s family and strength filters')
+    check(pg.input_value('#jd-view #f-city') == city, 'transferable: a new CV keeps preferences like city')
+    pg.click('#jd-view #reset')
+    check(pg.locator('#jd-view #jobs .job').count() > 0, 'transferable: openings show for the new CV')
+    pg.reload(wait_until='networkidle')
+    pg.wait_for_selector('#jd-view #jobs .job')
+    check(pg.input_value('#jd-view #f-family') == '', 'transferable: cleared filters stay cleared after reload')
+
+    pg.goto(base + '#scaleup', wait_until='networkidle')
+    pg.wait_for_selector('#jd-view #cards')
+    pg.set_input_files('#jd-cv-file', str(J))
+    pg.wait_for_timeout(800)
+    pg.click('#jd-view #toggle-filters')
+    pg.select_option('#jd-view select[data-f=family]', 'Legal, Risk & Compliance')
+    pg.select_option('#jd-view select[data-f=match]', 'strong')
+    pg.set_input_files('#jd-cv-file', str(CV))
+    pg.wait_for_timeout(800)
+    check(pg.input_value('#jd-view select[data-f=family]') == '' and pg.input_value('#jd-view select[data-f=match]') == 'good',
+          'scaleup: a new CV resets role type and match level')
+    check(pg.locator('#jd-view #cards .card').count() > 0, 'scaleup: roles show for the new CV')
+    pg.goto(base + '#transferable', wait_until='networkidle')
+    pg.wait_for_selector('#jd-view .fam .band')
+    pg.locator('#jd-view .fam button:has-text("Show openings")').first.click()
+    pg.select_option('#jd-view #f-strength', 'Strong')
+    pg.click('.switch [data-view=eu]')
+    pg.wait_for_function("document.querySelector('#jd-view').dataset.view === 'eu'")
+    pg.set_input_files('#jd-cv-file', str(J))
+    pg.wait_for_timeout(800)
+    pg.click('.switch [data-view=transferable]')
+    pg.wait_for_selector('#jd-view #jobs .job')
+    check(pg.input_value('#jd-view #f-family') == '' and pg.input_value('#jd-view #f-strength') == '',
+          'a CV loaded on another dashboard also clears Transferable\'s CV filters')
+    check(not errors, f'cv switch: no page errors ({errors[:2]})')
+
+
+EXTRA.append(cv_switch_checks)
+
+
+def stale_filter_cleanup_checks(browser, base):
+    errors = []
+    stale = {'jd.migrated': '1', 'jd.filters.transferable': json.dumps({'f-family': 'journalist', 'f-strength': 'Strong', 'f-city': 'London'})}
+    init = "if (!sessionStorage.seeded) { sessionStorage.seeded = 1; " + ''.join(
+        f"localStorage.setItem({json.dumps(k)}, {json.dumps(v)});" for k, v in stale.items()) + " }"
+    pg = page_for(browser, errors, init=init)
+    pg.goto(base + '#transferable', wait_until='networkidle')
+    pg.wait_for_selector('#jd-view #jobs .job')
+    saved = json.loads(pg.evaluate("localStorage.getItem('jd.filters.transferable')"))
+    check(saved.get('f-family') == '' and saved.get('f-strength') == '' and saved.get('f-city') == 'London',
+          f'filters saved before the fix are cleaned once, keeping city ({saved})')
+    check(not errors, f'stale cleanup: no page errors ({errors[:2]})')
+
+
+EXTRA.append(stale_filter_cleanup_checks)
+
+
 def offline_checks(browser, base):
     errors = []
     ctx = browser.new_context(viewport={'width': 400, 'height': 900}, service_workers='allow')

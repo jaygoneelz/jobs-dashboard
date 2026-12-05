@@ -397,7 +397,9 @@ function bind() {
   ctx.onTracker(renderJobs);
   ctx.onProfile(() => {
     rescore();
-    if (!S.profile && $('#f-strength').value) $('#f-strength').value = '';
+    // Family and strength come from the previous CV's results, so they don't carry over to a new one.
+    $('#f-family').value = '';
+    $('#f-strength').value = '';
     renderProfile(); renderFamilies(); onFilter();
   });
 }

@@ -357,9 +357,11 @@ export function makeJobBoard(cfg) {
     $('#cv-level').onchange = (e) => { setProfile({ level: e.target.value }); render(); };
     ctx.onTracker(render);
     ctx.onProfile(() => {
-      const had = !!profile;
       readProfile();
-      if (profile && !had) { filters = { ...filters, match: 'good' }; ctx.filters.set(filters); syncControls(); }
+      // Role type and match level were picked for the previous CV, so a new CV starts from the defaults.
+      filters = { ...filters, family: '', match: cfg.defaults.match };
+      ctx.filters.set(filters);
+      syncControls();
       renderProfile();
       render();
     });

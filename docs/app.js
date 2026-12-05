@@ -244,6 +244,20 @@ function exportMyList() {
 
 // CV
 
+const CV_FILTERS = {
+  transferable: (f) => ({ ...f, 'f-family': '', 'f-strength': '' }),
+  scaleup: (f) => ({ ...f, family: '', match: 'good' }),
+  eu: (f) => ({ ...f, family: '', match: 'good' }),
+};
+
+// Filters picked from one CV's results mean nothing for the next, on every dashboard, mounted or not.
+function resetCvFilters() {
+  for (const [view, reset] of Object.entries(CV_FILTERS)) {
+    const saved = store.get(`filters.${view}`, null);
+    if (saved) store.set(`filters.${view}`, reset(saved));
+  }
+}
+
 function cvStatus(t) { $('#jd-cv-status').textContent = t; }
 
 function renderCv() {
@@ -266,6 +280,7 @@ async function useText(text, label) {
   }
   S.cv = p;
   store.set('cv', p);
+  resetCvFilters();
   $('#jd-cv-text').value = '';
   $('#jd-cv-paste').hidden = true;
   cvStatus('');
@@ -292,6 +307,7 @@ function bind() {
   $('#jd-cv-clear').onclick = () => {
     S.cv = null; S.trScores = null;
     store.del('cv');
+    resetCvFilters();
     renderCv(); renderToday();
     cvStatus('CV profile removed from this browser.');
     notify('profile');
@@ -320,6 +336,7 @@ async function init() {
   const m = migrate(localStorage, sets);
   S.tracker = m.tracker;
   S.cv = m.cv;
+  if (!store.get('cvFiltersClean')) { resetCvFilters(); store.set('cvFiltersClean', 1); }
   if (S.cv?.tr) { await loadMatchers(); rescoreTransfer(); }
   bind();
   renderHeader();
