@@ -1,0 +1,24 @@
+Alex Morgan - Game Developer
+London | alex.morgan@example.com
+
+Profile
+Gameplay programmer and technical artist with 4 years in mobile games. Shipped two Unity titles with over 1M downloads.
+
+Experience
+Developer & Technical Artist, Pixelforge Studio (Nov 2022 - Aug 2024)
+- Built gameplay systems in C# with Unity, including vehicle physics and UI.
+- Wrote custom shaders (HLSL, Shader Graph) and optimised the URP render pipeline for Android and iOS.
+- Ran weekly playtests, logged bugs in Jira and fixed crash issues using the Unity profiler and debugging tools.
+- Integrated analytics SDK and third-party plugins; used Git and Plastic SCM.
+
+Game Designer, Bluefin Games (Jun 2021 - Oct 2022)
+- Designed the game economy, drop rates and progression balancing in Excel and Google Sheets.
+- Wrote game design documents and level design specs; tracked retention KPIs with the producer.
+- Created 3D car and environment assets in Blender and Substance Painter.
+
+Education
+MSc Computer Games Technology (VR), City University London, 2024-2026. Dissertation on accessibility tooling for Unity.
+BSc Media Technology with Game Design, 2018-2021.
+
+Skills
+Unity, C#, C++, HLSL, Blender, Maya, Git, Jira, VR (Meta Quest, OpenXR), Python scripting, Figma wireframes, Agile/Scrum.
