@@ -1,11 +1,13 @@
 {
- "updated": "2026-12-05T20:09+00:00",
- "roles": 261,
- "sponsor_roles": 261,
+ "updated": "2026-12-05T20:41+00:00",
+ "roles": 276,
+ "sponsor_roles": 260,
  "boards": {
-  "total": 352,
-  "ok": 352,
-  "failed": []
+  "total": 357,
+  "ok": 356,
+  "failed": [
+   "Garrison Technology Ltd"
+  ]
  },
  "portals": [
   {
