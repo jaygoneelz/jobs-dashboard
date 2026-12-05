@@ -1,19 +1,18 @@
 {
- "updated": "2026-12-05T20:41+00:00",
- "roles": 276,
- "sponsor_roles": 260,
+ "updated": "2026-12-05T20:54+00:00",
+ "roles": 2263,
+ "sponsor_roles": 564,
  "boards": {
   "total": 357,
-  "ok": 356,
-  "failed": [
-   "Garrison Technology Ltd"
-  ]
+  "ok": 357,
+  "failed": []
  },
  "portals": [
   {
    "name": "Reed",
-   "status": "skipped (no key)",
-   "roles": 0
+   "status": "ok",
+   "roles": 3049,
+   "calls": 68
   },
   {
    "name": "Adzuna",
