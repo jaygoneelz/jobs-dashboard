@@ -26,7 +26,7 @@ export default makeJobBoard({
   extraFile: 'thresholds.json',
   orgTab: 'Employers',
   defaults: { match: 'good', family: '', sen: '', country: '', city: '', emp: '', source: '', visa: '', thr: '', lang: '', days: '', newOnly: false, q: '' },
-  intro: "Games and tech roles in <b>Germany, Ireland, Finland and the Netherlands</b>, from employers' own job boards and the Adzuna API. Each role shows its visa signal and whether the advertised salary meets the work-permit threshold. Updated every day.",
+  intro: "Games, tech, media and communications roles in <b>Germany, Ireland, Finland and the Netherlands</b>, from employers' own job boards and the Adzuna API. Each role shows its visa signal, the language it needs, and whether the advertised salary meets the work-permit threshold. Updated every day.",
   filtersHtml: `
       <label>Country <select data-f="country" data-opts="Country"></select></label>
       <label>City <select data-f="city" data-opts="City Group"></select></label>
@@ -71,7 +71,7 @@ export default makeJobBoard({
         <option value="Netherlands">Netherlands</option>`,
   about: `
       <h2>What this is</h2>
-      <p>A free list of open games and tech roles in Germany, Ireland, Finland and the Netherlands, built for non-EU applicants. Each role shows whether the employer is a known visa sponsor and whether the advertised salary meets the national work-permit threshold.</p>
+      <p>A free list of open games, tech, media and communications roles in Germany, Ireland, Finland and the Netherlands, built for non-EU applicants. Media and communications roles in Germany, the Netherlands and Finland often need the local language: use the Language filter to hide those. Each role shows whether the employer is a known visa sponsor and whether the advertised salary meets the national work-permit threshold.</p>
       <h2>Where the jobs come from</h2>
       <p>Every day the list is rebuilt from employers' public job-board feeds (Greenhouse, Lever, Ashby, Personio, Recruitee, Teamtailor, Workable, SmartRecruiters) and, for Germany and the Netherlands, the Adzuna job board's official API. No site that forbids automated access or uses bot checks is read. "Apply" always takes you to the original ad.</p>
       <h2>Visa signals</h2>

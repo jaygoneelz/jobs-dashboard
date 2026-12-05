@@ -1,4 +1,7 @@
+import { searchRegister, openingsFor } from '../lib/sponsors.js';
+
 const PAGE = 40;
+const ROUTES = { S: 'Skilled Worker', U: 'Scale-up' };
 const BAND_RANK = { Strong: 3, Moderate: 2, Stretch: 1 };
 const FILTER_IDS = ['f-q', 'f-family', 'f-strength', 'f-seniority', 'f-city', 'f-salary', 'f-days', 'f-source', 'f-sponsor'];
 
@@ -23,6 +26,15 @@ const TEMPLATE = `
 <div class="v-tr">
   <p class="intro">See which UK role families your experience carries over to, including ones outside your job title. For each one you get the skills that transfer, what your CV doesn't show yet, typical pay, and live openings.</p>
   <p class="note small">A guide, not a verdict: matching uses keywords and an open skills taxonomy, so it can miss things a person would spot.</p>
+
+  <section id="sponsors-section" class="card">
+    <h2>Visa sponsors</h2>
+    <p class="muted">Every opening below is at an employer on the Home Office register of licensed sponsors (Skilled Worker or Scale-up route). Search the full register to check any employer, and see its open roles here.</p>
+    <label class="sp-search"><span class="small muted">Employer name</span><input id="sp-q" type="search" placeholder="e.g. Reach, Guardian, NHS, Deloitte" autocomplete="off"></label>
+    <p class="muted small" id="sp-status" role="status"></p>
+    <ul id="sp-results" class="sp-results"></ul>
+    <p class="muted small">Being on the register means the employer can sponsor, not that every role will be. Check the advert and the rules on <a href="https://www.gov.uk/skilled-worker-visa" target="_blank" rel="noopener">gov.uk</a>.</p>
+  </section>
 
   <section id="profile-section" class="card" hidden>
     <h2>From your CV</h2>
@@ -67,6 +79,7 @@ const TEMPLATE = `
     </div>
     <div class="actions">
       <span id="count" class="muted"></span>
+      <button class="btn" id="clear-employer" type="button" hidden>Show all employers</button>
       <button class="btn" id="reset" type="button">Clear filters</button>
       <button class="btn" id="export" type="button">Export CSV</button>
     </div>
@@ -243,6 +256,7 @@ function restoreFilters() {
 const strengthOf = (fid) => (S.scores[fid] ? S.scores[fid].band : null);
 
 function matches(j, f) {
+  if (S.employer && openingsFor([j], S.employer).length === 0) return false;
   if (f['f-family'] && j.family !== f['f-family']) return false;
   if (f['f-seniority'] && j.seniority !== f['f-seniority']) return false;
   if (f['f-city'] && j.city !== f['f-city']) return false;
@@ -268,7 +282,7 @@ function filtered() {
     || String(b.posted || b.first_seen || '').localeCompare(String(a.posted || a.first_seen || '')));
 }
 
-function onFilter() { ctx.filters.set(readFilters()); S.shown = PAGE; renderJobs(); }
+function onFilter(e) { if (e && e.isTrusted) S.employer = null; ctx.filters.set(readFilters()); S.shown = PAGE; renderJobs(); }
 
 function renderMeta() {
   const m = S.meta;
@@ -286,7 +300,8 @@ function renderJobs() {
   $('#sponsor-note').hidden = !$('#f-sponsor').checked;
   $('#f-strength').disabled = !S.profile;
   $('#f-strength').title = S.profile ? '' : 'Add your CV to filter by transfer strength';
-  $('#count').textContent = `${list.length.toLocaleString('en-GB')} of ${S.jobs.length.toLocaleString('en-GB')} openings`;
+  $('#count').textContent = `${list.length.toLocaleString('en-GB')} of ${S.jobs.length.toLocaleString('en-GB')} openings` + (S.employer ? ` at ${S.employer}` : '');
+  $('#clear-employer').hidden = !S.employer;
   if (!list.length) ul.append(el('li', { class: 'empty muted' }, 'No openings match these filters.'));
   list.slice(0, S.shown).forEach((j) => ul.append(jobCard(j)));
   $('#more').hidden = list.length <= S.shown;
@@ -330,10 +345,49 @@ function exportCsv() {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
+let register = null;
+
+async function loadRegister() {
+  if (!register) register = ctx.data('register.json');
+  return register;
+}
+
+async function sponsorSearch() {
+  const q = $('#sp-q').value.trim();
+  const ul = $('#sp-results');
+  if (q.replace(/\W/g, '').length < 2) { ul.replaceChildren(); $('#sp-status').textContent = ''; return; }
+  $('#sp-status').textContent = 'Searching the register…';
+  const reg = await loadRegister();
+  if (!live() || $('#sp-q').value.trim() !== q) return;
+  if (!reg) { $('#sp-status').textContent = 'The register copy isn’t available yet. It arrives with the next daily update.'; return; }
+  const hits = searchRegister(reg.rows, q);
+  $('#sp-status').textContent = hits.length
+    ? `${hits.length === 30 ? 'First 30' : hits.length} ${hits.length === 1 ? 'match' : 'matches'} on the register dated ${fmtDate(reg.date)}.`
+    : `No employer matching “${q}” on the register dated ${fmtDate(reg.date)}. Try a shorter or different name: the register uses legal company names.`;
+  ul.replaceChildren(...hits.map(([name, town, routes, rating]) => {
+    const n = openingsFor(S.jobs, name).length;
+    return el('li', {},
+      el('div', {}, el('span', { class: 'sp-name' }, name),
+        el('span', { class: 'muted small' }, ' · ', [town, [...routes].map((r) => ROUTES[r]).join(' and '), rating ? `${rating}-rated` : ''].filter(Boolean).join(' · '))),
+      n ? el('button', { class: 'btn small-btn sp-open', type: 'button', onclick: () => showEmployer(name) }, `Show ${n} ${n === 1 ? 'opening' : 'openings'}`)
+        : el('span', { class: 'muted small' }, 'No openings tracked here'));
+  }));
+}
+
+function showEmployer(name) {
+  for (const id of FILTER_IDS) { const e = $('#' + id); if (e.type === 'checkbox') e.checked = false; else e.value = ''; }
+  S.employer = name;
+  onFilter();
+  $('#jobs-section').scrollIntoView({ behavior: 'smooth' });
+}
+
 function bind() {
+  let st;
+  $('#sp-q').addEventListener('input', () => { clearTimeout(st); st = setTimeout(sponsorSearch, 200); });
   $('#fam-band').addEventListener('change', renderFamilies);
   for (const id of FILTER_IDS) $('#' + id).addEventListener(id === 'f-q' ? 'input' : 'change', onFilter);
-  $('#reset').addEventListener('click', () => { for (const id of FILTER_IDS) { const e = $('#' + id); if (e.type === 'checkbox') e.checked = false; else e.value = ''; } onFilter(); });
+  $('#clear-employer').addEventListener('click', () => { S.employer = null; renderJobs(); });
+  $('#reset').addEventListener('click', () => { S.employer = null; for (const id of FILTER_IDS) { const e = $('#' + id); if (e.type === 'checkbox') e.checked = false; else e.value = ''; } onFilter(); });
   $('#export').addEventListener('click', exportCsv);
   $('#more').addEventListener('click', () => { S.shown += PAGE; renderJobs(); });
   ctx.onTracker(renderJobs);
@@ -362,7 +416,8 @@ export default {
   label: 'Transferable UK',
   mount(el_, c) {
     root = el_; ctx = c;
-    S = { tax: null, fam: {}, cl: {}, jobs: [], meta: {}, profile: null, scores: {}, shown: PAGE };
+    S = { tax: null, fam: {}, cl: {}, jobs: [], meta: {}, profile: null, scores: {}, shown: PAGE, employer: null };
+    register = null;
     root.innerHTML = TEMPLATE;
     load().catch((e) => { if (live()) $('#families').replaceChildren(el('p', { class: 'muted' }, 'Could not load this dashboard. ' + e.message)); });
   },

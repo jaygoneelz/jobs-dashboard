@@ -195,6 +195,33 @@ def transferable_checks(browser, base):
 EXTRA.append(transferable_checks)
 
 
+def sponsor_checks(browser, base):
+    errors = []
+    pg = page_for(browser, errors)
+    pg.goto(base + '#transferable', wait_until='networkidle')
+    pg.wait_for_selector('#jd-view #sp-q')
+    check('licensed sponsor' in pg.inner_text('#jd-view #sponsors-section').lower(), 'sponsor check explains the register')
+    pg.fill('#jd-view #sp-q', 'telegraph media')
+    pg.wait_for_selector('#jd-view #sp-results li', timeout=20000)
+    names = pg.locator('#jd-view #sp-results li .sp-name').all_inner_texts()
+    check('Telegraph Media Group Limited' in names, f'register search finds Telegraph ({names[:3]})')
+    check('Skilled Worker' in pg.inner_text('#jd-view #sp-results li:first-child'), 'register results show the route')
+    btn = pg.locator('#jd-view #sp-results button.sp-open').first
+    if btn.count():
+        btn.click()
+        pg.wait_for_timeout(400)
+        emps = pg.locator('#jd-view #jobs .job .job-meta').all_inner_texts()
+        check(emps and all('Telegraph' in e for e in emps), f'Show openings filters to that employer ({len(emps)})')
+    pg.fill('#jd-view #sp-q', 'zzqqxx')
+    pg.wait_for_timeout(300)
+    check('No employer' in pg.inner_text('#jd-view #sp-status'), 'unknown employer says it is not on the register')
+    check(no_hscroll(pg), 'sponsor check: no horizontal scroll at 400px')
+    check(not errors, f'sponsor check: no page errors ({errors[:2]})')
+
+
+EXTRA.append(sponsor_checks)
+
+
 def offline_checks(browser, base):
     errors = []
     ctx = browser.new_context(viewport={'width': 400, 'height': 900}, service_workers='allow')

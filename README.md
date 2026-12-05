@@ -3,8 +3,8 @@
 Three free job dashboards in one app, refreshed every day:
 
 - **Scale-up (UK):** every UK role at companies licensed to sponsor the Scale-up visa, with each ad's permit signal and the full sponsor list.
-- **Transferable (UK):** upload your CV to see which UK role families your experience transfers to, the skills your CV doesn't show yet, ONS pay for each family, and live openings.
-- **Countries (EU):** games and tech roles in Germany, Ireland, Finland and the Netherlands, with visa signals and a check against each country's work-permit salary threshold.
+- **Transferable (UK):** upload your CV to see which UK role families your experience transfers to, the skills your CV doesn't show yet, ONS pay for each family, and live openings. Covers tech, games, business, hospitality, and media and communications (journalism, editing, PR, content, social media, broadcast, policy). Includes a **visa sponsor check** that searches the full Home Office register of Skilled Worker and Scale-up sponsors.
+- **Countries (EU):** games, tech, media and communications roles in Germany, Ireland, Finland and the Netherlands, with visa signals and a check against each country's work-permit salary threshold.
 
 **Open the app:** https://jaygoneelz.github.io/jobs-dashboard/
 On Android, open it in Chrome → ⋮ → **Install app**. Link straight to a dashboard with `#scaleup`, `#transferable` or `#eu`.
