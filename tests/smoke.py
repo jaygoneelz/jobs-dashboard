@@ -55,7 +55,7 @@ def shell_checks(browser, base):
     check(view_of(pg) == 'transferable', 'unknown hash falls back to the last view')
     pg.goto(base + '#eu', wait_until='networkidle')
     check(view_of(pg) == 'eu', '#eu opens EU directly')
-    check(pg.locator('.switch [data-view] .when').count() == 3, 'each toggle shows when it was refreshed')
+    check(pg.locator('.switch [data-view] .when').count() == 4, 'each toggle shows when it was refreshed')
 
     pg.set_input_files('#jd-cv-file', str(CV))
     pg.wait_for_selector('#jd-cv-loaded:not([hidden])')
@@ -331,6 +331,38 @@ def new_today_filter_checks(browser, base):
 
 
 EXTRA.append(new_today_filter_checks)
+
+
+def ukjobs_checks(browser, base):
+    errors = []
+    tr = json.loads((ROOT / 'docs/data/transferable/jobs.json').read_text())
+    pg = page_for(browser, errors)
+    pg.goto(base + '#ukjobs', wait_until='networkidle')
+    check(view_of(pg) == 'ukjobs', 'UK jobs opens from its own link')
+    check(pg.locator('.switch [data-view]').count() == 4, 'toggle has four dashboards')
+    pg.wait_for_selector('#jd-view .uk-job')
+    check(pg.locator('#jd-view .uk-job').count() == min(len(tr), 40), 'UK jobs lists every tracked opening, 40 per page')
+    check(str(len(tr)) in pg.inner_text('#jd-view #uk-count').replace(',', ''), 'UK jobs count covers all openings')
+    text = pg.inner_text('#jd-view').lower()
+    check('licensed sponsor' not in text and 'sponsor register' not in text, 'UK jobs has no visa wording')
+    pg.set_input_files('#jd-cv-file', str(CV))
+    pg.wait_for_selector('#jd-view .uk-job .badge.match')
+    first = pg.locator('#jd-view .uk-job').first
+    check('Strong' in first.locator('.badge.match').inner_text(), 'with a CV the best matches come first')
+    pg.select_option('#jd-view #uk-match', 'Strong')
+    pg.wait_for_timeout(300)
+    bands = pg.locator('#jd-view .uk-job .badge.match').all_inner_texts()
+    check(bands and all('Strong' in b for b in bands), 'match filter keeps only strong matches')
+    title = pg.locator('#jd-view .uk-job .uk-title').first.inner_text()
+    pg.locator('#jd-view .uk-job .save').first.click()
+    pg.click('#jd-mylist-btn')
+    check(title in pg.inner_text('#jd-mylist') and 'UK jobs' in pg.inner_text('#jd-mylist'), 'saving from UK jobs lands in My list')
+    pg.click('#jd-mylist-btn')
+    check(no_hscroll(pg), 'UK jobs: no horizontal scroll at 400px')
+    check(not errors, f'UK jobs: no page errors ({errors[:2]})')
+
+
+EXTRA.append(ukjobs_checks)
 
 
 def offline_checks(browser, base):

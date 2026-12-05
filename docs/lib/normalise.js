@@ -2,7 +2,7 @@ const str = (v) => (v == null ? '' : String(v));
 const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
 
 export function normalise(view, r = {}) {
-  if (view === 'transferable') {
+  if (view === 'transferable' || view === 'ukjobs') {
     return {
       id: str(r.id), view, title: str(r.title), employer: str(r.employer), city: str(r.city), country: 'UK',
       url: safeUrl(r.url), site: str(r.site), posted: str(r.posted), firstSeen: str(r.first_seen),

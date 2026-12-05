@@ -41,3 +41,10 @@ test('missing fields become empty strings', () => {
   assert.equal(n.title, '');
   assert.equal(n.salaryText, '');
 });
+
+test('UK jobs view reads transferable records under its own view id', () => {
+  const n = normalise('ukjobs', rec.transferable);
+  assert.equal(n.view, 'ukjobs');
+  assert.equal(n.title, 'Lead Software Engineer');
+  assert.equal(n.firstSeen, '2026-12-05');
+});

@@ -4,10 +4,14 @@ import { buildProfile, readCvFile } from './lib/cv.js';
 import scaleup from './views/scaleup.js';
 import transferable from './views/transferable.js';
 import eu from './views/eu.js';
+import ukjobs from './views/ukjobs.js';
 
-const VIEWS = { scaleup, transferable, eu };
+const VIEWS = { scaleup, transferable, eu, ukjobs };
+// UK jobs shows Transferable's daily data without any visa framing.
+const DATA_OF = { ukjobs: 'transferable' };
+const dataOf = (v) => DATA_OF[v] || v;
 const VIEW_ORDER = ['scaleup', 'transferable', 'eu'];
-const LABEL = { scaleup: 'Scale-up UK', transferable: 'Transferable UK', eu: 'Countries EU' };
+const LABEL = { scaleup: 'Scale-up UK', transferable: 'Transferable UK', eu: 'Countries EU', ukjobs: 'UK jobs' };
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const store = makeStore();
@@ -50,6 +54,7 @@ async function loadData(force = false) {
     S.norm[v] = (S.raw[v] || []).map((r) => normalise(v, r));
     S.byId[v] = new Map((S.raw[v] || []).map((r, k) => [S.norm[v][k].id, r]));
   });
+  S.byId.ukjobs = S.byId.transferable;
 }
 
 async function loadMatchers() {
@@ -64,9 +69,10 @@ function renderHeader() {
   $('#jd-updated').textContent = when
     ? `Daily sweep ${when.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`
     : 'Daily sweep not run yet';
-  for (const v of VIEW_ORDER) {
+  for (const view of Object.keys(VIEWS)) {
+    const v = dataOf(view);
     const s = S.status.views?.[v];
-    const w = $(`.switch [data-view=${v}] .when`);
+    const w = $(`.switch [data-view=${view}] .when`);
     const fresh = s?.ok !== false && s?.refreshed_at;
     w.textContent = !S.raw[v] ? 'no data yet' : fresh ? `updated ${fmtDate(s.refreshed_at)}` : s?.ok === false ? 'not refreshed today' : '';
     w.classList.toggle('stale', !S.raw[v] || s?.ok === false);
@@ -95,7 +101,7 @@ function mount(view) {
   const host = $('#jd-view');
   host.replaceChildren();
   host.dataset.view = view;
-  if (!S.raw[view]) {
+  if (!S.raw[dataOf(view)]) {
     host.append(el('p', { class: 'empty notice' }, "This dashboard hasn't been refreshed yet. Try again after the next daily update."));
     return;
   }
@@ -109,9 +115,9 @@ function makeCtx(view) {
     view,
     _dead: false,
     subs,
-    data: (path) => getJson(`data/${view}/${path}`),
+    data: (path) => getJson(`data/${dataOf(view)}/${path}`),
     asset: (path) => getJson(path),
-    status: S.status.views?.[view] || null,
+    status: S.status.views?.[dataOf(view)] || null,
     normalise: (r) => normalise(view, r),
     profile: () => S.cv,
     onProfile: (cb) => subs.profile.push(cb),
@@ -206,6 +212,7 @@ const CV_FILTERS = {
   transferable: (f) => ({ ...f, 'f-family': '', 'f-strength': '' }),
   scaleup: (f) => ({ ...f, family: '', match: 'good' }),
   eu: (f) => ({ ...f, family: '', match: 'good' }),
+  ukjobs: (f) => ({ ...f, family: '', match: '' }),
 };
 
 // Filters picked from one CV's results mean nothing for the next, on every dashboard, mounted or not.

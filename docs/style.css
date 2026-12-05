@@ -263,3 +263,16 @@ main a { color: var(--accent); }
 .v-tr .sp-results li > div { min-width: 0; }
 .v-tr .sp-name { font-weight: 600; font-size: .92rem; }
 .v-tr .badge.nosponsor { color: var(--muted); border-style: dashed; }
+.switch { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 480px) {
+  .switch { gap: 3px; padding: 6px 8px; }
+  .switch .name { font-size: 13px; }
+  .switch .name small { display: none; }
+  .switch .when { font-size: 10px; }
+}
+.v-uk .badge.match.strong, .v-uk .badge.match.moderate, .v-uk .badge.match.stretch { border-color: currentColor; }
+.v-uk .more-filters { margin: -4px 0 8px; }
+.v-uk .more-filters summary { color: var(--muted); font-size: 13px; }
+.v-uk .badge.match.strong { color: var(--ok); }
+.v-uk .badge.match.moderate { color: var(--warn); }
+.v-uk .badge.match.stretch { color: var(--new); }
