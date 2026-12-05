@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T19:50+00:00",
+ "updated_at": "2026-12-05T20:09+00:00",
  "views": {
   "scaleup": {
    "ok": true,
@@ -8,12 +8,12 @@
   },
   "transferable": {
    "ok": true,
-   "refreshed_at": "2026-12-05T20:03+00:00",
+   "refreshed_at": "2026-12-05T20:15+00:00",
    "error": ""
   },
   "eu": {
    "ok": true,
-   "refreshed_at": "2026-12-05T20:13+00:00",
+   "refreshed_at": "2026-12-05T20:26+00:00",
    "error": ""
   }
  }

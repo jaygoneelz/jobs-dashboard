@@ -862,5 +862,32 @@
 "Roles": 0,
 "Status": "ok",
 "Register": "IND recognised sponsor"
+},
+{
+"Employer": "DPG Media",
+"Country": "Netherlands",
+"ATS": "Recruitee",
+"Board": "https://dpgmedia.recruitee.com",
+"Roles": 42,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "RTL Nederland",
+"Country": "Netherlands",
+"ATS": "Recruitee",
+"Board": "https://rtl.recruitee.com",
+"Roles": 4,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "Weber Shandwick",
+"Country": "Germany",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/webershandwick",
+"Roles": 9,
+"Status": "ok",
+"Register": ""
 }
 ]
