@@ -193,6 +193,8 @@ function renderToday() {
   } : undefined;
   const groups = day ? pickToday(S.norm, S.status, day, rank) : [];
   $('#jd-today-h').textContent = day === todayIso() ? 'New today' : day ? `New on ${fmtDate(day)}` : 'New today';
+  const total = groups.reduce((n, g) => n + g.jobs.length + g.more, 0);
+  $('#jd-today-n').textContent = total ? ` · ${total} new` : '';
   const box = $('#jd-today-groups');
   if (!groups.length) {
     box.replaceChildren(el('p', { class: 'hint' }, 'No new roles in the latest sweep.'));
@@ -302,6 +304,8 @@ function bind() {
   }));
   $('#jd-mylist-btn').onclick = () => showMyList($('#jd-mylist').hidden);
   $('#jd-mylist-export').onclick = exportMyList;
+  $('#jd-today').open = store.get('todayOpen', true);
+  $('#jd-today').addEventListener('toggle', (e) => store.set('todayOpen', e.currentTarget.open));
   $('#jd-refresh').onclick = async () => {
     const btn = $('#jd-refresh');
     btn.classList.add('spin');

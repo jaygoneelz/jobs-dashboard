@@ -173,7 +173,10 @@ button.chip { cursor: pointer; }
 .notice { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
 
 .today, .mylist { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px; }
-.today > h2, .mylist h2 { font-size: 16px; margin: 0 0 4px; }
+.mylist h2 { font-size: 16px; margin: 0 0 4px; }
+.today > summary { cursor: pointer; display: flex; align-items: baseline; gap: 4px; }
+.today > summary h2 { font-size: 16px; margin: 0; display: inline; }
+.today:not([open]) { padding-bottom: 12px; }
 .today-group { margin-top: 10px; }
 .today-group h3 { font-size: 14px; margin: 0 0 4px; }
 .today-group .more { margin-top: 6px; }

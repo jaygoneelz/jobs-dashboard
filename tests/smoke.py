@@ -113,6 +113,41 @@ def missing_data_checks(browser):
 EXTRA = []  # view checks register here: fn(browser, base)
 
 
+def board_checks(browser, base):
+    for view, org_file in [('scaleup', 'sponsors.json'), ('eu', 'employers.json')]:
+        errors = []
+        jobs = json.loads((ROOT / f'docs/data/{view}/jobs.json').read_text())
+        orgs = json.loads((ROOT / f'docs/data/{view}/{org_file}').read_text())
+        pg = page_for(browser, errors)
+        pg.goto(base + '#' + view, wait_until='networkidle')
+        pg.wait_for_selector('#jd-view #cards .card')
+        check(pg.locator('#jd-view #cards .card').count() == len(jobs), f'{view}: all {len(jobs)} roles listed with no CV')
+        check(pg.locator('#jd-view #cv-file').count() == 0, f'{view}: no second CV upload inside the view')
+        pg.click('#jd-view .tab[data-tab=sponsors]')
+        check(pg.locator('#jd-view #sponsors .sponsor').count() == len(orgs), f'{view}: org tab lists all {len(orgs)} entries')
+        pg.click('#jd-view .tab[data-tab=about]')
+        if view == 'eu':
+            check(pg.locator('#jd-view #thr-list li').count() >= 4, 'eu: salary thresholds listed in About')
+        check(pg.locator('#jd-view .tab[data-tab=tracker]').count() == 0, f'{view}: per-view My list tab removed')
+        pg.click('#jd-view .tab[data-tab=jobs]')
+        check(pg.evaluate('location.hash') == '#' + view, f'{view}: inner tabs leave the hash alone')
+        pg.set_input_files('#jd-cv-file', str(CV))
+        pg.wait_for_selector('#jd-view #cv-families .chip')
+        first = pg.locator('#jd-view #cards .card').first
+        check(first.locator('.badge.strong, .badge.good').count() == 1, f'{view}: with the sample CV the top role is a Strong or Good match')
+        title = first.locator('.title').inner_text()
+        first.locator('.star').click()
+        check(pg.inner_text('#jd-mylist-count') == '(1)', f'{view}: saving a role adds it to My list')
+        pg.click('#jd-mylist-btn')
+        check(title in pg.inner_text('#jd-mylist'), f'{view}: saved role shows in My list')
+        pg.click('#jd-mylist-btn')
+        check(no_hscroll(pg), f'{view}: no horizontal scroll at 400px')
+        check(not errors, f'{view}: no page errors ({errors[:2]})')
+
+
+EXTRA.append(board_checks)
+
+
 def main():
     base = sys.argv[1] if len(sys.argv) > 1 else None
     srv = None
