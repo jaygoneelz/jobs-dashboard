@@ -195,6 +195,28 @@ def transferable_checks(browser, base):
 EXTRA.append(transferable_checks)
 
 
+def offline_checks(browser, base):
+    errors = []
+    ctx = browser.new_context(viewport={'width': 400, 'height': 900}, service_workers='allow')
+    pg = ctx.new_page()
+    pg.on('pageerror', lambda e: errors.append(str(e)))
+    pg.goto(base + '#scaleup', wait_until='networkidle')
+    pg.evaluate('navigator.serviceWorker.ready.then(() => true)')
+    pg.reload(wait_until='networkidle')
+    pg.wait_for_selector('#jd-view #cards .card')
+    ctx.set_offline(True)
+    pg.reload()
+    pg.wait_for_selector('#jd-view #cards .card', timeout=10000)
+    check(pg.locator('#jd-view #cards .card').count() > 0, 'offline: shell and last data still render')
+    check(pg.evaluate("fetch('manifest.webmanifest').then(r => r.json()).then(m => m.name)") == 'Jobs Dashboard', 'offline: manifest served')
+    ctx.set_offline(False)
+    check(not errors, f'offline: no page errors ({errors[:2]})')
+    ctx.close()
+
+
+EXTRA.append(offline_checks)
+
+
 def main():
     base = sys.argv[1] if len(sys.argv) > 1 else None
     srv = None
