@@ -128,7 +128,7 @@ def city_group(j):
     return f"{j['Country']} (remote / other)"
 
 
-KEEP = {'Game Development', 'Software Engineering', 'Data & AI', 'Design & UX', 'QA & Testing', 'DevOps & Infrastructure', 'Security', 'Product', 'Hardware & Science'}
+KEEP = {'Media & Communications', 'Marketing & Content', 'Game Development', 'Software Engineering', 'Data & AI', 'Design & UX', 'QA & Testing', 'DevOps & Infrastructure', 'Security', 'Product', 'Hardware & Science'}
 
 
 def in_scope(r):

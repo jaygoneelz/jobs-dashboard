@@ -111,6 +111,10 @@ SECTOR = {
     ('hosp-super', 'supervisor'): HOSP, ('hosp-super', 'team leader'): HOSP,
     ('retail-super', 'team leader'): r'retail|store|shop',
     ('office-admin', 'administrator'): r'^(?!.*\b(database|system|systems|network|cloud|platform|salesforce|sharepoint|servicenow|linux|it)\b)',
+    ('broadcast', 'assistant producer'): r'video|tv|television|radio|podcast|audio|news|broadcast|film|documentar|content|commercial|digital|editorial',
+    ('broadcast', 'producer'): r'video|tv|television|radio|podcast|audio|news|broadcast|film|documentar|content|commercial|digital|editorial',
+    ('research-policy', 'researcher'): r'^(?!.*\b(ux|user|design|machine learning|ml|ai|data|scientist|clinical|market)\b)',
+    ('content-writer', 'writer'): r'^(?!.*\b(technical|ux|code|software)\b)',
     ('logistics', 'planner'): r'supply|logistics|demand|production|transport|inventory|stock|warehouse|materials',
 }
 INTERN = re.compile(r'\b(intern|internship|placement|year in industry)\b', re.I)
@@ -362,6 +366,24 @@ def norm_name(n):
     return ' '.join(w for w in re.findall(r'[a-z0-9]+', n) if w not in STOP)
 
 
+def register_rows(text):
+    """Compact Skilled Worker / Scale-up register for the in-app sponsor search: [name, town, routes, rating]."""
+    out = {}
+    for r in csv.DictReader(io.StringIO(text.lstrip('\ufeff'))):
+        route = (r.get('Route') or '').strip()
+        if route not in ('Skilled Worker', 'Scale-up'):
+            continue
+        name = (r.get('Organisation Name') or '').strip()
+        key = (name, (r.get('Town/City') or '').strip())
+        e = out.setdefault(key, {'routes': set(), 'rating': ''})
+        e['routes'].add('S' if route == 'Skilled Worker' else 'U')
+        if 'A rating' in (r.get('Type & Rating') or ''):
+            e['rating'] = 'A'
+        elif not e['rating'] and 'B rating' in (r.get('Type & Rating') or ''):
+            e['rating'] = 'B'
+    return [[n, t, ''.join(sorted(e['routes'])), e['rating']] for (n, t), e in sorted(out.items(), key=lambda x: (x[0][0].lower(), x[0][1]))]
+
+
 def load_register():
     page = fetch(REGISTER_PAGE, 'text/html')
     link = re.search(r'https://assets\.publishing\.service\.gov\.uk/[^"]+\.csv', page)
@@ -375,6 +397,8 @@ def load_register():
         if route in ('Skilled Worker', 'Scale-up'):
             names.setdefault(norm_name(r['Organisation Name']), set()).add(route)
     date = (re.search(r'(\d{4}-\d{2}-\d{2})', url) or [None, ''])[1]
+    DATA.mkdir(parents=True, exist_ok=True)
+    (DATA / 'register.json').write_text(json.dumps(dict(date=date, url=url, rows=register_rows(text)), ensure_ascii=False, separators=(',', ':')))
     log(f'Register {date}: {len(names)} sponsor names on Skilled Worker / Scale-up routes')
     return dict(url=url, date=date), {k: sorted(v) for k, v in names.items() if k}
 

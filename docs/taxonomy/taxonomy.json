@@ -1032,6 +1032,196 @@
     "comply with food safety and hygiene",
     "plan menus"
    ]
+  },
+  {
+   "id": "journalism",
+   "name": "Journalism and reporting",
+   "kind": "D",
+   "keywords": [
+    "journalism",
+    "journalist",
+    "reporter",
+    "reporting",
+    "news",
+    "breaking news",
+    "hard news",
+    "newsroom",
+    "scoop",
+    "scoops",
+    "investigations",
+    "investigative",
+    "interviewed",
+    "interviewing",
+    "correspondent",
+    "news writing",
+    "nctj",
+    "fact-checking",
+    "fact checking",
+    "fact-check",
+    "fact-checks",
+    "verification",
+    "news agency"
+   ],
+   "esco_skills": [
+    "build contacts to maintain news flow",
+    "follow the news",
+    "consult information sources",
+    "follow ethical code of conduct of journalists"
+   ]
+  },
+  {
+   "id": "editing",
+   "name": "Editing and publishing",
+   "kind": "D",
+   "keywords": [
+    "sub-editing",
+    "sub-editor",
+    "sub editor",
+    "subbing",
+    "copy editing",
+    "copyediting",
+    "headlines",
+    "cms",
+    "editorial",
+    "style guide",
+    "commissioning",
+    "edited copy",
+    "published stories",
+    "publishing",
+    "newsletters"
+   ],
+   "esco_skills": [
+    "ensure consistency of published articles",
+    "adapt to type of media",
+    "use specific writing techniques",
+    "apply organisational techniques"
+   ]
+  },
+  {
+   "id": "media-relations",
+   "name": "PR and media relations",
+   "kind": "D",
+   "keywords": [
+    "public relations",
+    "press release",
+    "press releases",
+    "press office",
+    "press officer",
+    "media relations",
+    "pr campaigns",
+    "pr agency",
+    "communications strategy",
+    "crisis communications",
+    "internal communications",
+    "corporate communications",
+    "reputation management",
+    "spokesperson",
+    "media training",
+    "press conferences",
+    "media coverage"
+   ],
+   "esco_skills": [
+    "draft press releases",
+    "advise on public relations",
+    "perform public relations",
+    "use different communication channels"
+   ]
+  },
+  {
+   "id": "broadcast",
+   "name": "Broadcast, video and audio",
+   "kind": "T",
+   "keywords": [
+    "broadcast",
+    "broadcasts",
+    "broadcasting",
+    "broadcaster",
+    "television",
+    "tv",
+    "radio",
+    "presenter",
+    "presented",
+    "live broadcast",
+    "live broadcasts",
+    "video production",
+    "video editing",
+    "filming",
+    "camera operation",
+    "premiere pro",
+    "final cut",
+    "avid",
+    "audio editing",
+    "podcast",
+    "podcasts",
+    "podcasting",
+    "cinematography",
+    "documentary",
+    "voiceover"
+   ],
+   "esco_skills": [
+    "audiovisual products",
+    "work with motion picture editing team",
+    "consult with production director",
+    "perform project management"
+   ]
+  },
+  {
+   "id": "writing",
+   "name": "Writing and storytelling",
+   "kind": "X",
+   "keywords": [
+    "writing",
+    "writer",
+    "articles",
+    "article",
+    "blog",
+    "blogging",
+    "storytelling",
+    "feature writing",
+    "long-form",
+    "scriptwriting",
+    "script writing",
+    "ghostwriting",
+    "wrote stories",
+    "stories"
+   ],
+   "esco_skills": [
+    "write to a deadline",
+    "apply grammar and spelling rules",
+    "develop creative ideas",
+    "develop digital content"
+   ]
+  },
+  {
+   "id": "research-policy",
+   "name": "Research, politics and policy",
+   "kind": "D",
+   "keywords": [
+    "politics",
+    "political",
+    "policy",
+    "public policy",
+    "public affairs",
+    "government",
+    "elections",
+    "election",
+    "advocacy",
+    "human rights",
+    "parliament",
+    "legislation",
+    "think tank",
+    "political communication",
+    "desk research",
+    "qualitative research",
+    "research reports",
+    "policy analysis"
+   ],
+   "esco_skills": [
+    "policy analysis",
+    "maintain relationships with government agencies",
+    "advise on legislative acts",
+    "government policy implementation"
+   ]
   }
  ],
  "families": [
@@ -2594,9 +2784,7 @@
    "titles": [
     "marketing executive",
     "marketing assistant",
-    "community manager",
     "community executive",
-    "social media executive",
     "content executive",
     "marketing coordinator",
     "growth marketing",
@@ -2728,6 +2916,498 @@
     "p25": 28808,
     "p10": 25963,
     "median": 35618,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "journalist",
+   "name": "Journalist / reporter",
+   "soc": "2492",
+   "onet": "27-3023.00",
+   "esco": {
+    "label": "journalist",
+    "uri": "http://data.europa.eu/esco/occupation/a47f82d3-4cf7-4abf-bb36-2c8cbad28234",
+    "isco": "2642.1",
+    "essential_skills": [
+     "build contacts to maintain news flow",
+     "evaluate writings in response to feedback",
+     "writing techniques",
+     "develop professional network",
+     "follow the news",
+     "consult information sources",
+     "follow ethical code of conduct of journalists",
+     "digital journalism",
+     "grammar",
+     "study topics",
+     "interview people",
+     "spelling",
+     "stay up to date with social media",
+     "editorial standards",
+     "apply grammar and spelling rules",
+     "write to a deadline",
+     "interview techniques",
+     "participate in editorial meetings",
+     "use specific writing techniques",
+     "copyright legislation"
+    ]
+   },
+   "core": [
+    "journalism",
+    "writing",
+    "communication"
+   ],
+   "support": [
+    "editing",
+    "broadcast",
+    "research-policy",
+    "marketing"
+   ],
+   "titles": [
+    "journalist",
+    "reporter",
+    "correspondent",
+    "news reporter",
+    "trainee reporter",
+    "news writer",
+    "fact checker",
+    "fact-checker",
+    "multimedia journalist",
+    "trainee journalist"
+   ],
+   "salary": {
+    "soc_title": "Newspaper and periodical journalists and reporters",
+    "p25": 36247,
+    "p10": null,
+    "median": 48153,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "editor",
+   "name": "Editor / sub-editor",
+   "soc": "2491",
+   "onet": "27-3041.00",
+   "esco": {
+    "label": "newspaper editor",
+    "uri": "http://data.europa.eu/esco/occupation/26ce22fe-4018-4387-8e6b-c2555f5fc0ac",
+    "isco": "2642.1.13",
+    "essential_skills": [
+     "apply organisational techniques",
+     "adapt to type of media",
+     "use specific writing techniques",
+     "adapt to changing situations",
+     "consult information sources",
+     "respect cultural preferences",
+     "writing techniques",
+     "ensure consistency of published articles",
+     "meet deadlines",
+     "follow ethical code of conduct of journalists",
+     "create editorial board",
+     "check stories",
+     "follow newspaper house style",
+     "press law",
+     "editorial standards",
+     "develop professional network",
+     "follow the news",
+     "participate in editorial meetings",
+     "build contacts to maintain news flow",
+     "copyright legislation"
+    ]
+   },
+   "core": [
+    "editing",
+    "writing",
+    "journalism"
+   ],
+   "support": [
+    "marketing",
+    "media-relations",
+    "broadcast"
+   ],
+   "titles": [
+    "editor",
+    "sub editor",
+    "sub-editor",
+    "news editor",
+    "assistant editor",
+    "content editor",
+    "digital editor",
+    "picture editor",
+    "newsletter editor",
+    "commissioning editor",
+    "production editor",
+    "copy editor",
+    "deputy editor"
+   ],
+   "salary": {
+    "soc_title": "Newspaper and periodical editors",
+    "p25": 36289,
+    "p10": 31310,
+    "median": 44792,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "pr-comms",
+   "name": "PR / communications officer",
+   "soc": "2493",
+   "onet": "27-3031.00",
+   "esco": {
+    "label": "public relations officer",
+    "uri": "http://data.europa.eu/esco/occupation/c0489e22-6a1b-4e52-974a-eb71bbb42134",
+    "isco": "2432.9",
+    "essential_skills": [
+     "use different communication channels",
+     "draft press releases",
+     "advise on public relations",
+     "corporate sustainability",
+     "communication principles",
+     "perform public relations",
+     "advise on public image",
+     "business communication",
+     "corporate social responsibility",
+     "develop communications strategies",
+     "forming of public opinion",
+     "organise press conferences",
+     "develop digital content",
+     "analyse external factors of companies",
+     "market research",
+     "conduct public presentations",
+     "reputation management",
+     "give interviews to media",
+     "establish relationship with the media",
+     "digital communication and collaboration",
+     "integrate strategic foundation in daily performance",
+     "develop public relations strategies",
+     "protect client interests",
+     "rhetoric",
+     "build trust",
+     "strategic planning",
+     "diplomatic principles",
+     "prepare presentation material"
+    ]
+   },
+   "core": [
+    "media-relations",
+    "communication",
+    "writing"
+   ],
+   "support": [
+    "journalism",
+    "marketing",
+    "events",
+    "research-policy"
+   ],
+   "titles": [
+    "press officer",
+    "pr executive",
+    "pr account executive",
+    "pr manager",
+    "pr assistant",
+    "public relations",
+    "communications officer",
+    "communications executive",
+    "communications manager",
+    "communications assistant",
+    "communications coordinator",
+    "media relations",
+    "healthcare communications",
+    "strategic communications",
+    "corporate communications",
+    "internal communications",
+    "financial communications"
+   ],
+   "salary": {
+    "soc_title": "Public relations professionals",
+    "p25": 32260,
+    "p10": null,
+    "median": 40043,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "content-writer",
+   "name": "Content writer / copywriter",
+   "soc": "3412",
+   "onet": "27-3043.00",
+   "esco": {
+    "label": "advertising copywriter",
+    "uri": "http://data.europa.eu/esco/occupation/b1ab3572-fa2f-4624-8eac-3c3d986d237b",
+    "isco": "2431.1",
+    "essential_skills": [
+     "develop creative ideas",
+     "develop digital content",
+     "advertising techniques",
+     "copyright legislation",
+     "product comprehension",
+     "create advertisements",
+     "write to a deadline",
+     "apply grammar and spelling rules",
+     "identify customer's needs",
+     "follow a brief",
+     "meet expectations of target audience",
+     "brainstorm ideas"
+    ]
+   },
+   "core": [
+    "writing",
+    "documentation",
+    "marketing"
+   ],
+   "support": [
+    "editing",
+    "journalism",
+    "visual-design"
+   ],
+   "titles": [
+    "copywriter",
+    "content writer",
+    "writer",
+    "senior copywriter",
+    "junior copywriter",
+    "content creator",
+    "blog writer",
+    "scriptwriter",
+    "ghostwriter"
+   ],
+   "salary": {
+    "soc_title": "Authors, writers and translators",
+    "p25": 33584,
+    "p10": 27528,
+    "median": 41250,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "social-media",
+   "name": "Social media / audience / community",
+   "soc": "3554",
+   "onet": "13-1161.00",
+   "esco": {
+    "label": "online community manager",
+    "uri": "http://data.europa.eu/esco/occupation/137b1d11-c4bc-4016-89ba-45345d4c71f0",
+    "isco": "2432.5",
+    "essential_skills": [
+     "evaluate marketing content",
+     "develop online community plan",
+     "manage content development projects",
+     "collaborate in the development of marketing strategies",
+     "align efforts towards business development",
+     "brand marketing techniques",
+     "keywords in digital content",
+     "carry out forum moderation",
+     "digital media",
+     "develop professional network",
+     "web analytics",
+     "follow up online user requests",
+     "analyse external factors of companies",
+     "identify potential markets for companies",
+     "use content management system software",
+     "apply social media marketing",
+     "develop digital content",
+     "perform online data analysis",
+     "analyse internal factors of companies",
+     "marketing mix",
+     "create content title",
+     "integrate strategic foundation in daily performance",
+     "research website users",
+     "corporate social responsibility",
+     "translate requirement concepts into content",
+     "coordinate marketing plan actions",
+     "manage feedback",
+     "use e-services",
+     "analyse work-related written reports",
+     "impart business plans to collaborators",
+     "track key performance indicators",
+     "analyse customer service surveys",
+     "study sales levels of products",
+     "provide written content",
+     "online moderation techniques",
+     "plan marketing campaigns",
+     "authoring software",
+     "pricing strategies",
+     "create annual marketing budget",
+     "market pricing",
+     "manage profitability",
+     "marketing principles",
+     "build trust",
+     "plan marketing strategy",
+     "define measurable marketing objectives",
+     "use different communication channels",
+     "corporate sustainability",
+     "integrate marketing strategies with the global strategy",
+     "market research",
+     "analyse consumer buying trends",
+     "digital communication and collaboration",
+     "perform market research",
+     "content marketing strategy"
+    ]
+   },
+   "core": [
+    "marketing",
+    "writing",
+    "communication"
+   ],
+   "support": [
+    "data-analysis",
+    "broadcast",
+    "visual-design",
+    "journalism"
+   ],
+   "titles": [
+    "social media executive",
+    "social media manager",
+    "social media coordinator",
+    "social media assistant",
+    "social media editor",
+    "community manager",
+    "audience manager",
+    "audience and community manager",
+    "audience editor",
+    "engagement editor",
+    "social video producer"
+   ],
+   "salary": {
+    "soc_title": "Marketing associate professionals",
+    "p25": 29000,
+    "p10": 25497,
+    "median": 35000,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "broadcast",
+   "name": "Broadcast / video / audio producer",
+   "soc": "3416",
+   "onet": "27-2012.00",
+   "esco": {
+    "label": "video and motion picture producer",
+    "uri": "http://data.europa.eu/esco/occupation/3b6bea7d-36f4-44fb-ac73-d1cc8a198dcb",
+    "isco": "2654.3.2",
+    "essential_skills": [
+     "accounting techniques",
+     "consult with production director",
+     "audiovisual products",
+     "perform project management",
+     "liaise with financiers",
+     "project management principles",
+     "work with motion picture editing team",
+     "implement strategic planning",
+     "select scripts",
+     "manage budgets",
+     "perform market research",
+     "take artistic vision into account",
+     "work with playwrights",
+     "work with video and motion picture production team",
+     "develop professional network",
+     "film production process",
+     "copyright legislation",
+     "assess financial viability"
+    ]
+   },
+   "core": [
+    "broadcast",
+    "coordination",
+    "writing"
+   ],
+   "support": [
+    "journalism",
+    "editing",
+    "marketing",
+    "events"
+   ],
+   "titles": [
+    "video producer",
+    "video editor",
+    "producer",
+    "assistant producer",
+    "broadcast journalist",
+    "presenter",
+    "podcast producer",
+    "audio producer",
+    "videographer",
+    "camera operator",
+    "production assistant",
+    "video journalist"
+   ],
+   "salary": {
+    "soc_title": "Arts officers, producers and directors",
+    "p25": 35076,
+    "p10": 29714,
+    "median": 41984,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "research-policy",
+   "name": "Research / policy / public affairs",
+   "soc": "2434",
+   "onet": "19-3094.00",
+   "esco": {
+    "label": "policy officer",
+    "uri": "http://data.europa.eu/esco/occupation/caf7b8fb-b2d6-46b7-bffa-bea7f8e4aed8",
+    "isco": "2422.12",
+    "essential_skills": [
+     "maintain relations with local representatives",
+     "advise on legislative acts",
+     "liaise with local authorities",
+     "maintain relationships with government agencies",
+     "create solutions to problems",
+     "manage government policy implementation",
+     "government policy implementation",
+     "policy analysis"
+    ]
+   },
+   "core": [
+    "research-policy",
+    "writing",
+    "communication"
+   ],
+   "support": [
+    "data-analysis",
+    "media-relations",
+    "journalism",
+    "business-analysis"
+   ],
+   "titles": [
+    "policy officer",
+    "policy adviser",
+    "policy advisor",
+    "policy analyst",
+    "public affairs",
+    "public affairs manager",
+    "public affairs executive",
+    "research officer",
+    "researcher",
+    "parliamentary assistant",
+    "campaigns officer"
+   ],
+   "salary": {
+    "soc_title": "Business and related research professionals",
+    "p25": 35747,
+    "p10": 29332,
+    "median": 42561,
     "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
     "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
     "published": "2026-10-22",
