@@ -16,5 +16,3 @@ export function suScore(j, su) {
   const tier = s >= 0.7 ? 'Strong' : s >= 0.5 ? 'Good' : s >= 0.3 ? 'Some' : 'Low';
   return { score: Math.round(s * 100), tier, matched };
 }
-
-export const trRank = (j, scores) => scores?.[j.family]?.score ?? 0;

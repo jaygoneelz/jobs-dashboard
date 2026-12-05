@@ -62,9 +62,7 @@ def shell_checks(browser, base):
     check(CV.name in pg.inner_text('#jd-cv-name'), 'CV loads once for the whole site')
     stored = pg.evaluate("localStorage.getItem('jd.cv')")
     check(stored and 'Unity' in stored and 'Gameplay programmer and technical artist' not in stored, 'stored profile has skills but no CV text')
-    check(pg.locator('#jd-today .today-group').count() >= 1, 'Today strip shows at least one group')
-    check(all(pg.locator(f'#jd-today .today-group[data-view={v}] .today-row').count() <= 8 for v in ['scaleup', 'transferable', 'eu']),
-          'Today strip shows at most 8 per view')
+    check(pg.locator('#jd-today').count() == 0, 'no separate New today strip')
     check(no_hscroll(pg), 'no horizontal scroll at 400px')
     pg.click('#jd-cv-clear')
     check(pg.evaluate("localStorage.getItem('jd.cv')") is None, 'Remove CV clears the stored profile')
@@ -86,7 +84,7 @@ def carry_over_checks(browser, base):
     pg = page_for(browser, errors, init=init)
     pg.goto(base, wait_until='networkidle')
     pg.click('#jd-mylist-btn')
-    rows = pg.locator('#jd-mylist .today-row')
+    rows = pg.locator('#jd-mylist .list-row')
     check(rows.count() == 3, f'old saved lists carried over into My list ({rows.count()})')
     check('Closed role' in pg.inner_text('#jd-mylist'), 'closed roles stay in My list')
     check(pg.evaluate("localStorage.getItem('tracker') !== null && localStorage.getItem('tsj.tracker') !== null"), 'old keys are left in place')
@@ -186,7 +184,7 @@ def transferable_checks(browser, base):
         row = pg.locator('#jd-view #jobs .job').filter(has_text=shared['employer']).first
         check(row.locator('.save').inner_text() == 'Saved ✓', 'transferable: a role saved in Scale-up shows as saved here')
         pg.click('#jd-mylist-btn')
-        check(pg.locator('#jd-mylist .today-row').count() == 1, 'a role in two dashboards appears once in My list')
+        check(pg.locator('#jd-mylist .list-row').count() == 1, 'a role in two dashboards appears once in My list')
         pg.click('#jd-mylist-btn')
     check(no_hscroll(pg), 'transferable: no horizontal scroll at 400px')
     check(not errors, f'transferable: no page errors ({errors[:2]})')
@@ -315,6 +313,24 @@ def stale_filter_cleanup_checks(browser, base):
 
 
 EXTRA.append(stale_filter_cleanup_checks)
+
+
+def new_today_filter_checks(browser, base):
+    errors = []
+    tr = json.loads((ROOT / 'docs/data/transferable/jobs.json').read_text())
+    newest = max(j['first_seen'] for j in tr)
+    n = sum(1 for j in tr if j['first_seen'] == newest)
+    pg = page_for(browser, errors)
+    pg.goto(base + '#transferable', wait_until='networkidle')
+    pg.wait_for_selector('#jd-view #jobs .job')
+    pg.click('#jd-view #reset')
+    pg.select_option('#jd-view #f-days', 'new')
+    pg.wait_for_timeout(300)
+    check(pg.inner_text('#jd-view #count').startswith(f'{n:,} of'), f'transferable: New today shows the {n} roles first seen in the latest sweep')
+    check(not errors, f'new today filter: no page errors ({errors[:2]})')
+
+
+EXTRA.append(new_today_filter_checks)
 
 
 def offline_checks(browser, base):

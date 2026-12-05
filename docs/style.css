@@ -172,16 +172,10 @@ button.chip { cursor: pointer; }
 .view .tabs { position: static; border-radius: var(--radius); border: 1px solid var(--line); margin-bottom: 12px; }
 .notice { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
 
-.today, .mylist { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px; }
+.mylist { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px; }
 .mylist h2 { font-size: 16px; margin: 0 0 4px; }
-.today > summary { cursor: pointer; display: flex; align-items: baseline; gap: 4px; }
-.today > summary h2 { font-size: 16px; margin: 0; display: inline; }
-.today:not([open]) { padding-bottom: 12px; }
-.today-group { margin-top: 10px; }
-.today-group h3 { font-size: 14px; margin: 0 0 4px; }
-.today-group .more { margin-top: 6px; }
-.today-list { list-style: none; margin: 0; padding: 0; }
-.today-row { display: flex; gap: 8px; justify-content: space-between; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.list { list-style: none; margin: 0; padding: 0; }
+.list-row { display: flex; gap: 8px; justify-content: space-between; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
 .tr-main { min-width: 0; flex: 1; }
 .tr-main p { margin: 0; }
 .tr-title { font-weight: 600; font-size: 14px; }
@@ -191,7 +185,7 @@ button.chip { cursor: pointer; }
 .tr-actions .star { font-size: 20px; }
 @media (max-width: 480px) {
   .top h1 { font-size: 15px; }
-  .today-row { flex-wrap: wrap; }
+  .list-row { flex-wrap: wrap; }
   .tr-actions { margin-left: auto; }
 }
 

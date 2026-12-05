@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { suScore, trRank } from '../docs/lib/score.js';
+import { suScore } from '../docs/lib/score.js';
 
 const su = { skills: ['Unity', 'C#', 'Blender'], families: ['Games'], level: 'mid' };
 
@@ -25,10 +25,4 @@ test('level mismatch scales the score down', () => {
 
 test('no profile scores null', () => {
   assert.equal(suScore({ Family: 'Games' }, null), null);
-});
-
-test('trRank uses the family score, 0 when unknown', () => {
-  const scores = { 'game-dev': { score: 0.8 } };
-  assert.equal(trRank({ family: 'game-dev' }, scores), 0.8);
-  assert.equal(trRank({ family: 'nope' }, scores), 0);
 });

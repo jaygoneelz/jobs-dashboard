@@ -72,7 +72,7 @@ const TEMPLATE = `
         <option value="">Any (incl. not stated)</option><option value="25000">£25,000</option><option value="30000">£30,000</option><option value="33400">£33,400 (Skilled Worker new-entrant floor)</option><option value="41700">£41,700 (Skilled Worker general threshold)</option><option value="50000">£50,000</option>
       </select></label>
       <label>Date posted<select id="f-days">
-        <option value="">Any time</option><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option>
+        <option value="">Any time</option><option value="new">New today (latest daily update)</option><option value="1">Posted in the last 24 hours</option><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option>
       </select></label>
       <label>Source<select id="f-source"></select></label>
       <label>Visa sponsorship<select id="f-sponsor">
@@ -266,7 +266,8 @@ function matches(j, f) {
   if (f['f-sponsor'] === 'yes' && !j.sponsor) return false;
   if (f['f-sponsor'] === 'no' && j.sponsor) return false;
   if (f['f-salary'] && !(j.salary_min >= Number(f['f-salary']))) return false;
-  if (f['f-days'] && !(daysAgo(j.posted || j.first_seen) <= Number(f['f-days']))) return false;
+  if (f['f-days'] === 'new') { if (j.first_seen !== S.newest) return false; }
+  else if (f['f-days'] && !(daysAgo(j.posted || j.first_seen) <= Number(f['f-days']))) return false;
   if (f['f-strength']) {
     const b = BAND_RANK[strengthOf(j.family)] || 0;
     const need = { Strong: 3, 'Moderate+': 2, 'Stretch+': 1 }[f['f-strength']];
@@ -408,6 +409,7 @@ async function load() {
   const [tax, jobs, meta] = await Promise.all([ctx.asset('taxonomy/taxonomy.json'), ctx.data('jobs.json'), ctx.data('meta.json')]);
   if (!live()) return;
   S.tax = tax; S.jobs = jobs || []; S.meta = meta || {};
+  S.newest = S.jobs.reduce((m, j) => (j.first_seen > m ? j.first_seen : m), '');
   tax.families.forEach((f) => { S.fam[f.id] = f; });
   tax.clusters.forEach((c) => { S.cl[c.id] = c; });
   rescore();

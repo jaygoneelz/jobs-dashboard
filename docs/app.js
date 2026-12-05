@@ -1,13 +1,12 @@
 import { makeStore, migrate, trackerToggle, resolveSaved } from './lib/store.js';
 import { normalise } from './lib/normalise.js';
-import { pickToday, VIEW_ORDER } from './lib/today.js';
 import { buildProfile, readCvFile } from './lib/cv.js';
-import { suScore, trRank } from './lib/score.js';
 import scaleup from './views/scaleup.js';
 import transferable from './views/transferable.js';
 import eu from './views/eu.js';
 
 const VIEWS = { scaleup, transferable, eu };
+const VIEW_ORDER = ['scaleup', 'transferable', 'eu'];
 const LABEL = { scaleup: 'Scale-up UK', transferable: 'Transferable UK', eu: 'Countries EU' };
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -15,7 +14,7 @@ const store = makeStore();
 const todayIso = () => new Date().toISOString().slice(0, 10);
 const fmtDate = (iso) => (iso ? new Date(iso.slice(0, 10) + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }) : '');
 
-const S = { status: {}, raw: {}, byId: {}, norm: {}, tracker: {}, cv: null, vocab: null, tax: null, trScores: null, current: null, ctx: null };
+const S = { status: {}, raw: {}, byId: {}, norm: {}, tracker: {}, cv: null, vocab: null, tax: null, current: null, ctx: null };
 const cache = new Map();
 
 function getJson(path, force = false) {
@@ -58,20 +57,7 @@ async function loadMatchers() {
   [S.vocab, S.tax] = await Promise.all([getJson('skills.json'), getJson('taxonomy/taxonomy.json')]);
 }
 
-function rescoreTransfer() {
-  S.trScores = null;
-  if (!S.cv?.tr || !S.tax || !window.Matcher) return;
-  S.trScores = {};
-  window.Matcher.score(S.cv.tr, S.tax).forEach((r) => { S.trScores[r.id] = r; });
-}
-
 // Header and toggle
-
-function sweepDate() {
-  const dates = Object.values(S.status.views || {}).map((v) => v?.refreshed_at || '').filter(Boolean).sort();
-  const seen = VIEW_ORDER.flatMap((v) => S.norm[v].map((j) => j.firstSeen)).filter(Boolean).sort();
-  return (S.status.updated_at || dates.at(-1) || seen.at(-1) || '').slice(0, 10);
-}
 
 function renderHeader() {
   const when = S.status.updated_at ? new Date(S.status.updated_at) : null;
@@ -132,7 +118,6 @@ function makeCtx(view) {
     updateProfile(patch) {
       S.cv = { ...S.cv, ...patch };
       store.set('cv', S.cv);
-      renderToday();
     },
     isTracked: (id) => S.tracker[id],
     toggle: (job, kind) => toggleTrack(job, kind),
@@ -156,7 +141,6 @@ function toggleTrack(job, kind) {
   S.tracker = trackerToggle(S.tracker, job, kind, todayIso());
   store.set('tracker', S.tracker);
   renderHeader();
-  renderToday();
   if (!$('#jd-mylist').hidden) renderMyList();
   notify('tracker');
 }
@@ -166,7 +150,7 @@ function row(job, { showView = false } = {}) {
   const listed = S.byId[job.view]?.has(job.id);
   const place = [job.employer, job.city, job.view === 'eu' && job.country && !job.city.includes(job.country) ? job.country : ''].filter(Boolean).join(' · ');
   const meta = [job.salaryText, job.posted ? `Posted ${fmtDate(job.posted)}` : ''].filter(Boolean).join(' · ');
-  return el('li', { class: 'today-row', 'data-id': job.id },
+  return el('li', { class: 'list-row', 'data-id': job.id },
     el('div', { class: 'tr-main' },
       el('p', { class: 'tr-title' }, job.title || 'Untitled role'),
       el('p', { class: 'tr-org' }, place),
@@ -181,36 +165,10 @@ function row(job, { showView = false } = {}) {
       job.url ? el('a', { class: 'btn small', href: job.url, target: '_blank', rel: 'noopener', 'aria-label': `Apply for ${job.title} on ${job.site || 'the original site'}` }, 'Apply ↗') : null));
 }
 
-// Today strip
-
-function renderToday() {
-  const day = sweepDate();
-  const rank = S.cv ? (job) => {
-    const raw = S.byId[job.view]?.get(job.id);
-    if (!raw) return 0;
-    if (job.view === 'transferable') return trRank(raw, S.trScores);
-    return (suScore(raw, S.cv.su)?.score ?? 0) / 100;
-  } : undefined;
-  const groups = day ? pickToday(S.norm, S.status, day, rank) : [];
-  $('#jd-today-h').textContent = day === todayIso() ? 'New today' : day ? `New on ${fmtDate(day)}` : 'New today';
-  const total = groups.reduce((n, g) => n + g.jobs.length + g.more, 0);
-  $('#jd-today-n').textContent = total ? ` · ${total} new` : '';
-  const box = $('#jd-today-groups');
-  if (!groups.length) {
-    box.replaceChildren(el('p', { class: 'hint' }, 'No new roles in the latest sweep.'));
-    return;
-  }
-  box.replaceChildren(...groups.map((g) => el('div', { class: 'today-group', 'data-view': g.view },
-    el('h3', {}, LABEL[g.view], el('span', { class: 'count' }, ` · ${g.jobs.length + g.more} new`), S.cv ? el('span', { class: 'count' }, ' · best matches first') : null),
-    el('ul', { class: 'today-list' }, g.jobs.map((j) => row(j))),
-    g.more ? el('button', { class: 'btn ghost small more', onclick: () => { location.hash = g.view; } }, `+${g.more} more in ${LABEL[g.view]}`) : null)));
-}
-
 // My list
 
 function showMyList(on) {
   $('#jd-mylist').hidden = !on;
-  $('#jd-today').hidden = on;
   $('#jd-view').hidden = on;
   $('#jd-cv').hidden = on;
   $('#jd-mylist-btn').setAttribute('aria-pressed', String(on));
@@ -284,9 +242,7 @@ async function useText(text, label) {
   $('#jd-cv-text').value = '';
   $('#jd-cv-paste').hidden = true;
   cvStatus('');
-  rescoreTransfer();
   renderCv();
-  renderToday();
   notify('profile');
 }
 
@@ -305,10 +261,10 @@ function bind() {
   };
   $('#jd-cv-analyse').onclick = () => useText($('#jd-cv-text').value, 'pasted CV');
   $('#jd-cv-clear').onclick = () => {
-    S.cv = null; S.trScores = null;
+    S.cv = null;
     store.del('cv');
     resetCvFilters();
-    renderCv(); renderToday();
+    renderCv();
     cvStatus('CV profile removed from this browser.');
     notify('profile');
   };
@@ -317,14 +273,12 @@ function bind() {
   }));
   $('#jd-mylist-btn').onclick = () => showMyList($('#jd-mylist').hidden);
   $('#jd-mylist-export').onclick = exportMyList;
-  $('#jd-today').open = store.get('todayOpen', true);
-  $('#jd-today').addEventListener('toggle', (e) => store.set('todayOpen', e.currentTarget.open));
   $('#jd-refresh').onclick = async () => {
     const btn = $('#jd-refresh');
     btn.classList.add('spin');
     await loadData(true);
     btn.classList.remove('spin');
-    renderHeader(); renderToday();
+    renderHeader();
     const v = S.current; S.current = null; mount(v);
   };
   window.addEventListener('hashchange', route);
@@ -337,11 +291,9 @@ async function init() {
   S.tracker = m.tracker;
   S.cv = m.cv;
   if (!store.get('cvFiltersClean')) { resetCvFilters(); store.set('cvFiltersClean', 1); }
-  if (S.cv?.tr) { await loadMatchers(); rescoreTransfer(); }
   bind();
   renderHeader();
   renderCv();
-  renderToday();
   route();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }

@@ -12,7 +12,6 @@ On Android, open it in Chrome → ⋮ → **Install app**. Link straight to a da
 ## Features
 
 - One CV upload ranks roles on all three dashboards. The CV is read in your browser (pdf.js, mammoth) and never uploaded. Only the extracted skills, skill groups and level are kept, and **Remove CV** clears them.
-- **New today** lists the roles first seen in the latest daily sweep, up to 8 per dashboard, best matches first when a CV is loaded.
 - **My list** keeps saved and applied roles from every dashboard in one place on your device, with CSV export. Saved lists from the old separate apps are carried over automatically.
 - Works offline with the last data you loaded.
 
@@ -44,7 +43,7 @@ python scrapers/run_all.py                  # refresh all three datasets
 ## Tests
 
 ```bash
-node --test 'tests/*.test.mjs'              # shared logic: job format, storage carry-over, Today strip, CV profile, scoring
+node --test 'tests/*.test.mjs'              # shared logic: job format, storage carry-over, CV profile, scoring, sponsor search
 node tests/test_match.cjs samples/cv_game_developer.txt
 python -m pytest tests/test_run_all.py      # daily runner isolation
 python tests/smoke.py                       # browser checks (needs Playwright and Chrome)
