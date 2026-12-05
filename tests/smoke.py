@@ -148,6 +148,53 @@ def board_checks(browser, base):
 EXTRA.append(board_checks)
 
 
+def transferable_checks(browser, base):
+    errors = []
+    su = {j['Job ID']: j for j in json.loads((ROOT / 'docs/data/scaleup/jobs.json').read_text())}
+    tr = json.loads((ROOT / 'docs/data/transferable/jobs.json').read_text())
+    shared = next((j for j in tr if j['id'] in su), None)
+    pg = page_for(browser, errors)
+    pg.goto(base + '#transferable', wait_until='networkidle')
+    pg.wait_for_selector('#jd-view .fam')
+    check(pg.locator('#jd-view #cv-file').count() == 0, 'transferable: no second CV upload inside the view')
+    check(pg.locator('#jd-view #jobs .job').count() > 0, 'transferable: openings listed with no CV')
+    pg.set_input_files('#jd-cv-file', str(CV))
+    pg.wait_for_selector('#jd-view .fam .band')
+    check(pg.locator('#jd-view .fam .band.strong').count() >= 1, 'transferable: CV ranks role families with bands')
+    check(pg.locator('#jd-view .fam details.gaps').count() >= 1, 'transferable: shows skills not shown in the CV')
+    btn = pg.locator('#jd-view .fam button:has-text("Show openings")').first
+    fam_count = int(btn.locator('xpath=..').locator('span').inner_text().split()[0])
+    btn.click()
+    pg.wait_for_timeout(300)
+    fid = pg.input_value('#jd-view #f-family')
+    check(bool(fid), 'transferable: Show openings sets the family filter')
+    check(pg.locator('#jd-view #jobs .job').count() == min(fam_count, 40), f'transferable: family filter shows its {fam_count} openings')
+    check(pg.evaluate('location.hash') == '#transferable', 'transferable: inner tabs leave the hash alone')
+    if shared:
+        pg.goto(base + '#scaleup', wait_until='networkidle')
+        pg.wait_for_selector('#jd-view #cards .card')
+        pg.click('#jd-view #toggle-filters')
+        pg.select_option('#jd-view select[data-f=match]', '')
+        pg.fill('#jd-view #q', su[shared['id']]['Title'])
+        pg.wait_for_timeout(400)
+        pg.locator('#jd-view #cards .card').filter(has_text=su[shared['id']]['Employer']).first.locator('.star').click()
+        pg.goto(base + '#transferable', wait_until='networkidle')
+        pg.wait_for_selector('#jd-view #jobs .job')
+        pg.click('#jd-view #reset')
+        pg.fill('#jd-view #f-q', shared['title'])
+        pg.wait_for_timeout(300)
+        row = pg.locator('#jd-view #jobs .job').filter(has_text=shared['employer']).first
+        check(row.locator('.save').inner_text() == 'Saved ✓', 'transferable: a role saved in Scale-up shows as saved here')
+        pg.click('#jd-mylist-btn')
+        check(pg.locator('#jd-mylist .today-row').count() == 1, 'a role in two dashboards appears once in My list')
+        pg.click('#jd-mylist-btn')
+    check(no_hscroll(pg), 'transferable: no horizontal scroll at 400px')
+    check(not errors, f'transferable: no page errors ({errors[:2]})')
+
+
+EXTRA.append(transferable_checks)
+
+
 def main():
     base = sys.argv[1] if len(sys.argv) > 1 else None
     srv = None
