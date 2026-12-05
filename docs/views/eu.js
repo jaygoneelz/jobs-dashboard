@@ -26,7 +26,7 @@ export default makeJobBoard({
   extraFile: 'thresholds.json',
   orgTab: 'Employers',
   defaults: { match: 'good', family: '', sen: '', country: '', city: '', emp: '', source: '', visa: '', thr: '', lang: '', days: '', newOnly: false, q: '' },
-  intro: "Games, tech, media and communications roles in <b>Germany, Ireland, Finland and the Netherlands</b>, from employers' own job boards and the Adzuna API. Each role shows its visa signal, the language it needs, and whether the advertised salary meets the work-permit threshold. Updated every day.",
+  intro: "Games, tech, media and communications roles in <b>Germany, Ireland, Finland and the Netherlands</b>, from employers' own job boards. Each role shows its visa signal, the language it needs, and whether the advertised salary meets the work-permit threshold. Updated every day.",
   filtersHtml: `
       <label>Country <select data-f="country" data-opts="Country"></select></label>
       <label>City <select data-f="city" data-opts="City Group"></select></label>
@@ -35,7 +35,6 @@ export default makeJobBoard({
         <select data-f="source">
           <option value="">All sources</option>
           <option value="Company careers site">Company careers sites</option>
-          <option value="Adzuna">Adzuna</option>
         </select>
       </label>
       <label>Visa signal
@@ -73,7 +72,7 @@ export default makeJobBoard({
       <h2>What this is</h2>
       <p>A free list of open games, tech, media and communications roles in Germany, Ireland, Finland and the Netherlands, built for non-EU applicants. Media and communications roles in Germany, the Netherlands and Finland often need the local language: use the Language filter to hide those. Each role shows whether the employer is a known visa sponsor and whether the advertised salary meets the national work-permit threshold.</p>
       <h2>Where the jobs come from</h2>
-      <p>Every day the list is rebuilt from employers' public job-board feeds (Greenhouse, Lever, Ashby, Personio, Recruitee, Teamtailor, Workable, SmartRecruiters) and, for Germany and the Netherlands, the Adzuna job board's official API. No site that forbids automated access or uses bot checks is read. "Apply" always takes you to the original ad.</p>
+      <p>Every day the list is rebuilt from employers' public job-board feeds (Greenhouse, Lever, Ashby, Personio, Recruitee, Teamtailor, Workable, SmartRecruiters). No site that forbids automated access or uses bot checks is read. "Apply" always takes you to the original ad.</p>
       <h2>Visa signals</h2>
       <p><b>Netherlands:</b> the employer is checked against the <a href="https://ind.nl/en/public-register-recognised-sponsors/public-register-work" target="_blank" rel="noopener">IND public register of recognised sponsors</a>. Only recognised sponsors can hire through the highly skilled migrant route. <b>Ireland:</b> the employer is checked against the government's <a href="https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/statistics/" target="_blank" rel="noopener">list of companies issued employment permits</a> this year. <b>Germany and Finland</b> have no public sponsor register, so any employer can hire you if the role meets the rules. The ad's own wording (visa or relocation help, or "no sponsorship") is shown too.</p>
       <h2>Salary thresholds</h2>
@@ -114,11 +113,10 @@ export default makeJobBoard({
   metaText(meta) {
     const when = meta.updated_at ? new Date(meta.updated_at) : null;
     const failed = (meta.boards_failed || []).length;
-    const adz = meta.adzuna_queries_ok ? ` Adzuna: ${meta.adzuna_roles} roles.` : ' Adzuna not searched.';
     const regs = Object.entries(meta.register_errors || {}).map(([k, v]) => `${k} register not reachable (${v}).`).join(' ');
     return {
       updated: when ? `Updated ${when.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}` : '',
-      detail: `Last update: ${meta.boards_ok ?? '?'} employer job boards checked${failed ? `, ${failed} not reachable (${meta.boards_failed.join(', ')})` : ''}.${adz} ${meta.closed_since_last_run ?? 0} roles closed since the previous update. ${regs}`,
+      detail: `Last update: ${meta.boards_ok ?? '?'} employer job boards checked${failed ? `, ${failed} not reachable (${meta.boards_failed.join(', ')})` : ''}. ${meta.closed_since_last_run ?? 0} roles closed since the previous update. ${regs}`,
     };
   },
   afterLoad: renderThresholds,

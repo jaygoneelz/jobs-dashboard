@@ -15,7 +15,6 @@ export default makeJobBoard({
           <option value="">All sources</option>
           <option value="Company careers site">Company careers sites</option>
           <option value="Reed">Reed</option>
-          <option value="Adzuna">Adzuna</option>
         </select>
       </label>
       <label>Permit signal
@@ -36,7 +35,7 @@ export default makeJobBoard({
       <h2>What this is</h2>
       <p>A free list of open UK jobs at every company on the Home Office register licensed to sponsor the <b>Scale-up visa</b>. That visa needs only six months of sponsorship from an approved fast-growing UK business. After that you can change employer without a new sponsor. Check the rules on <a href="https://www.gov.uk/scale-up-worker-visa" target="_blank" rel="noopener">GOV.UK</a>.</p>
       <h2>Where the jobs come from</h2>
-      <p>Every day the list is rebuilt from the latest sponsor register, the companies' own careers sites (Greenhouse, Ashby, Workable, Workday, Teamtailor, Recruitee, Pinpoint, SmartRecruiters, Factorial and others), and the Reed and Adzuna job boards' official APIs. A role found on both a company site and a job board appears once, with the company's own link. "Apply" always takes you to the original ad. Sponsor list from the <a href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers" target="_blank" rel="noopener">Home Office register</a>.</p>
+      <p>Every day the list is rebuilt from the latest sponsor register, the companies' own careers sites (Greenhouse, Ashby, Workable, Workday, Teamtailor, Recruitee, Pinpoint, SmartRecruiters, Factorial and others), and the Reed job board's official API. A role found on both a company site and a job board appears once, with the company's own link. "Apply" always takes you to the original ad. Sponsor list from the <a href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers" target="_blank" rel="noopener">Home Office register</a>.</p>
       <h2>CV matching</h2>
       <p>When you add your CV, your browser reads it and picks out role types and skills from a fixed list. Each role is scored on whether it's a role type you chose and how many of its listed skills appear in your CV, adjusted for your level. Your CV isn't uploaded or sent anywhere. Only the role types, skills and level are remembered on this device, and "Remove CV" clears them.</p>
       <p>It's keyword matching, so treat it as a sorting aid rather than a verdict. Roles with only a short description are matched mostly on role type.</p>

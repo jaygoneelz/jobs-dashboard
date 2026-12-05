@@ -97,7 +97,7 @@ const TEMPLATE = `
       <ul>
         <li><strong>Skills taxonomy:</strong> 35 skill groups and 27 role families, each linked to an ESCO occupation and its essential skills, an O*NET occupation code and a UK SOC 2020 code. <a href="https://github.com/jaygoneelz/jobs-dashboard/blob/main/scrapers/transferable/TAXONOMY.md" target="_blank" rel="noopener">Full design and scoring rules</a>.</li>
         <li><strong>Pay:</strong> full-time gross annual pay for each family's SOC 2020 group, from ONS ASHE 2026 provisional, Table 14.7a (published 22 October 2026). The lower quartile covers everyone in that occupation, not only new starters, so treat it as the lower end of typical pay rather than a starting salary.</li>
-        <li><strong>Openings:</strong> employers' own public job boards (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Teamtailor, Recruitee, Pinpoint, Workday) and the official Reed and Adzuna APIs. Refreshed daily. Every Apply button opens the original advert and names the site.</li>
+        <li><strong>Openings:</strong> employers' own public job boards (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Teamtailor, Recruitee, Pinpoint, Workday) and the official Reed API. Refreshed daily. Every Apply button opens the original advert and names the site.</li>
         <li><strong>Salary filter thresholds:</strong> £41,700 is the Skilled Worker general salary threshold and £33,400 the reduced floor for new entrants, as published on <a href="https://www.gov.uk/skilled-worker-visa/your-job" target="_blank" rel="noopener">gov.uk</a> (checked 2 Dec 2026). The going rate for each occupation can be higher, so check gov.uk.</li>
         <li><strong>Visa sponsors:</strong> the latest Home Office <a href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers" target="_blank" rel="noopener">register of licensed sponsors</a>, Skilled Worker and Scale-up routes, matched by employer name.</li>
       </ul>
@@ -112,7 +112,7 @@ const TEMPLATE = `
         <li>This service uses the ESCO classification of the European Commission.</li>
         <li>Includes information from the O*NET 30.3 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 licence. Adapted: occupation codes only. O*NET® is a trademark of USDOL/ETA.</li>
         <li>Contains public sector information licensed under the Open Government Licence v3.0 (ONS ASHE, ONS SOC 2020, Home Office register of licensed sponsors).</li>
-        <li>Job data from <a href="https://www.reed.co.uk" target="_blank" rel="noopener">reed.co.uk</a> and <a href="https://www.adzuna.co.uk" target="_blank" rel="noopener">Jobs by Adzuna</a> where shown.</li>
+        <li>Job data from <a href="https://www.reed.co.uk" target="_blank" rel="noopener">reed.co.uk</a> where shown.</li>
         <li>PDF reading by pdf.js (Apache 2.0); DOCX reading by mammoth.js (BSD 2-Clause).</li>
       </ul>
     </details>

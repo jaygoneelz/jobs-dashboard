@@ -150,19 +150,6 @@ def main():
 
     rows, status = scrape.run()
     failed = {s['Employer'] for s in status if s['Status'] != 'ok'}
-    seen = {(scrape.strip(r['Employer']).lower(), r['Title'].lower(), r['Country']) for r in rows}
-
-    adz_status = []
-    app_id, app_key = os.environ.get('ADZUNA_APP_ID'), os.environ.get('ADZUNA_APP_KEY')
-    if app_id and app_key:
-        adz_rows, adz_status = scrape.adzuna_run(app_id, app_key)
-        for r in adz_rows:
-            key = (r['Employer'].lower(), r['Title'].lower(), r['Country'])
-            if key not in seen:
-                seen.add(key)
-                rows.append(r)
-    else:
-        print('Adzuna keys not set: skipping Adzuna', flush=True)
 
     errors = {}
     try:
@@ -189,7 +176,7 @@ def main():
         r['Visa'] = visa_signal(r, ind, dete, dete_year)
         r['Threshold'] = threshold_check(r)
         r['City Group'] = city_group(r)
-        r['Source'] = 'Adzuna' if r.get('ATS') == 'Adzuna' else 'Company careers site'
+        r['Source'] = 'Company careers site'
         p = prev.get(r['Job ID'])
         r['First Seen'] = p.get('First Seen', '') if p else ('' if first_run else TODAY)
         if not r.get('Stale'):
@@ -214,7 +201,6 @@ def main():
         'updated_at': NOW.isoformat(timespec='minutes'),
         'roles': len(out), 'out_of_scope_skipped': len(rows) - len(out), 'new_today': sum(1 for r in out if r['First Seen'] == TODAY), 'closed_since_last_run': closed,
         'boards_ok': len(status) - len(failed), 'boards_failed': sorted(failed),
-        'adzuna_roles': sum(1 for r in out if r['Source'] == 'Adzuna'), 'adzuna_queries_ok': sum(1 for a in adz_status if a['Status'] == 'ok'),
         'ind_register': IND_URL if ind is not None else '', 'dete_register': dete_url, 'register_errors': errors,
         'by_country': {c: sum(1 for r in out if r['Country'] == c) for c in THRESHOLDS['countries']},
     }

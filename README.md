@@ -26,14 +26,13 @@ On Android, open it in Chrome → ⋮ → **Install app**. Link straight to a da
 | Transferable | `scrapers/transferable/` (taxonomy in `scrapers/transferable/taxonomy/`, design in `TAXONOMY.md`) | `docs/data/transferable/` |
 | EU | `scrapers/eu/` | `docs/data/eu/` |
 
-Jobs come only from employers' public job-board feeds and the official Reed and Adzuna APIs. No site that forbids automated access or uses bot checks is read.
+Jobs come only from employers' public job-board feeds and the official Reed API. No site that forbids automated access or uses bot checks is read.
 
-### API keys (optional)
+### Reed API key (optional, free)
 
-Add these as repository secrets (Settings → Secrets and variables → Actions). A portal without its key is skipped.
+Add this as a repository secret (Settings → Secrets and variables → Actions). Reed is free; without the key it is skipped.
 
 - `REED_API_KEY`
-- `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`
 
 ## Run it locally
 

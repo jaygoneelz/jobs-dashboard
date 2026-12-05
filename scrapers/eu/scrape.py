@@ -1,4 +1,4 @@
-"""Fetch roles in Germany, Ireland, Finland and the Netherlands from public ATS job boards and the Adzuna API.
+"""Fetch roles in Germany, Ireland, Finland and the Netherlands from public ATS job boards.
 
 Only public JSON/XML/RSS endpoints that the boards publish for their own careers pages are used.
 Sources come from sources.csv. 3-6 s random delay between boards, errors skipped.
@@ -319,38 +319,4 @@ def run(sources=None, delay=(2, 4)):
             status.append({'Employer': src['employer'], 'Country': src['country'], 'ATS': src['ats'], 'Board': src['board_url'], 'Roles': 0, 'Status': f'error: {str(e)[:80]}'})
             print(f"[{i}/{len(sources)}] {src['employer']}: skipped ({e})", flush=True)
         time.sleep(random.uniform(*delay))
-    return list(jobs.values()), status
-
-
-# Adzuna's official API covers Germany and the Netherlands (not Ireland or Finland).
-ADZUNA_COUNTRIES = {'de': 'Germany', 'nl': 'Netherlands'}
-ADZUNA_QUERIES = ['game developer', 'gameplay programmer', 'unity developer', 'unreal engine', 'technical artist', 'game designer',
-                  'junior software developer', 'graduate software engineer', 'junior c# developer', 'junior c++ developer']
-KEEP_FAMILIES = {'Game Development', 'Software Engineering', 'Data & AI', 'Design & UX', 'QA & Testing', 'DevOps & Infrastructure', 'Security'}
-
-
-def adzuna_run(app_id, app_key):
-    jobs, status = {}, []
-    for cc, country in ADZUNA_COUNTRIES.items():
-        for q in ADZUNA_QUERIES:
-            params = urllib.parse.urlencode({'app_id': app_id, 'app_key': app_key, 'what': q, 'results_per_page': 50, 'max_days_old': 60, 'content-type': 'application/json'})
-            try:
-                d = json.loads(fetch(f'https://api.adzuna.com/v1/api/jobs/{cc}/search/1?{params}'))
-                n = 0
-                for j in d.get('results', []):
-                    emp = (j.get('company') or {}).get('display_name') or 'Unknown employer'
-                    lab, ann = '', None
-                    if j.get('salary_min') and not int(j.get('salary_is_predicted', 0) or 0):
-                        lo, hi = int(j['salary_min']), int(j.get('salary_max') or j['salary_min'])
-                        lab, ann = f'€{lo:,}' + (f' – €{hi:,}' if hi != lo else '') + ' per year', lo
-                    src = {'employer': emp, 'type': 'Job board listing'}
-                    r = job(src, 'Adzuna', j['id'], j.get('title', ''), (j.get('location') or {}).get('display_name', ''), country,
-                            j.get('redirect_url', ''), (j.get('created') or '')[:10], j.get('description', ''), lab, ann)
-                    if r['Family'] in KEEP_FAMILIES:
-                        jobs.setdefault(r['Job ID'], r)
-                        n += 1
-                status.append({'Query': f'{cc}: {q}', 'Roles': n, 'Status': 'ok'})
-            except Exception as e:
-                status.append({'Query': f'{cc}: {q}', 'Roles': 0, 'Status': f'error: {str(e)[:80]}'})
-            time.sleep(random.uniform(1.5, 3))
     return list(jobs.values()), status

@@ -28,7 +28,7 @@
 - **CV handling:** CV text is never stored or sent anywhere. Only the extracted profile is stored.
 - **View ids:** `scaleup`, `transferable`, `eu`. Hashes: `#scaleup`, `#transferable`, `#eu`. The default for first-time visitors is `scaleup`.
 - **Schedule:** the workflow runs daily at cron `41 5 * * *`, plus `workflow_dispatch`, and installs `playwright==1.48.0` chromium.
-- **Secrets:** `REED_API_KEY`, `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`, all optional. A portal without its key is skipped.
+- **Secrets:** `REED_API_KEY`, all optional. A portal without its key is skipped.
 - **Failed sweep:** a view whose sweep fails keeps its previous data.
 - **Phone layout:** works at 400 px wide with no horizontal scroll.
 - **Code style:** no banner comments, and comments only where they earn it.

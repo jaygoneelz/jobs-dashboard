@@ -76,7 +76,7 @@ def main():
     # keep last known roles for sources that failed this run
     cutoff = (NOW - timedelta(days=14)).date().isoformat()
     for j in prev_jobs.values():
-        lost_portal = j.get('ATS') in ('Reed', 'Adzuna') and j['ATS'] not in portal_ok
+        lost_portal = j.get('ATS') == 'Reed' and j['ATS'] not in portal_ok
         if (j['Employer'] in failed or lost_portal) and j['Job ID'] not in {r['Job ID'] for r in rows}:
             if (j.get('Last Seen') or TODAY) >= cutoff:
                 rows.append(dict(j, Stale=True, **{'Last Seen': j.get('Last Seen') or TODAY}))
@@ -90,7 +90,7 @@ def main():
         if not r.get('City', '').strip() and r['Employer'] == 'Community Fibre Limited':
             r['City'] = 'London'
         r['City Group'] = city_group(r.get('City', ''))
-        r['Source'] = r.get('ATS') if r.get('ATS') in ('Reed', 'Adzuna') else 'Company careers site'
+        r['Source'] = 'Reed' if r.get('ATS') == 'Reed' else 'Company careers site'
         p = prev_jobs.get(r['Job ID'])
         r['First Seen'] = p.get('First Seen', '') if p else ('' if first_run else TODAY)
         if not r.get('Stale'):
@@ -136,7 +136,7 @@ def main():
         'roles': len(out), 'new_today': sum(1 for r in out if r['First Seen'] == TODAY),
         'closed_since_last_run': len(closed),
         'sources_ok': len(status) - len(failed), 'sources_failed': sorted(failed),
-        'portals': sorted(portal_ok), 'portal_roles': len([r for r in out if r.get('Source') in ('Reed', 'Adzuna')]),
+        'portals': sorted(portal_ok), 'portal_roles': len([r for r in out if r.get('Source') == 'Reed']),
     }
     (DATA / 'jobs.json').write_text(json.dumps(out, ensure_ascii=False, indent=0))
     (DATA / 'sponsors.json').write_text(json.dumps(sponsors, ensure_ascii=False, indent=0))

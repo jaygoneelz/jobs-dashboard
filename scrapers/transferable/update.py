@@ -1,8 +1,8 @@
-"""Daily refresh: read verified employer job boards and the Reed / Adzuna APIs, keep roles that map to a
+"""Daily refresh: read verified employer job boards and the Reed API, keep roles that map to a
 role family in the taxonomy, flag licensed sponsors, and write docs/data/jobs.json and meta.json.
 
 Run: python scraper/update.py
-Env: REED_API_KEY, ADZUNA_APP_ID, ADZUNA_APP_KEY (optional; a portal without its key is skipped)
+Env: REED_API_KEY (optional; Reed is skipped without it)
 """
 import base64, csv, html, io, json, os, random, re, sys, threading, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
@@ -18,7 +18,7 @@ NOW = datetime.now(timezone.utc)
 TODAY = NOW.date().isoformat()
 GRACE_DAYS = 7          # keep last-known roles of a source that failed today for up to this long
 SITE = dict(gh='Greenhouse', lever='Lever', levereu='Lever', ashby='Ashby', sr='SmartRecruiters', workable='Workable',
-            tt='Teamtailor', rec='Recruitee', pin='Pinpoint', workday='Workday', reed='Reed', adzuna='Adzuna')
+            tt='Teamtailor', rec='Recruitee', pin='Pinpoint', workday='Workday', reed='Reed')
 
 log = lambda *a: print(*a, flush=True)
 
@@ -337,29 +337,6 @@ def run_reed(key):
     return jobs, calls
 
 
-def run_adzuna(app_id, app_key):
-    jobs, calls = [], 0
-    for fid, q in portal_queries():
-        qs = urllib.parse.urlencode({'app_id': app_id, 'app_key': app_key, 'what_phrase': q, 'results_per_page': 50,
-                                     'max_days_old': 30, 'content-type': 'application/json'})
-        for j in fetch(f'https://api.adzuna.com/v1/api/jobs/gb/search/1?{qs}').get('results', []):
-            predicted = str(j.get('salary_is_predicted', '0')) == '1'
-            sal = ('', None) if predicted else salary_text(j.get('salary_min'), j.get('salary_max'))
-            r = row('adzuna', j.get('id'), j.get('title'), (j.get('company') or {}).get('display_name'),
-                    ((j.get('location') or {}).get('display_name') or '') + ' (UK)', j.get('redirect_url'),
-                    iso(j.get('created')), sal, 'Adzuna')
-            if r:
-                jobs.append(r)
-        calls += 1
-        time.sleep(random.uniform(2, 4))
-    return jobs, calls
-
-
-# ---------- sponsor register ----------
-STOP = {'ltd', 'limited', 'llp', 'plc', 'inc', 'uk', 'u', 'k', 'holdings', 'group', 'services', 'the', 'company', 'co',
-        'gb', 'europe', 'international', 'llc', 'gmbh', 'branch', 'london'}
-
-
 def norm_name(n):
     m = re.search(r'\b(?:t/a|trading as)\s+(.+)$', n or '', re.I)
     n = (m.group(1) if m else n or '').lower().replace('&', ' and ')
@@ -411,8 +388,7 @@ def main():
     jobs, board_status = run_boards()
     portals, failed_sites = [], set()
     reed_key = os.environ.get('REED_API_KEY')
-    az_id, az_key = os.environ.get('ADZUNA_APP_ID'), os.environ.get('ADZUNA_APP_KEY')
-    for name, ok, fn, args in (('Reed', bool(reed_key), run_reed, (reed_key,)), ('Adzuna', bool(az_id and az_key), run_adzuna, (az_id, az_key))):
+    for name, ok, fn, args in (('Reed', bool(reed_key), run_reed, (reed_key,))):
         if not ok:
             log(f'{name}: no API key set, skipped')
             portals.append(dict(name=name, status='skipped (no key)', roles=0))
@@ -435,7 +411,7 @@ def main():
 
     # dedupe: same id, then same employer + title + city across sites (employer board wins over portals)
     out, keys = {}, set()
-    jobs.sort(key=lambda j: j['site'] in ('Reed', 'Adzuna'))
+    jobs.sort(key=lambda j: j['site'] == 'Reed')
     for j in jobs:
         k = (norm_name(j['employer']), j['title'].lower(), j['city'].lower())
         if j['id'] in out or k in keys:

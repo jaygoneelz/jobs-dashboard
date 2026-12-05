@@ -338,22 +338,6 @@ def employer_matches(found, sponsor):
         return False
     return f == s if len(s) == 1 else f[:len(s)] == s
 
-def adzuna_jobs(sponsor, app_id, app_key):
-    q = urllib.parse.urlencode({'app_id': app_id, 'app_key': app_key, 'what': clean_name(sponsor), 'results_per_page': 50, 'content-type': 'application/json'})
-    d = json.loads(fetch(f'https://api.adzuna.com/v1/api/jobs/gb/search/1?{q}'))
-    out = []
-    for j in d.get('results', []):
-        if not employer_matches((j.get('company') or {}).get('display_name'), sponsor):
-            continue
-        sal = ''
-        if j.get('salary_min') and not int(j.get('salary_is_predicted', 0) or 0):
-            lo, hi = int(j['salary_min']), int(j.get('salary_max') or j['salary_min'])
-            sal = f'£{lo:,}' + (f' - £{hi:,}' if hi != lo else '')
-        city = (j.get('location') or {}).get('display_name', '')
-        r = job(sponsor, 'Adzuna', j['id'], j.get('title', ''), city, j.get('redirect_url', ''), (j.get('created') or '')[:10], j.get('description', ''), sal)
-        out.append(r)
-    return out
-
 def reed_jobs(sponsor, key):
     q = urllib.parse.urlencode({'keywords': clean_name(sponsor), 'resultsToTake': 100})
     req = urllib.request.Request(f'https://www.reed.co.uk/api/1.0/search?{q}', headers={
@@ -378,12 +362,12 @@ def reed_jobs(sponsor, key):
     return out
 
 def portal_run(sponsors, skip=()):
-    """Search Reed and Adzuna for each sponsor. Returns (jobs, status). Portals without keys are skipped."""
-    keys = {'Adzuna': (os.environ.get('ADZUNA_APP_ID'), os.environ.get('ADZUNA_APP_KEY')), 'Reed': os.environ.get('REED_API_KEY')}
-    enabled = [p for p in ('Reed', 'Adzuna') if (all(keys[p]) if p == 'Adzuna' else keys[p])]
+    """Search Reed for each sponsor. Returns (jobs, status). Skipped without a key."""
+    keys = {'Reed': os.environ.get('REED_API_KEY')}
+    enabled = [p for p in ('Reed',) if keys[p]]
     jobs, status = [], []
     if not enabled:
-        print('Portals: no API keys set, skipping Reed and Adzuna', flush=True)
+        print('Portals: no Reed API key set, skipping Reed', flush=True)
         return jobs, status
     names = [s for s in sponsors if s not in skip]
     for b in range(0, len(names), 10):
@@ -391,7 +375,7 @@ def portal_run(sponsors, skip=()):
         for sponsor in names[b:b + 10]:
             for p in enabled:
                 try:
-                    found = reed_jobs(sponsor, keys['Reed']) if p == 'Reed' else adzuna_jobs(sponsor, *keys['Adzuna'])
+                    found = reed_jobs(sponsor, keys['Reed'])
                     jobs += found
                     status.append({'Employer': sponsor, 'Portal': p, 'UK jobs': len(found), 'Status': 'ok'})
                     if found:

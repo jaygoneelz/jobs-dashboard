@@ -64,7 +64,7 @@ Jay runs three self-updating job apps: `uk-scaleup-jobs`, `uk-transferable-jobs`
   - Uses its own lowercase records (`title`, `url`, `family`, `sponsor`, `salary_min`), with no per-role skills.
   - Matches by taxonomy (`taxonomy.json`, `match.js`) and has a JS test (`taxonomy/test_match.js`).
 - **Bug found:** Scale-up and EU both store data under unprefixed keys (`tracker`, `filters`, `cvProfile`) on the same address. Today they overwrite each other's saved list and filters, depending on which app was opened last. Transferable uses `tsj.*` keys and isn't affected.
-- **Secrets:** the workflows use `REED_API_KEY`, `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`. Each portal is skipped when its key is missing.
+- **Secrets:** the workflows use `REED_API_KEY`. Each portal is skipped when its key is missing.
 
 ## Design
 
@@ -154,7 +154,7 @@ jobs-dashboard/
 
 ## Setup only Jay can do
 
-- Copy `REED_API_KEY`, `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` into the new repo's Actions secrets, if he has them. Each portal is skipped until its key is added.
+- Copy `REED_API_KEY` into the new repo's Actions secrets, if he has them. Each portal is skipped until its key is added.
 - Turn on GitHub Pages from `main` / `docs`, if it can't be done from the session.
 
 ## Left to the builder
