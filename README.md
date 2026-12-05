@@ -1,6 +1,6 @@
 # Jobs Dashboard
 
-Three free job dashboards in one app, refreshed every day:
+Four free job dashboards in one app, refreshed every day:
 
 - **Scale-up (UK):** every UK role at companies licensed to sponsor the Scale-up visa, with each ad's permit signal and the full sponsor list.
 - **Transferable (UK):** upload your CV to see which UK role families your experience transfers to, the skills your CV doesn't show yet, ONS pay for each family, and live openings. Covers tech, games, business, hospitality, and media and communications (journalism, editing, PR, content, social media, broadcast, policy). Includes a **visa sponsor check** that searches the full Home Office register of Skilled Worker and Scale-up sponsors.
