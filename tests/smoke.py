@@ -222,6 +222,31 @@ def sponsor_checks(browser, base):
 EXTRA.append(sponsor_checks)
 
 
+def visa_filter_checks(browser, base):
+    errors = []
+    tr = json.loads((ROOT / 'docs/data/transferable/jobs.json').read_text())
+    pg = page_for(browser, errors)
+    pg.goto(base + '#transferable', wait_until='networkidle')
+    pg.wait_for_selector('#jd-view #jobs .job')
+    pg.click('#jd-view #reset')
+    opts = pg.locator('#jd-view #f-sponsor option').all_inner_texts()
+    check(len(opts) == 3 and 'Graduate visa' in opts[2], f'visa filter has all / sponsors / not on register ({opts})')
+    check(pg.locator('#jd-view #jobs .job').count() == min(len(tr), 40), 'all jobs shown by default, sponsored or not')
+    pg.select_option('#jd-view #f-sponsor', 'yes')
+    pg.wait_for_timeout(300)
+    badges = pg.locator('#jd-view #jobs .job').evaluate_all("els => els.map(e => e.querySelector('.badge.sponsor') ? 1 : 0)")
+    check(badges and all(badges), 'sponsors only: every job has a licensed-sponsor badge')
+    pg.select_option('#jd-view #f-sponsor', 'no')
+    pg.wait_for_timeout(300)
+    n_no = sum(1 for j in tr if not j.get('sponsor'))
+    nos = pg.locator('#jd-view #jobs .job').evaluate_all("els => els.map(e => e.querySelector('.badge.nosponsor') ? 1 : 0)")
+    check(len(nos) == min(n_no, 40) and n_no > 0 and all(nos), f'not on register: {n_no} jobs, each badged')
+    check(not errors, f'visa filter: no page errors ({errors[:2]})')
+
+
+EXTRA.append(visa_filter_checks)
+
+
 def offline_checks(browser, base):
     errors = []
     ctx = browser.new_context(viewport={'width': 400, 'height': 900}, service_workers='allow')

@@ -268,3 +268,4 @@ main a { color: var(--accent); }
 .v-tr .sp-results li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); }
 .v-tr .sp-results li > div { min-width: 0; }
 .v-tr .sp-name { font-weight: 600; font-size: .92rem; }
+.v-tr .badge.nosponsor { color: var(--muted); border-style: dashed; }

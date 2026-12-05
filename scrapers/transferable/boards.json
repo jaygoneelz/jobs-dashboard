@@ -294,6 +294,12 @@
   "route": "Skilled Worker"
  },
  {
+  "employer": "Brunswick Group",
+  "ats": "gh",
+  "ref": "brunswickgroup",
+  "route": ""
+ },
+ {
   "employer": "Build A Rocket Boy Limited",
   "ats": "pin",
   "ref": "buildarocketboy",
@@ -750,6 +756,12 @@
   "route": "Skilled Worker"
  },
  {
+  "employer": "Hearst UK",
+  "ats": "gh",
+  "ref": "hearst",
+  "route": ""
+ },
+ {
   "employer": "Hedgehog Lab Limited",
   "ats": "pin",
   "ref": "hedgehoglab",
@@ -996,6 +1008,12 @@
   "route": "Skilled Worker"
  },
  {
+  "employer": "MHP Group",
+  "ats": "tt",
+  "ref": "mhpgroup",
+  "route": ""
+ },
+ {
   "employer": "Mia-Platform UK",
   "ats": "rec",
   "ref": "miaplatform",
@@ -1062,6 +1080,12 @@
   "route": "Skilled Worker"
  },
  {
+  "employer": "National World",
+  "ats": "sr",
+  "ref": "jpimedia",
+  "route": ""
+ },
+ {
   "employer": "Nationwide Platforms Limited",
   "ats": "pin",
   "ref": "nationwideplatforms",
@@ -1084,6 +1108,12 @@
   "ats": "lever",
   "ref": "theathletic",
   "route": "Skilled Worker"
+ },
+ {
+  "employer": "Newsweek",
+  "ats": "gh",
+  "ref": "newsweek",
+  "route": ""
  },
  {
   "employer": "Nexus Frontier Tech Ltd",

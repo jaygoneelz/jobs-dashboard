@@ -29,7 +29,7 @@ const TEMPLATE = `
 
   <section id="sponsors-section" class="card">
     <h2>Visa sponsors</h2>
-    <p class="muted">Every opening below is at an employer on the Home Office register of licensed sponsors (Skilled Worker or Scale-up route). Search the full register to check any employer, and see its open roles here.</p>
+    <p class="muted">Openings below come from employers on the Home Office register of licensed sponsors <em>and</em> from employers who aren't on it. If you need a work visa, filter to licensed sponsors. If you don't (for example on a Graduate visa or with settled status), every role is open to you. Search the full register to check any employer and see its open roles here.</p>
     <label class="sp-search"><span class="small muted">Employer name</span><input id="sp-q" type="search" placeholder="e.g. Reach, Guardian, NHS, Deloitte" autocomplete="off"></label>
     <p class="muted small" id="sp-status" role="status"></p>
     <ul id="sp-results" class="sp-results"></ul>
@@ -75,7 +75,9 @@ const TEMPLATE = `
         <option value="">Any time</option><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option>
       </select></label>
       <label>Source<select id="f-source"></select></label>
-      <label class="check"><input type="checkbox" id="f-sponsor"> Visa-sponsoring employers only</label>
+      <label>Visa sponsorship<select id="f-sponsor">
+        <option value="">All jobs, sponsored or not</option><option value="yes">Licensed sponsors only</option><option value="no">Not on the sponsor register (e.g. Graduate visa)</option>
+      </select></label>
     </div>
     <div class="actions">
       <span id="count" class="muted"></span>
@@ -83,7 +85,7 @@ const TEMPLATE = `
       <button class="btn" id="reset" type="button">Clear filters</button>
       <button class="btn" id="export" type="button">Export CSV</button>
     </div>
-    <p class="muted small" id="sponsor-note" hidden>“Licensed sponsor” means the employer's name matches the Home Office register of licensed sponsors (Skilled Worker or Scale-up route). It doesn't mean this role will be sponsored: check the advert and confirm visa details on <a href="https://www.gov.uk/skilled-worker-visa" target="_blank" rel="noopener">gov.uk</a>.</p>
+    <p class="muted small" id="sponsor-note" hidden>On a Graduate visa you can take any role, but if you plan to switch to a Skilled Worker visa later, the employer will need to be on the register. “Licensed sponsor” means the employer's name matches the Home Office register of licensed sponsors (Skilled Worker or Scale-up route). It doesn't mean this role will be sponsored: check the advert and confirm visa details on <a href="https://www.gov.uk/skilled-worker-visa" target="_blank" rel="noopener">gov.uk</a>.</p>
     <ul id="jobs" class="jobs"></ul>
     <button class="btn wide" id="more" type="button" hidden>Show more</button>
   </section>
@@ -261,7 +263,8 @@ function matches(j, f) {
   if (f['f-seniority'] && j.seniority !== f['f-seniority']) return false;
   if (f['f-city'] && j.city !== f['f-city']) return false;
   if (f['f-source'] && j.site !== f['f-source']) return false;
-  if (f['f-sponsor'] && !j.sponsor) return false;
+  if (f['f-sponsor'] === 'yes' && !j.sponsor) return false;
+  if (f['f-sponsor'] === 'no' && j.sponsor) return false;
   if (f['f-salary'] && !(j.salary_min >= Number(f['f-salary']))) return false;
   if (f['f-days'] && !(daysAgo(j.posted || j.first_seen) <= Number(f['f-days']))) return false;
   if (f['f-strength']) {
@@ -297,7 +300,7 @@ function renderJobs() {
   const list = filtered();
   const ul = $('#jobs');
   ul.replaceChildren();
-  $('#sponsor-note').hidden = !$('#f-sponsor').checked;
+  $('#sponsor-note').hidden = !$('#f-sponsor').value;
   $('#f-strength').disabled = !S.profile;
   $('#f-strength').title = S.profile ? '' : 'Add your CV to filter by transfer strength';
   $('#count').textContent = `${list.length.toLocaleString('en-GB')} of ${S.jobs.length.toLocaleString('en-GB')} openings` + (S.employer ? ` at ${S.employer}` : '');
@@ -318,6 +321,7 @@ function jobCard(j) {
   if (band) b.append(el('span', { class: `badge ${band.toLowerCase()}` }, `${band} transfer`));
   if (j.seniority) b.append(el('span', { class: 'badge' }, j.seniority));
   if (j.sponsor) b.append(el('span', { class: 'badge sponsor', title: 'Employer name matches the Home Office register of licensed sponsors' }, `Licensed sponsor (${j.sponsor})`));
+  else b.append(el('span', { class: 'badge nosponsor', title: 'Not on the Home Office register, so it can’t sponsor a work visa. Open to you if you don’t need sponsorship, for example on a Graduate visa.' }, 'Not on sponsor register'));
   const a = $('.apply', li);
   const url = safeUrl(j.url);
   if (url) { a.href = url; a.textContent = `Apply on ${j.site} ↗`; a.setAttribute('aria-label', `Apply for ${j.title} at ${j.employer} on ${j.site} (opens the original advert)`); } else a.remove();
