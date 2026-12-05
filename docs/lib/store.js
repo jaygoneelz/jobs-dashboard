@@ -77,3 +77,10 @@ export function trackerToggle(tracker, job, kind, today) {
   else t[job.id] = { ...cur, at: new Date().toISOString(), job };
   return t;
 }
+
+export function resolveSaved(tracker, lists) {
+  return Object.entries(tracker).map(([id, t]) => {
+    const view = lists[t.view]?.has(id) ? t.view : ['scaleup', 'eu', 'transferable'].find((v) => lists[v]?.has(id)) || t.view;
+    return { id, view, raw: lists[view]?.get(id) ?? null, entry: t };
+  });
+}

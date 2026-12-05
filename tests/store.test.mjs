@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { migrate, trackerToggle, makeStore } from '../docs/lib/store.js';
+import { migrate, trackerToggle, makeStore, resolveSaved } from '../docs/lib/store.js';
 
 function memRaw(init = {}) {
   const m = new Map(Object.entries(init));
@@ -95,4 +95,15 @@ test('toggle adds, marks applied with today, and removes when both cleared', () 
   t = trackerToggle(t, job, 'saved', '2026-12-05');
   t = trackerToggle(t, job, 'applied', '2026-12-05');
   assert.deepEqual(t, {});
+});
+
+test('saved roles are re-attributed to whichever view lists them now', () => {
+  const tracker = { 'Greenhouse:g': { view: 'scaleup', saved: true, job: { id: 'Greenhouse:g', view: 'scaleup', title: 'Old' } } };
+  const lists = { scaleup: new Map(), eu: new Map([['Greenhouse:g', { Title: 'Live' }]]), transferable: new Map() };
+  const [r] = resolveSaved(tracker, lists);
+  assert.equal(r.view, 'eu');
+  assert.deepEqual(r.raw, { Title: 'Live' });
+  const [gone] = resolveSaved({ 'X:1': { view: 'transferable', saved: true, job: { id: 'X:1' } } }, lists);
+  assert.equal(gone.view, 'transferable');
+  assert.equal(gone.raw, null);
 });

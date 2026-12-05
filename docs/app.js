@@ -1,4 +1,4 @@
-import { makeStore, migrate, trackerToggle } from './lib/store.js';
+import { makeStore, migrate, trackerToggle, resolveSaved } from './lib/store.js';
 import { normalise } from './lib/normalise.js';
 import { pickToday, VIEW_ORDER } from './lib/today.js';
 import { buildProfile, readCvFile } from './lib/cv.js';
@@ -218,11 +218,8 @@ function showMyList(on) {
 }
 
 function myListJobs() {
-  return Object.entries(S.tracker)
-    .map(([id, t]) => {
-      const raw = S.byId[t.view]?.get(id);
-      return raw ? normalise(t.view, raw) : { ...t.job, id, view: t.view };
-    })
+  return resolveSaved(S.tracker, S.byId)
+    .map(({ id, view, raw, entry }) => (raw ? normalise(view, raw) : { ...entry.job, id, view }))
     .sort((a, b) => (S.tracker[b.id].at || '').localeCompare(S.tracker[a.id].at || ''));
 }
 
