@@ -1,0 +1,866 @@
+[
+{
+"Employer": "HouseMarque",
+"Country": "Finland",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/housemarque",
+"Roles": 4,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Huuuge Games",
+"Country": "Finland",
+"ATS": "Recruitee",
+"Board": "https://huuuge.recruitee.com",
+"Roles": 0,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Paradox Interactive",
+"Country": "Finland",
+"ATS": "Teamtailor",
+"Board": "https://paradox-interactive.teamtailor.com",
+"Roles": 5,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Redly",
+"Country": "Finland",
+"ATS": "Ashby",
+"Board": "https://jobs.ashbyhq.com/redlygames",
+"Roles": 0,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Small Giant Games (Zynga)",
+"Country": "Finland",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/sggcareers",
+"Roles": 3,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Starship",
+"Country": "Finland",
+"ATS": "Teamtailor",
+"Board": "https://starship.teamtailor.com",
+"Roles": 3,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Zaibatsu Interactive",
+"Country": "Finland",
+"ATS": "Teamtailor",
+"Board": "https://zaibatsuinteractiveoy.teamtailor.com",
+"Roles": 1,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Aesir Interactive",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://aesir.jobs.personio.de",
+"Roles": 11,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Airborn Studios GmbH",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://airbornstudios.jobs.personio.de",
+"Roles": 3,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Alteos",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://alteos.jobs.personio.de",
+"Roles": 5,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "arculus",
+"Country": "Germany",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/arculus",
+"Roles": 0,
+"Status": "error: HTTP Error 404: Not Found",
+"Register": ""
+},
+{
+"Employer": "astragon Development (Team17)",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://astragon-entertainment.jobs.personio.de",
+"Roles": 0,
+"Status": "error: HTTP Error 404: Not Found",
+"Register": ""
+},
+{
+"Employer": "BackMarket",
+"Country": "Germany",
+"ATS": "Ashby",
+"Board": "https://jobs.ashbyhq.com/backmarket",
+"Roles": 0,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "BeamNG",
+"Country": "Germany",
+"ATS": "Workable",
+"Board": "https://apply.workable.com/beamng",
+"Roles": 3,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Bigpoint (Yoozoo)",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://bigpoint.jobs.personio.de",
+"Roles": 1,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Bonial",
+"Country": "Germany",
+"ATS": "Recruitee",
+"Board": "https://bonial.recruitee.com",
+"Roles": 8,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "btf (bildundtonfabrik)",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://btf-gmbh.jobs.personio.de",
+"Roles": 0,
+"Status": "error: HTTP Error 404: Not Found",
+"Register": ""
+},
+{
+"Employer": "Capmo",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://capmo.jobs.personio.de",
+"Roles": 9,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Chimera Entertainment",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://chimera-entertainment.jobs.personio.de",
+"Roles": 0,
+"Status": "error: HTTP Error 404: Not Found",
+"Register": ""
+},
+{
+"Employer": "Crytek",
+"Country": "Germany",
+"ATS": "Lever",
+"Board": "https://jobs.lever.co/crytek",
+"Roles": 7,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Deck13 Interactive",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://deck13.jobs.personio.de",
+"Roles": 0,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "DeepSpin",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://deepspin-gmbh.jobs.personio.de",
+"Roles": 4,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Envision Entertainment",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://envision-entertainment.jobs.personio.de",
+"Roles": 0,
+"Status": "error: HTTP Error 404: Not Found",
+"Register": ""
+},
+{
+"Employer": "epilot",
+"Country": "Germany",
+"ATS": "Recruitee",
+"Board": "https://epilot.recruitee.com",
+"Roles": 8,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Eurowings Digital",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://eurowings-digital.jobs.personio.de",
+"Roles": 1,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Fashion Cloud",
+"Country": "Germany",
+"ATS": "Recruitee",
+"Board": "https://fashioncloudgmbh.recruitee.com",
+"Roles": 0,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "FINN",
+"Country": "Germany",
+"ATS": "Lever",
+"Board": "https://jobs.lever.co/finn",
+"Roles": 31,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Gameloft",
+"Country": "Germany",
+"ATS": "SmartRecruiters",
+"Board": "https://jobs.smartrecruiters.com/Gameloft",
+"Roles": 0,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "HelloBetter",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://geton.jobs.personio.de",
+"Roles": 0,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Hologate",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://hologate-gmbh.jobs.personio.de",
+"Roles": 0,
+"Status": "error: HTTP Error 404: Not Found",
+"Register": ""
+},
+{
+"Employer": "InnoGames",
+"Country": "Germany",
+"ATS": "Lever",
+"Board": "https://jobs.lever.co/innogames",
+"Roles": 0,
+"Status": "error: HTTP Error 404: Not Found",
+"Register": ""
+},
+{
+"Employer": "Jam City",
+"Country": "Germany",
+"ATS": "Lever",
+"Board": "https://jobs.lever.co/jamcity",
+"Roles": 0,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "KING Art",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://king-art-gmbh.jobs.personio.de",
+"Roles": 2,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Kolibri Games",
+"Country": "Germany",
+"ATS": "Lever",
+"Board": "https://jobs.lever.co/kolibrigames",
+"Roles": 4,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "lemon.markets",
+"Country": "Germany",
+"ATS": "Ashby",
+"Board": "https://jobs.ashbyhq.com/lemon-markets",
+"Roles": 11,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Meister Cody GmbH",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://meister-cody-gmbh.jobs.personio.de",
+"Roles": 0,
+"Status": "error: HTTP Error 404: Not Found",
+"Register": ""
+},
+{
+"Employer": "Mondu",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://mondu.jobs.personio.de",
+"Roles": 0,
+"Status": "error: HTTP Error 404: Not Found",
+"Register": ""
+},
+{
+"Employer": "N26",
+"Country": "Germany",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/n26",
+"Roles": 20,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "NavVis",
+"Country": "Germany",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/navvis",
+"Roles": 18,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Orbem",
+"Country": "Germany",
+"ATS": "Ashby",
+"Board": "https://jobs.ashbyhq.com/orbem",
+"Roles": 7,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "PAIR Finance",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://pair.jobs.personio.de",
+"Roles": 11,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Payrails",
+"Country": "Germany",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/flexport",
+"Roles": 27,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "remote control productions GmbH",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://remotecontrol.jobs.personio.de",
+"Roles": 4,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Sandbox Interactive (Stillfront Group)",
+"Country": "Germany",
+"ATS": "Teamtailor",
+"Board": "https://sandboxinteractive.teamtailor.com",
+"Roles": 4,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Scalable Capital",
+"Country": "Germany",
+"ATS": "SmartRecruiters",
+"Board": "https://jobs.smartrecruiters.com/ScalableGmbH",
+"Roles": 94,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Secfix",
+"Country": "Germany",
+"ATS": "Ashby",
+"Board": "https://jobs.ashbyhq.com/secfix",
+"Roles": 16,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "SimScale",
+"Country": "Germany",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/simscale",
+"Roles": 2,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Sony Computer Entertainment",
+"Country": "Germany",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/siei",
+"Roles": 0,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Square Enix GmbH",
+"Country": "Germany",
+"ATS": "Workable",
+"Board": "https://apply.workable.com/square-enix-america",
+"Roles": 0,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Statista",
+"Country": "Germany",
+"ATS": "Ashby",
+"Board": "https://jobs.ashbyhq.com/statista",
+"Roles": 18,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Stillfront Group",
+"Country": "Germany",
+"ATS": "Teamtailor",
+"Board": "https://moonfroglabsbystillfront.teamtailor.com",
+"Roles": 0,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "superchat",
+"Country": "Germany",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/superchat",
+"Roles": 14,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "The Exploration Company",
+"Country": "Germany",
+"ATS": "Ashby",
+"Board": "https://jobs.ashbyhq.com/the-exploration-company",
+"Roles": 76,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "tobspr Games",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://tobspr.jobs.personio.de",
+"Roles": 0,
+"Status": "error: HTTP Error 404: Not Found",
+"Register": ""
+},
+{
+"Employer": "United Games Entertainment GmbH",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://unitedgames.jobs.personio.de",
+"Roles": 0,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Wargaming Germany",
+"Country": "Germany",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/wargamingen",
+"Roles": 1,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Weltenbauer",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://weltenbauer-software-entwicklung-gmbh.jobs.personio.de",
+"Roles": 0,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Yager Development",
+"Country": "Germany",
+"ATS": "Personio",
+"Board": "https://yager.jobs.personio.de",
+"Roles": 0,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Balor Games",
+"Country": "Ireland",
+"ATS": "Ashby",
+"Board": "https://jobs.ashbyhq.com/balorgames",
+"Roles": 0,
+"Status": "ok",
+"Register": "No Irish permits in 2026"
+},
+{
+"Employer": "Keelvar Systems Limited",
+"Country": "Ireland",
+"ATS": "Personio",
+"Board": "https://keelvar.jobs.personio.de",
+"Roles": 0,
+"Status": "ok",
+"Register": "4 Irish permits in 2026"
+},
+{
+"Employer": "Larian Studios",
+"Country": "Ireland",
+"ATS": "Lever",
+"Board": "https://jobs.lever.co/larian",
+"Roles": 4,
+"Status": "ok",
+"Register": "No Irish permits in 2026"
+},
+{
+"Employer": "Story Toys",
+"Country": "Ireland",
+"ATS": "Workable",
+"Board": "https://apply.workable.com/storytoys",
+"Roles": 0,
+"Status": "ok",
+"Register": "No Irish permits in 2026"
+},
+{
+"Employer": "Wayflyer Limited",
+"Country": "Ireland",
+"ATS": "Ashby",
+"Board": "https://jobs.ashbyhq.com/wayflyer",
+"Roles": 6,
+"Status": "ok",
+"Register": "3 Irish permits in 2026"
+},
+{
+"Employer": "Applied Value Technologies B.V.",
+"Country": "Netherlands",
+"ATS": "Recruitee",
+"Board": "https://appliedvalue.recruitee.com",
+"Roles": 0,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "Avast Software B.V.",
+"Country": "Netherlands",
+"ATS": "Ashby",
+"Board": "https://jobs.ashbyhq.com/gen-digital",
+"Roles": 3,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "BlackMill Games",
+"Country": "Netherlands",
+"ATS": "Recruitee",
+"Board": "https://focusentertainment.recruitee.com",
+"Roles": 1,
+"Status": "ok",
+"Register": "Not on IND register"
+},
+{
+"Employer": "Cloudscaler Technologies B.V.",
+"Country": "Netherlands",
+"ATS": "Ashby",
+"Board": "https://jobs.ashbyhq.com/cloudscaler",
+"Roles": 0,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "Creative Fabrica",
+"Country": "Netherlands",
+"ATS": "Workable",
+"Board": "https://apply.workable.com/sifted-1",
+"Roles": 0,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "Dutch Analytics B.V.",
+"Country": "Netherlands",
+"ATS": "Lever",
+"Board": "https://jobs.lever.co/dutch",
+"Roles": 0,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "EcoChain Technologies B.V.",
+"Country": "Netherlands",
+"ATS": "Recruitee",
+"Board": "https://ecochain.recruitee.com",
+"Roles": 1,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "Fung Payments B.V.",
+"Country": "Netherlands",
+"ATS": "Personio",
+"Board": "https://fung-payments.jobs.personio.de",
+"Roles": 0,
+"Status": "error: HTTP Error 404: Not Found",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "Grafana Labs Netherlands B.V.",
+"Country": "Netherlands",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/grafanalabs",
+"Roles": 70,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "Helin Data B.V.",
+"Country": "Netherlands",
+"ATS": "Personio",
+"Board": "https://helin-data.jobs.personio.de",
+"Roles": 0,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "Housing Anywhere",
+"Country": "Netherlands",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/housinganywhere",
+"Roles": 7,
+"Status": "ok",
+"Register": "Not on IND register"
+},
+{
+"Employer": "Insify",
+"Country": "Netherlands",
+"ATS": "Lever",
+"Board": "https://jobs.lever.co/insify",
+"Roles": 17,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "Jama Software",
+"Country": "Netherlands",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/jamasoftware",
+"Roles": 0,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "JAMF Software Atlantic, B.V.",
+"Country": "Netherlands",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/jamf",
+"Roles": 6,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "Liquit Software B.V.",
+"Country": "Netherlands",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/recastsoftware",
+"Roles": 0,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "NICo-Lab B.V.",
+"Country": "Netherlands",
+"ATS": "Personio",
+"Board": "https://nicolab.jobs.personio.de",
+"Roles": 3,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "OpenUp Technologies B.V.",
+"Country": "Netherlands",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/openup",
+"Roles": 12,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "Polyphony Digital (Sony)",
+"Country": "Netherlands",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/pdi",
+"Roles": 0,
+"Status": "ok",
+"Register": "Not on IND register"
+},
+{
+"Employer": "Protolabs",
+"Country": "Netherlands",
+"ATS": "Lever",
+"Board": "https://jobs.lever.co/protolabs",
+"Roles": 8,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "Quin",
+"Country": "Netherlands",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/quin",
+"Roles": 0,
+"Status": "error: HTTP Error 404: Not Found",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "Recharge",
+"Country": "Netherlands",
+"ATS": "Lever",
+"Board": "https://jobs.lever.co/Coda",
+"Roles": 4,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "Redwood Software Nederland B.V.",
+"Country": "Netherlands",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/redwoodsoftware",
+"Roles": 8,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "SAE Institute",
+"Country": "Netherlands",
+"ATS": "Personio",
+"Board": "https://sae.jobs.personio.de",
+"Roles": 0,
+"Status": "error: HTTP Error 404: Not Found",
+"Register": "Not on IND register"
+},
+{
+"Employer": "Sensys Gatso Software B.V.",
+"Country": "Netherlands",
+"ATS": "Recruitee",
+"Board": "https://sensysgatsogroup.recruitee.com",
+"Roles": 1,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "Stellar Entertainment",
+"Country": "Netherlands",
+"ATS": "Ashby",
+"Board": "https://jobs.ashbyhq.com/stellarentertainment",
+"Roles": 1,
+"Status": "ok",
+"Register": "Not on IND register"
+},
+{
+"Employer": "Storyteq",
+"Country": "Netherlands",
+"ATS": "Workable",
+"Board": "https://apply.workable.com/storyteq",
+"Roles": 1,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "Stream",
+"Country": "Netherlands",
+"ATS": "Ashby",
+"Board": "https://jobs.ashbyhq.com/stream",
+"Roles": 4,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "Verifone Payments B.V.",
+"Country": "Netherlands",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/verifone",
+"Roles": 0,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "Vio.com",
+"Country": "Netherlands",
+"ATS": "Ashby",
+"Board": "https://jobs.ashbyhq.com/vio",
+"Roles": 11,
+"Status": "ok",
+"Register": "Not on IND register"
+},
+{
+"Employer": "WatchGuard Technologies B.V.",
+"Country": "Netherlands",
+"ATS": "Lever",
+"Board": "https://jobs.lever.co/watchguard",
+"Roles": 5,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "Wypoon Technologies B.V.",
+"Country": "Netherlands",
+"ATS": "Lever",
+"Board": "https://jobs.lever.co/wypoon",
+"Roles": 2,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "Xentral ERP Software B.V.",
+"Country": "Netherlands",
+"ATS": "Lever",
+"Board": "https://jobs.lever.co/xentral",
+"Roles": 0,
+"Status": "error: HTTP Error 404: Not Found",
+"Register": "IND recognised sponsor"
+},
+{
+"Employer": "Zafin Labs AG",
+"Country": "Netherlands",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/zafinlabsamericasinc",
+"Roles": 0,
+"Status": "ok",
+"Register": "IND recognised sponsor"
+}
+]

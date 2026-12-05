@@ -1,0 +1,2042 @@
+[
+{
+"employer": "Allica Bank",
+"ats": "ashby",
+"ref": "allica-bank",
+"route": "Skilled Worker"
+},
+{
+"employer": "Alternative Payments Ltd",
+"ats": "ashby",
+"ref": "alternativepayments",
+"route": "Skilled Worker"
+},
+{
+"employer": "Assemble Technologies UK Ltd (t/a Atticus)",
+"ats": "ashby",
+"ref": "atticus",
+"route": "Skilled Worker"
+},
+{
+"employer": "Asymptote Labs",
+"ats": "ashby",
+"ref": "asymptotelabs",
+"route": "Skilled Worker"
+},
+{
+"employer": "BILBERRY TECHNOLOGIES LTD T/A ADCLEAR",
+"ats": "ashby",
+"ref": "adclear",
+"route": "Skilled Worker"
+},
+{
+"employer": "Buildt AI Limited t/a Cosine",
+"ats": "ashby",
+"ref": "cosine",
+"route": "Skilled Worker"
+},
+{
+"employer": "Cambridge Aerospace Limited",
+"ats": "ashby",
+"ref": "cambridge-aerospace",
+"route": "Skilled Worker"
+},
+{
+"employer": "Chattermill Analytics Limited",
+"ats": "ashby",
+"ref": "chattermill",
+"route": "Scale-up"
+},
+{
+"employer": "Chief AI Ltd",
+"ats": "ashby",
+"ref": "chiefai",
+"route": "Skilled Worker"
+},
+{
+"employer": "Clay Labs UK Ltd",
+"ats": "ashby",
+"ref": "claylabs",
+"route": "Skilled Worker"
+},
+{
+"employer": "Cloud Capital LLP",
+"ats": "ashby",
+"ref": "cloudcapital",
+"route": "Skilled Worker"
+},
+{
+"employer": "Cusp AI Limited",
+"ats": "ashby",
+"ref": "cuspai",
+"route": "Skilled Worker"
+},
+{
+"employer": "Diffractive Labs Ltd",
+"ats": "ashby",
+"ref": "diffractivelabs",
+"route": "Skilled Worker"
+},
+{
+"employer": "Digital Insight Technologies Limited trading as Xapien",
+"ats": "ashby",
+"ref": "xapien",
+"route": "Skilled Worker"
+},
+{
+"employer": "Eleven Labs Ltd",
+"ats": "ashby",
+"ref": "elevenlabs",
+"route": "Skilled Worker"
+},
+{
+"employer": "Genomics Ltd.",
+"ats": "ashby",
+"ref": "genomics",
+"route": "Skilled Worker"
+},
+{
+"employer": "Geordie AI Ltd",
+"ats": "ashby",
+"ref": "geordieai",
+"route": "Skilled Worker"
+},
+{
+"employer": "Gradient Labs Limited",
+"ats": "ashby",
+"ref": "gradient-labs",
+"route": "Skilled Worker"
+},
+{
+"employer": "Ground Truth Labs Ltd",
+"ats": "ashby",
+"ref": "groundtruthlabs",
+"route": "Skilled Worker"
+},
+{
+"employer": "HEALTHTECH 1 LTD",
+"ats": "ashby",
+"ref": "healthtech-1",
+"route": "Skilled Worker"
+},
+{
+"employer": "Hyperexponential Ltd",
+"ats": "ashby",
+"ref": "hyperexponential",
+"route": "Scale-up"
+},
+{
+"employer": "Improbable Worlds Ltd",
+"ats": "ashby",
+"ref": "improbable",
+"route": "Skilled Worker"
+},
+{
+"employer": "Latent Labs Limited",
+"ats": "ashby",
+"ref": "latentlabs",
+"route": "Skilled Worker"
+},
+{
+"employer": "MXP Prime Platform Ltd T/A SellerX",
+"ats": "ashby",
+"ref": "sellerx",
+"route": "Skilled Worker"
+},
+{
+"employer": "Niantic Spatial UK Limited",
+"ats": "ashby",
+"ref": "niantic-spatial",
+"route": "Skilled Worker"
+},
+{
+"employer": "Normal Computing UK Ltd",
+"ats": "ashby",
+"ref": "normalcomputing",
+"route": "Skilled Worker"
+},
+{
+"employer": "Northslope Technologies Limited",
+"ats": "ashby",
+"ref": "northslope-technologies",
+"route": "Skilled Worker"
+},
+{
+"employer": "Oro Labs UK Limited",
+"ats": "ashby",
+"ref": "oro-labs",
+"route": "Skilled Worker"
+},
+{
+"employer": "PARADOX LONDON LIMITED",
+"ats": "ashby",
+"ref": "paradox",
+"route": "Skilled Worker"
+},
+{
+"employer": "Periodic Labs UK, Ltd",
+"ats": "ashby",
+"ref": "periodic-labs",
+"route": "Skilled Worker"
+},
+{
+"employer": "Plentific",
+"ats": "ashby",
+"ref": "plentific",
+"route": "Scale-up"
+},
+{
+"employer": "Redpanda Data EMEA Limited",
+"ats": "ashby",
+"ref": "redpanda-data",
+"route": "Skilled Worker"
+},
+{
+"employer": "Reward Cloud Ltd t/a Tillo",
+"ats": "ashby",
+"ref": "tillo",
+"route": "Skilled Worker"
+},
+{
+"employer": "Ruby Labs Ltd",
+"ats": "ashby",
+"ref": "ruby-labs",
+"route": "Skilled Worker"
+},
+{
+"employer": "SLS Consultants Europe Ltd",
+"ats": "ashby",
+"ref": "sls-consultants",
+"route": "Skilled Worker"
+},
+{
+"employer": "Salience Labs Ltd",
+"ats": "ashby",
+"ref": "salience-labs",
+"route": "Skilled Worker"
+},
+{
+"employer": "Second Front Systems Limited",
+"ats": "ashby",
+"ref": "second-front-systems",
+"route": "Skilled Worker"
+},
+{
+"employer": "Skin Analytics",
+"ats": "ashby",
+"ref": "skin-analytics",
+"route": "Skilled Worker"
+},
+{
+"employer": "Slingshot AI Limited",
+"ats": "ashby",
+"ref": "slingshotai",
+"route": "Skilled Worker"
+},
+{
+"employer": "Slingshot Aerospace Limited",
+"ats": "ashby",
+"ref": "slingshot-aerospace",
+"route": "Skilled Worker"
+},
+{
+"employer": "Spilsbury Holdings Limited T/A Aztec Labs",
+"ats": "ashby",
+"ref": "aztec-labs",
+"route": "Skilled Worker"
+},
+{
+"employer": "Sprout.ai Limited",
+"ats": "ashby",
+"ref": "sprout-ai",
+"route": "Skilled Worker"
+},
+{
+"employer": "Square Enix Ltd",
+"ats": "ashby",
+"ref": "square-enix",
+"route": "Skilled Worker"
+},
+{
+"employer": "Strider Technologies UK Limited",
+"ats": "ashby",
+"ref": "strider-technologies",
+"route": "Skilled Worker"
+},
+{
+"employer": "Symbolica AI Limited",
+"ats": "ashby",
+"ref": "symbolica-ai",
+"route": "Skilled Worker"
+},
+{
+"employer": "TAE Power Solutions Limited",
+"ats": "ashby",
+"ref": "tae-power-solutions",
+"route": "Skilled Worker"
+},
+{
+"employer": "TELESCOPE TECHNOLOGY LIMITED t/a Lightdash",
+"ats": "ashby",
+"ref": "lightdash",
+"route": "Skilled Worker"
+},
+{
+"employer": "TRM Labs UK Ltd",
+"ats": "ashby",
+"ref": "trm-labs",
+"route": "Skilled Worker"
+},
+{
+"employer": "ThoughtWorks Ltd",
+"ats": "ashby",
+"ref": "thoughtworks",
+"route": "Skilled Worker"
+},
+{
+"employer": "Verge Labs LTD",
+"ats": "ashby",
+"ref": "verge-labs",
+"route": "Skilled Worker"
+},
+{
+"employer": "Vertical Aerospace Group Ltd",
+"ats": "ashby",
+"ref": "vertical-aerospace",
+"route": "Skilled Worker"
+},
+{
+"employer": "Vertical Labs Limited",
+"ats": "ashby",
+"ref": "verticallabs",
+"route": "Skilled Worker"
+},
+{
+"employer": "Adaptive Financial Consulting Ltd",
+"ats": "gh",
+"ref": "adaptivefinancialconsulting",
+"route": "Skilled Worker"
+},
+{
+"employer": "Altos Labs UK Limited",
+"ats": "gh",
+"ref": "altoslabs",
+"route": "Skilled Worker"
+},
+{
+"employer": "Anduril Industries UK Limited",
+"ats": "gh",
+"ref": "andurilindustries",
+"route": "Skilled Worker"
+},
+{
+"employer": "Baya Systems Limited",
+"ats": "gh",
+"ref": "bayasystems",
+"route": "Skilled Worker"
+},
+{
+"employer": "Beacon Platform Limited",
+"ats": "gh",
+"ref": "beaconplatform",
+"route": "Skilled Worker"
+},
+{
+"employer": "Blockchain (GB) Limited",
+"ats": "gh",
+"ref": "blockchain",
+"route": "Skilled Worker"
+},
+{
+"employer": "Bottomline Technologies Limited",
+"ats": "gh",
+"ref": "bottomlinetechnologies",
+"route": "Skilled Worker"
+},
+{
+"employer": "Cato Networks (UK) Limited",
+"ats": "gh",
+"ref": "catonetworks",
+"route": "Skilled Worker"
+},
+{
+"employer": "Cockroach Labs UK Limited",
+"ats": "gh",
+"ref": "cockroachlabs",
+"route": "Skilled Worker"
+},
+{
+"employer": "Cycle Pharmaceuticals Limited",
+"ats": "gh",
+"ref": "cyclepharmaceuticals",
+"route": "Skilled Worker"
+},
+{
+"employer": "Elwood Technologies Services Limited",
+"ats": "gh",
+"ref": "elwoodtechnologies",
+"route": "Skilled Worker"
+},
+{
+"employer": "Epic Games UK Ltd",
+"ats": "gh",
+"ref": "epicgames",
+"route": "Skilled Worker"
+},
+{
+"employer": "Finster AI, UK",
+"ats": "gh",
+"ref": "finsterai",
+"route": "Skilled Worker"
+},
+{
+"employer": "Fortis Games Limited",
+"ats": "gh",
+"ref": "fortisgames",
+"route": "Skilled Worker"
+},
+{
+"employer": "Fulcrum Global Technologies UK Limited",
+"ats": "gh",
+"ref": "fulcrumglobaltechnologies",
+"route": "Skilled Worker"
+},
+{
+"employer": "GoCardless Limited",
+"ats": "gh",
+"ref": "gocardless",
+"route": "Skilled Worker"
+},
+{
+"employer": "Godesic Limited T/A Cutover",
+"ats": "gh",
+"ref": "cutover",
+"route": "Scale-up"
+},
+{
+"employer": "Grafana Labs Ltd",
+"ats": "gh",
+"ref": "grafanalabs",
+"route": "Skilled Worker"
+},
+{
+"employer": "Gram Games Limited",
+"ats": "gh",
+"ref": "gramgames",
+"route": "Skilled Worker"
+},
+{
+"employer": "Gymshark Ltd",
+"ats": "gh",
+"ref": "gymshark",
+"route": "Scale-up"
+},
+{
+"employer": "HANGAR 13 UK LIMITED",
+"ats": "gh",
+"ref": "hangar13",
+"route": "Skilled Worker"
+},
+{
+"employer": "Hover, Inc Ltd",
+"ats": "gh",
+"ref": "hover",
+"route": "Scale-up"
+},
+{
+"employer": "Insurtech Insights Limited",
+"ats": "gh",
+"ref": "insurtechinsights",
+"route": "Skilled Worker"
+},
+{
+"employer": "Isomorphic Labs Limited",
+"ats": "gh",
+"ref": "isomorphiclabs",
+"route": "Skilled Worker"
+},
+{
+"employer": "JUUL Labs UK Ltd",
+"ats": "gh",
+"ref": "juullabs",
+"route": "Skilled Worker"
+},
+{
+"employer": "LG Electronics U.K. Limited",
+"ats": "gh",
+"ref": "lgelectronics",
+"route": "Skilled Worker"
+},
+{
+"employer": "Lunar Energy Limited",
+"ats": "gh",
+"ref": "lunarenergy",
+"route": "Skilled Worker"
+},
+{
+"employer": "Maven Technology Limited",
+"ats": "gh",
+"ref": "maventechnology",
+"route": "Skilled Worker"
+},
+{
+"employer": "MiQ Digital Limited",
+"ats": "gh",
+"ref": "miqdigital",
+"route": "Skilled Worker"
+},
+{
+"employer": "Modo Energy",
+"ats": "gh",
+"ref": "modoenergy",
+"route": "Skilled Worker"
+},
+{
+"employer": "Monster Energy Europe Limited",
+"ats": "gh",
+"ref": "monsterenergy",
+"route": "Skilled Worker"
+},
+{
+"employer": "OAG Aviation Worldwide Ltd",
+"ats": "gh",
+"ref": "oagaviationworldwide",
+"route": "Skilled Worker"
+},
+{
+"employer": "Osler Diagnostics Ltd",
+"ats": "gh",
+"ref": "oslerdiagnostics",
+"route": "Skilled Worker"
+},
+{
+"employer": "Peregrine Technologies UK Ltd",
+"ats": "gh",
+"ref": "peregrinetechnologies",
+"route": "Skilled Worker"
+},
+{
+"employer": "Pipe Technologies UK Ltd",
+"ats": "gh",
+"ref": "pipetechnologies",
+"route": "Skilled Worker"
+},
+{
+"employer": "Quantbot Technologies Ltd",
+"ats": "gh",
+"ref": "quantbot-technologies",
+"route": "Skilled Worker"
+},
+{
+"employer": "Redwood Software UK Ltd",
+"ats": "gh",
+"ref": "redwoodsoftware",
+"route": "Skilled Worker"
+},
+{
+"employer": "Refeyn Limited",
+"ats": "gh",
+"ref": "refeyn",
+"route": "Scale-up"
+},
+{
+"employer": "Rimes Technologies Limited",
+"ats": "gh",
+"ref": "rimestechnologies",
+"route": "Skilled Worker"
+},
+{
+"employer": "Riot Games Services Limited",
+"ats": "gh",
+"ref": "riotgames",
+"route": "Skilled Worker"
+},
+{
+"employer": "Rival Technologies Ltd",
+"ats": "gh",
+"ref": "rivaltechnologies",
+"route": "Skilled Worker"
+},
+{
+"employer": "Roblox UK Limited",
+"ats": "gh",
+"ref": "roblox",
+"route": "Skilled Worker"
+},
+{
+"employer": "Rockstar Games UK Limited",
+"ats": "gh",
+"ref": "rockstargames",
+"route": "Skilled Worker"
+},
+{
+"employer": "SLS Consultants Europe Ltd",
+"ats": "gh",
+"ref": "slsconsultants",
+"route": "Skilled Worker"
+},
+{
+"employer": "Samaya AI UK Limited",
+"ats": "gh",
+"ref": "samayaai",
+"route": "Skilled Worker"
+},
+{
+"employer": "Samsung Semiconductor Europe GMBH - UK",
+"ats": "gh",
+"ref": "samsungsemiconductor",
+"route": "Skilled Worker"
+},
+{
+"employer": "Scale AI Limited",
+"ats": "gh",
+"ref": "scaleai",
+"route": "Skilled Worker"
+},
+{
+"employer": "Scopely UK Limited",
+"ats": "gh",
+"ref": "scopely",
+"route": "Skilled Worker"
+},
+{
+"employer": "Sharp Electronics (Europe) Limited",
+"ats": "gh",
+"ref": "sharpelectronics",
+"route": "Skilled Worker"
+},
+{
+"employer": "Shift Technology UK Limited",
+"ats": "gh",
+"ref": "shifttechnology",
+"route": "Skilled Worker"
+},
+{
+"employer": "Sigma Computing UK Limited",
+"ats": "gh",
+"ref": "sigmacomputing",
+"route": "Skilled Worker"
+},
+{
+"employer": "Sixfold Bioscience Limited",
+"ats": "gh",
+"ref": "sixfold",
+"route": "Scale-up"
+},
+{
+"employer": "Sony Interactive Entertainment Europe Limited",
+"ats": "gh",
+"ref": "sonyinteractiveentertainmentglobal",
+"route": "Skilled Worker"
+},
+{
+"employer": "Stability AI Ltd",
+"ats": "gh",
+"ref": "stabilityai",
+"route": "Skilled Worker"
+},
+{
+"employer": "Super Payments Ltd",
+"ats": "gh",
+"ref": "superpayments",
+"route": "Skilled Worker"
+},
+{
+"employer": "TRADE REPUBLIC BANK GMBH - LONDON BRANCH",
+"ats": "gh",
+"ref": "traderepublicbank",
+"route": "Skilled Worker"
+},
+{
+"employer": "Tactile Games Limited",
+"ats": "gh",
+"ref": "tactilegames",
+"route": "Skilled Worker"
+},
+{
+"employer": "Take-Two Interactive Software Europe Limited",
+"ats": "gh",
+"ref": "taketwo",
+"route": "Skilled Worker"
+},
+{
+"employer": "Techary Limited",
+"ats": "gh",
+"ref": "techary",
+"route": "Scale-up"
+},
+{
+"employer": "Tripledot Studios Limited",
+"ats": "gh",
+"ref": "tripledotstudios",
+"route": "Skilled Worker"
+},
+{
+"employer": "UK NetEase Interactive Entertainment Limited",
+"ats": "gh",
+"ref": "neteasegames",
+"route": "Skilled Worker"
+},
+{
+"employer": "VIX TECHNOLOGY UK LIMITED",
+"ats": "gh",
+"ref": "vixtechnology",
+"route": "Skilled Worker"
+},
+{
+"employer": "Veeam Software UK Limited",
+"ats": "gh",
+"ref": "veeamsoftware",
+"route": "Skilled Worker"
+},
+{
+"employer": "Veramed Limited",
+"ats": "gh",
+"ref": "veramed",
+"route": "Scale-up"
+},
+{
+"employer": "Wheely Technologies Ltd",
+"ats": "gh",
+"ref": "wheely",
+"route": "Scale-up"
+},
+{
+"employer": "Wireless Logic Ltd",
+"ats": "gh",
+"ref": "wirelesslogic",
+"route": "Skilled Worker"
+},
+{
+"employer": "Yellowbrick Data UK Limited",
+"ats": "gh",
+"ref": "yellowbrickdata",
+"route": "Skilled Worker"
+},
+{
+"employer": "APP SAMURAI LIMITED",
+"ats": "lever",
+"ref": "appsamurai",
+"route": "Skilled Worker"
+},
+{
+"employer": "Aera Technology Limited",
+"ats": "lever",
+"ref": "aeratechnology",
+"route": "Skilled Worker"
+},
+{
+"employer": "Afin Bank Limited",
+"ats": "lever",
+"ref": "afin-bank",
+"route": "Skilled Worker"
+},
+{
+"employer": "Alternative Loans Experience Technologies UK Limited, trading as Infinit",
+"ats": "lever",
+"ref": "infinit",
+"route": "Skilled Worker"
+},
+{
+"employer": "Epoch AI Ltd",
+"ats": "lever",
+"ref": "epoch-ai",
+"route": "Skilled Worker"
+},
+{
+"employer": "KPMG LLP",
+"ats": "lever",
+"ref": "kpmg",
+"route": "Skilled Worker"
+},
+{
+"employer": "Oliver Wyman Limited",
+"ats": "lever",
+"ref": "oliverwyman",
+"route": "Skilled Worker"
+},
+{
+"employer": "Parallel Wireless UK limited",
+"ats": "lever",
+"ref": "parallelwireless",
+"route": "Skilled Worker"
+},
+{
+"employer": "Proto Labs Limited",
+"ats": "lever",
+"ref": "protolabs",
+"route": "Skilled Worker"
+},
+{
+"employer": "Recognise Bank Limited",
+"ats": "lever",
+"ref": "recognisebank",
+"route": "Skilled Worker"
+},
+{
+"employer": "Right Formula Ltd",
+"ats": "lever",
+"ref": "rightformula",
+"route": "Skilled Worker"
+},
+{
+"employer": "Shield AI UK LTD",
+"ats": "lever",
+"ref": "shieldai",
+"route": "Skilled Worker"
+},
+{
+"employer": "Frontier Developments plc",
+"ats": "levereu",
+"ref": "frontier",
+"route": "Skilled Worker"
+},
+{
+"employer": "Kwalee Ltd",
+"ats": "levereu",
+"ref": "kwalee",
+"route": "Skilled Worker"
+},
+{
+"employer": "API Software Limited (Trading as \"AutoRek\")",
+"ats": "pin",
+"ref": "autorek",
+"route": "Skilled Worker"
+},
+{
+"employer": "Accenture (UK) Limited",
+"ats": "pin",
+"ref": "accenture",
+"route": "Skilled Worker"
+},
+{
+"employer": "Acquis Consulting UK Limited",
+"ats": "pin",
+"ref": "acquisconsulting",
+"route": "Skilled Worker"
+},
+{
+"employer": "Advanz Pharma Services (UK) Limited",
+"ats": "pin",
+"ref": "advanzpharma",
+"route": "Skilled Worker"
+},
+{
+"employer": "Amber Labs",
+"ats": "pin",
+"ref": "amberlabs",
+"route": "Skilled Worker"
+},
+{
+"employer": "Analytics 8 LTD",
+"ats": "pin",
+"ref": "analytics8",
+"route": "Skilled Worker"
+},
+{
+"employer": "Arm Limited",
+"ats": "pin",
+"ref": "arm",
+"route": "Skilled Worker"
+},
+{
+"employer": "Bain Capital",
+"ats": "pin",
+"ref": "baincapital",
+"route": "Skilled Worker"
+},
+{
+"employer": "Basis Technologies International Ltd",
+"ats": "pin",
+"ref": "basistechnologies",
+"route": "Skilled Worker"
+},
+{
+"employer": "Blueprint Gaming Limited",
+"ats": "pin",
+"ref": "blueprintgaming",
+"route": "Skilled Worker"
+},
+{
+"employer": "British Business Bank",
+"ats": "pin",
+"ref": "british-business-bank",
+"route": "Skilled Worker"
+},
+{
+"employer": "Build A Rocket Boy Limited",
+"ats": "pin",
+"ref": "buildarocketboy",
+"route": "Skilled Worker"
+},
+{
+"employer": "CFP Energy (UK) Limited",
+"ats": "pin",
+"ref": "cfpenergy",
+"route": "Skilled Worker"
+},
+{
+"employer": "CTI Digital Limited",
+"ats": "pin",
+"ref": "ctidigital",
+"route": "Skilled Worker"
+},
+{
+"employer": "Cyber Chain Alliance Ltd",
+"ats": "pin",
+"ref": "cyberchainalliance",
+"route": "Skilled Worker"
+},
+{
+"employer": "Dudley Building Society",
+"ats": "pin",
+"ref": "dudley-building-society",
+"route": "Skilled Worker"
+},
+{
+"employer": "EUSA Pharma Ltd",
+"ats": "pin",
+"ref": "eusapharma",
+"route": "Skilled Worker"
+},
+{
+"employer": "East west rail",
+"ats": "pin",
+"ref": "eastwestrail",
+"route": "Skilled Worker"
+},
+{
+"employer": "Energy Aspects Ltd",
+"ats": "pin",
+"ref": "energyaspects",
+"route": "Skilled Worker"
+},
+{
+"employer": "Epoch AI Ltd",
+"ats": "pin",
+"ref": "epochai",
+"route": "Skilled Worker"
+},
+{
+"employer": "Ericsson Limited",
+"ats": "pin",
+"ref": "ericsson",
+"route": "Skilled Worker"
+},
+{
+"employer": "Flix Interactive Limited",
+"ats": "pin",
+"ref": "flixinteractive",
+"route": "Skilled Worker"
+},
+{
+"employer": "Future Electronics Limited",
+"ats": "pin",
+"ref": "futureelectronics",
+"route": "Skilled Worker"
+},
+{
+"employer": "Genie AI Limited",
+"ats": "pin",
+"ref": "genieai",
+"route": "Skilled Worker"
+},
+{
+"employer": "H2O Logistics Limited",
+"ats": "pin",
+"ref": "h2ologistics",
+"route": "Skilled Worker"
+},
+{
+"employer": "Habitat Energy",
+"ats": "pin",
+"ref": "habitatenergy",
+"route": "Skilled Worker"
+},
+{
+"employer": "Hedgehog Lab Limited",
+"ats": "pin",
+"ref": "hedgehoglab",
+"route": "Skilled Worker"
+},
+{
+"employer": "Hypixel Studios Ltd",
+"ats": "pin",
+"ref": "hypixelstudios",
+"route": "Skilled Worker"
+},
+{
+"employer": "Infosys Limited",
+"ats": "pin",
+"ref": "infosys",
+"route": "Skilled Worker"
+},
+{
+"employer": "Interrupt Labs Ltd",
+"ats": "pin",
+"ref": "interruptlabs",
+"route": "Skilled Worker"
+},
+{
+"employer": "JSK Consulting services ltd",
+"ats": "pin",
+"ref": "jskconsulting",
+"route": "Skilled Worker"
+},
+{
+"employer": "KPMG LLP",
+"ats": "pin",
+"ref": "kpmg",
+"route": "Skilled Worker"
+},
+{
+"employer": "Kwalee Ltd",
+"ats": "pin",
+"ref": "kwalee",
+"route": "Skilled Worker"
+},
+{
+"employer": "MLL Telecom Limited",
+"ats": "pin",
+"ref": "mlltelecom",
+"route": "Skilled Worker"
+},
+{
+"employer": "MTM Engineering",
+"ats": "pin",
+"ref": "mtm-engineering",
+"route": "Skilled Worker"
+},
+{
+"employer": "Made Tech Ltd",
+"ats": "pin",
+"ref": "made-tech",
+"route": "Skilled Worker"
+},
+{
+"employer": "Maverick Games Limited",
+"ats": "pin",
+"ref": "maverick-games",
+"route": "Skilled Worker"
+},
+{
+"employer": "Miller Insurance Services LLP",
+"ats": "pin",
+"ref": "miller-insurance",
+"route": "Skilled Worker"
+},
+{
+"employer": "NHS Property Services Ltd",
+"ats": "pin",
+"ref": "nhsproperty",
+"route": "Skilled Worker"
+},
+{
+"employer": "NTT DATA Services UK Limited",
+"ats": "pin",
+"ref": "nttdata",
+"route": "Skilled Worker"
+},
+{
+"employer": "NTT DATA UK LIMITED",
+"ats": "pin",
+"ref": "nttdata",
+"route": "Skilled Worker"
+},
+{
+"employer": "Nationwide Platforms Limited",
+"ats": "pin",
+"ref": "nationwideplatforms",
+"route": "Skilled Worker"
+},
+{
+"employer": "Nexus Frontier Tech Ltd",
+"ats": "pin",
+"ref": "nexusfrontiertech",
+"route": "Skilled Worker"
+},
+{
+"employer": "Nova Systems (International )Ltd",
+"ats": "pin",
+"ref": "novasystems",
+"route": "Skilled Worker"
+},
+{
+"employer": "Outpost VFX Limited",
+"ats": "pin",
+"ref": "outpost-vfx",
+"route": "Skilled Worker"
+},
+{
+"employer": "PLANET EDUCATION NETWORKS LTD",
+"ats": "pin",
+"ref": "planeteducationnetworks",
+"route": "Skilled Worker"
+},
+{
+"employer": "Playground Games",
+"ats": "pin",
+"ref": "playground-games",
+"route": "Skilled Worker"
+},
+{
+"employer": "Push Gaming",
+"ats": "pin",
+"ref": "pushgaming",
+"route": "Skilled Worker"
+},
+{
+"employer": "Q Tech Private Ltd",
+"ats": "pin",
+"ref": "q-tech",
+"route": "Skilled Worker"
+},
+{
+"employer": "Reward Cloud Ltd t/a Tillo",
+"ats": "pin",
+"ref": "tillo",
+"route": "Skilled Worker"
+},
+{
+"employer": "Rival Technologies Ltd",
+"ats": "pin",
+"ref": "rivaltechnologies",
+"route": "Skilled Worker"
+},
+{
+"employer": "SNOW TECHNOLOGY LTD",
+"ats": "pin",
+"ref": "snowtechnology",
+"route": "Skilled Worker"
+},
+{
+"employer": "Snap Analytics Ltd",
+"ats": "pin",
+"ref": "snapanalytics",
+"route": "Skilled Worker"
+},
+{
+"employer": "Societe Generale International Limited",
+"ats": "pin",
+"ref": "societegenerale",
+"route": "Skilled Worker"
+},
+{
+"employer": "Societe Generale London Branch",
+"ats": "pin",
+"ref": "societegenerale",
+"route": "Skilled Worker"
+},
+{
+"employer": "Socitm Advisory Limited",
+"ats": "pin",
+"ref": "socitmadvisory",
+"route": "Skilled Worker"
+},
+{
+"employer": "Tetra Tech Group Limited",
+"ats": "pin",
+"ref": "tetratech",
+"route": "Skilled Worker"
+},
+{
+"employer": "Trading Technologies  UK Limited",
+"ats": "pin",
+"ref": "tradingtechnologies",
+"route": "Skilled Worker"
+},
+{
+"employer": "Tripledot Studios Limited",
+"ats": "pin",
+"ref": "tripledotstudios",
+"route": "Skilled Worker"
+},
+{
+"employer": "UBS AG",
+"ats": "pin",
+"ref": "ubs",
+"route": "Skilled Worker"
+},
+{
+"employer": "VSE Aviation Limited",
+"ats": "pin",
+"ref": "vseaviation",
+"route": "Skilled Worker"
+},
+{
+"employer": "Vida Bank Limited",
+"ats": "pin",
+"ref": "vidabank",
+"route": "Skilled Worker"
+},
+{
+"employer": "Vivacity Labs Limited",
+"ats": "pin",
+"ref": "vivacitylabs",
+"route": "Scale-up"
+},
+{
+"employer": "Windward Energy Limited",
+"ats": "pin",
+"ref": "windward-energy",
+"route": "Skilled Worker"
+},
+{
+"employer": "AI Digital Limited",
+"ats": "rec",
+"ref": "aidigital",
+"route": "Skilled Worker"
+},
+{
+"employer": "AND Automation Limited",
+"ats": "rec",
+"ref": "automation",
+"route": "Skilled Worker"
+},
+{
+"employer": "Digital Staff Solutions T/A Florence",
+"ats": "rec",
+"ref": "florence",
+"route": "Skilled Worker"
+},
+{
+"employer": "Ember Core Ltd",
+"ats": "rec",
+"ref": "ember",
+"route": "Scale-up"
+},
+{
+"employer": "HUUUGE UK LTD",
+"ats": "rec",
+"ref": "huuuge",
+"route": "Skilled Worker"
+},
+{
+"employer": "Mia-Platform UK",
+"ats": "rec",
+"ref": "miaplatform",
+"route": "Skilled Worker"
+},
+{
+"employer": "Miebach Consulting Limited",
+"ats": "rec",
+"ref": "miebachconsulting",
+"route": "Skilled Worker"
+},
+{
+"employer": "Momentum Data Ltd",
+"ats": "rec",
+"ref": "momentumdata",
+"route": "Skilled Worker"
+},
+{
+"employer": "Open Box Software Limited",
+"ats": "rec",
+"ref": "openboxsoftware",
+"route": "Skilled Worker"
+},
+{
+"employer": "Railsimulator.com t/a Dovetail Games",
+"ats": "rec",
+"ref": "dovetailgames",
+"route": "Skilled Worker"
+},
+{
+"employer": "Securitas Technology Limited",
+"ats": "rec",
+"ref": "securitastechnology",
+"route": "Skilled Worker"
+},
+{
+"employer": "Sign In App Ltd",
+"ats": "rec",
+"ref": "signinapp",
+"route": "Skilled Worker"
+},
+{
+"employer": "Tetra Tech Group Limited",
+"ats": "rec",
+"ref": "tetratech",
+"route": "Skilled Worker"
+},
+{
+"employer": "4site Consulting Limited",
+"ats": "sr",
+"ref": "4siteconsulting",
+"route": "Skilled Worker"
+},
+{
+"employer": "A Plus Consulting Ltd",
+"ats": "sr",
+"ref": "aplusconsulting",
+"route": "Skilled Worker"
+},
+{
+"employer": "AI Tech Ltd",
+"ats": "sr",
+"ref": "aitech",
+"route": "Skilled Worker"
+},
+{
+"employer": "ARISTA NETWORKS UK LTD",
+"ats": "sr",
+"ref": "aristanetworks",
+"route": "Skilled Worker"
+},
+{
+"employer": "AXA Assistance (UK) Ltd",
+"ats": "sr",
+"ref": "axaassistance",
+"route": "Skilled Worker"
+},
+{
+"employer": "Accion Labs (UK) Limited",
+"ats": "sr",
+"ref": "accionlabs",
+"route": "Skilled Worker"
+},
+{
+"employer": "Aspire technology solutions",
+"ats": "sr",
+"ref": "aspiretechnologysolutions",
+"route": "Skilled Worker"
+},
+{
+"employer": "Black Kite Studios Ltd",
+"ats": "sr",
+"ref": "blackkitestudios",
+"route": "Skilled Worker"
+},
+{
+"employer": "Boost AI LTD",
+"ats": "sr",
+"ref": "boostai",
+"route": "Skilled Worker"
+},
+{
+"employer": "Byblos Bank Europe SA",
+"ats": "sr",
+"ref": "byblosbank",
+"route": "Skilled Worker"
+},
+{
+"employer": "Central Technology Ltd",
+"ats": "sr",
+"ref": "centraltechnology",
+"route": "Skilled Worker"
+},
+{
+"employer": "Clarivate Analytics (UK) Limited",
+"ats": "sr",
+"ref": "clarivateanalytics",
+"route": "Skilled Worker"
+},
+{
+"employer": "Crown Agents Bank Ltd",
+"ats": "sr",
+"ref": "crownagentsbank",
+"route": "Skilled Worker"
+},
+{
+"employer": "Crypto Quantique Ltd",
+"ats": "sr",
+"ref": "cryptoquantique",
+"route": "Skilled Worker"
+},
+{
+"employer": "Data Intellect Services Limited",
+"ats": "sr",
+"ref": "dataintellect",
+"route": "Skilled Worker"
+},
+{
+"employer": "Delta Electronics (UK) Ltd",
+"ats": "sr",
+"ref": "deltaelectronics",
+"route": "Skilled Worker"
+},
+{
+"employer": "Digital Gaming Corporation Limited",
+"ats": "sr",
+"ref": "digitalgaming",
+"route": "Skilled Worker"
+},
+{
+"employer": "Digital Insight Technologies Limited trading as Xapien",
+"ats": "sr",
+"ref": "xapien",
+"route": "Skilled Worker"
+},
+{
+"employer": "Digital Office Systems Ltd",
+"ats": "sr",
+"ref": "digitalofficesystems",
+"route": "Skilled Worker"
+},
+{
+"employer": "E-MUG ENGINEERING SERVICES LTD",
+"ats": "sr",
+"ref": "emugengineering",
+"route": "Skilled Worker"
+},
+{
+"employer": "FRP Advisory Group PLC",
+"ats": "sr",
+"ref": "frpadvisory",
+"route": "Skilled Worker"
+},
+{
+"employer": "FULCRUM DIGITAL (UK) LIMITED",
+"ats": "sr",
+"ref": "fulcrumdigital",
+"route": "Skilled Worker"
+},
+{
+"employer": "Farsight Consulting Ltd",
+"ats": "sr",
+"ref": "farsightconsulting",
+"route": "Skilled Worker"
+},
+{
+"employer": "Fusion Consulting Ltd",
+"ats": "sr",
+"ref": "fusionconsulting",
+"route": "Skilled Worker"
+},
+{
+"employer": "Genomics England Limited",
+"ats": "sr",
+"ref": "genomicsengland",
+"route": "Skilled Worker"
+},
+{
+"employer": "H2O Logistics Limited",
+"ats": "sr",
+"ref": "h2ologistics",
+"route": "Skilled Worker"
+},
+{
+"employer": "Hua Nan Commercial Bank Ltd",
+"ats": "sr",
+"ref": "huanancommercialbank",
+"route": "Skilled Worker"
+},
+{
+"employer": "IN-VR Limited",
+"ats": "sr",
+"ref": "in-vr",
+"route": "Skilled Worker"
+},
+{
+"employer": "KELLTON TECH (UK) LIMITED",
+"ats": "sr",
+"ref": "kelltontech",
+"route": "Skilled Worker"
+},
+{
+"employer": "KORE.AI UK LIMITED",
+"ats": "sr",
+"ref": "koreai",
+"route": "Skilled Worker"
+},
+{
+"employer": "Keywords Studios Limited",
+"ats": "sr",
+"ref": "keywordsstudios",
+"route": "Skilled Worker"
+},
+{
+"employer": "Markel International Services Limited",
+"ats": "sr",
+"ref": "markel",
+"route": "Skilled Worker"
+},
+{
+"employer": "Minna Technologies Limited",
+"ats": "sr",
+"ref": "minnatechnologies",
+"route": "Skilled Worker"
+},
+{
+"employer": "Ortho-Clinical Diagnostics",
+"ats": "sr",
+"ref": "orthoclinicaldiagnostics",
+"route": "Skilled Worker"
+},
+{
+"employer": "Outpost VFX Limited",
+"ats": "sr",
+"ref": "outpostvfx",
+"route": "Skilled Worker"
+},
+{
+"employer": "PARADOX LONDON LIMITED",
+"ats": "sr",
+"ref": "paradox",
+"route": "Skilled Worker"
+},
+{
+"employer": "PS LOGISTICS SERVICES LTD",
+"ats": "sr",
+"ref": "pslogistics",
+"route": "Skilled Worker"
+},
+{
+"employer": "Playtech Software Limited",
+"ats": "sr",
+"ref": "Playtech",
+"route": "Skilled Worker"
+},
+{
+"employer": "Portsmouth Hospitals University NHS Trust",
+"ats": "sr",
+"ref": "portsmouthhospitalsuniversitynhstrust",
+"route": "Skilled Worker"
+},
+{
+"employer": "ProArch IT Solutions Limited",
+"ats": "sr",
+"ref": "proarchitsolutions",
+"route": "Skilled Worker"
+},
+{
+"employer": "Progress Rail Services UK Limited",
+"ats": "sr",
+"ref": "progressrail",
+"route": "Skilled Worker"
+},
+{
+"employer": "RIA Advisory LTD",
+"ats": "sr",
+"ref": "riaadvisory",
+"route": "Skilled Worker"
+},
+{
+"employer": "Renesas Electronics Europe GmbH",
+"ats": "sr",
+"ref": "renesaselectronics",
+"route": "Skilled Worker"
+},
+{
+"employer": "SADA Systems UK Limited",
+"ats": "sr",
+"ref": "sadasystems",
+"route": "Skilled Worker"
+},
+{
+"employer": "SEGULA TECHNOLOGIES  LTD",
+"ats": "sr",
+"ref": "segulatechnologies",
+"route": "Skilled Worker"
+},
+{
+"employer": "SIGMA SOFTWARE HOLDING LTD",
+"ats": "sr",
+"ref": "sigmasoftware",
+"route": "Skilled Worker"
+},
+{
+"employer": "Silent Games Ltd",
+"ats": "sr",
+"ref": "silentgames",
+"route": "Skilled Worker"
+},
+{
+"employer": "Synthesis Systems Limited",
+"ats": "sr",
+"ref": "synthesissystems",
+"route": "Skilled Worker"
+},
+{
+"employer": "TBC Bank Group PLC",
+"ats": "sr",
+"ref": "tbcbank",
+"route": "Skilled Worker"
+},
+{
+"employer": "TESTQ TECHNOLOGIES LIMITED",
+"ats": "sr",
+"ref": "testqtechnologies",
+"route": "Skilled Worker"
+},
+{
+"employer": "TREVONIX TECHNOLOGIES LIMITED",
+"ats": "sr",
+"ref": "trevonixtechnologies",
+"route": "Skilled Worker"
+},
+{
+"employer": "TeamTek Consulting Limited",
+"ats": "sr",
+"ref": "teamtekconsulting",
+"route": "Skilled Worker"
+},
+{
+"employer": "Telefonica Tech UK Limited",
+"ats": "sr",
+"ref": "telefonicatech",
+"route": "Skilled Worker"
+},
+{
+"employer": "Thales UK Limited",
+"ats": "sr",
+"ref": "thales",
+"route": "Skilled Worker"
+},
+{
+"employer": "Truevo Payments UK Limited",
+"ats": "sr",
+"ref": "truevopayments",
+"route": "Skilled Worker"
+},
+{
+"employer": "Ubisoft Reflections Ltd",
+"ats": "sr",
+"ref": "Ubisoft2",
+"route": "Skilled Worker"
+},
+{
+"employer": "VIX TECHNOLOGY UK LIMITED",
+"ats": "sr",
+"ref": "vixtechnology",
+"route": "Skilled Worker"
+},
+{
+"employer": "VVB Engineering (UK) Limited",
+"ats": "sr",
+"ref": "vvbengineering",
+"route": "Skilled Worker"
+},
+{
+"employer": "Velox Logistics Ltd",
+"ats": "sr",
+"ref": "veloxlogistics",
+"route": "Skilled Worker"
+},
+{
+"employer": "WEB DIMENSIONS LIMITED",
+"ats": "sr",
+"ref": "webdimensions",
+"route": "Skilled Worker"
+},
+{
+"employer": "Western Digital (UK) Limited",
+"ats": "sr",
+"ref": "westerndigital",
+"route": "Skilled Worker"
+},
+{
+"employer": "Windrose Consulting Group Ltd.",
+"ats": "sr",
+"ref": "windroseconsulting",
+"route": "Skilled Worker"
+},
+{
+"employer": "Atnahs Pharma UK Ltd T/A Pharmanovia",
+"ats": "tt",
+"ref": "pharmanovia",
+"route": "Skilled Worker"
+},
+{
+"employer": "Breathe Battery Technologies Limited",
+"ats": "tt",
+"ref": "breathebatterytechnologies",
+"route": "Skilled Worker"
+},
+{
+"employer": "Breathe Battery Technologies Limited",
+"ats": "tt",
+"ref": "https://breathebatterytechnologies.teamtailor.com/jobs.rss",
+"route": "Scale-up"
+},
+{
+"employer": "CI Games UK Limited",
+"ats": "tt",
+"ref": "cigames",
+"route": "Skilled Worker"
+},
+{
+"employer": "Community Fibre Limited",
+"ats": "tt",
+"ref": "https://communityfibre.teamtailor.com/jobs.rss",
+"route": "Scale-up"
+},
+{
+"employer": "DNA Payments Limited",
+"ats": "tt",
+"ref": "dnapayments",
+"route": "Skilled Worker"
+},
+{
+"employer": "Ellipses Pharma Ltd",
+"ats": "tt",
+"ref": "ellipsespharma",
+"route": "Skilled Worker"
+},
+{
+"employer": "Interrupt Labs Ltd",
+"ats": "tt",
+"ref": "interruptlabs",
+"route": "Skilled Worker"
+},
+{
+"employer": "KAPPA LAB LTD",
+"ats": "tt",
+"ref": "kappalab",
+"route": "Skilled Worker"
+},
+{
+"employer": "PKF Smith Cooper Systems Limited",
+"ats": "tt",
+"ref": "pkfsmithcoopersystems",
+"route": "Skilled Worker"
+},
+{
+"employer": "Paddington Robotics",
+"ats": "tt",
+"ref": "paddington-robotics",
+"route": "Skilled Worker"
+},
+{
+"employer": "Plenitude Consulting Limited",
+"ats": "tt",
+"ref": "plenitudeconsulting",
+"route": "Skilled Worker"
+},
+{
+"employer": "Prepay Technologies trading as PPS",
+"ats": "tt",
+"ref": "pps",
+"route": "Skilled Worker"
+},
+{
+"employer": "Push Gaming",
+"ats": "tt",
+"ref": "pushgaming",
+"route": "Skilled Worker"
+},
+{
+"employer": "Revalue Nature Ltd",
+"ats": "tt",
+"ref": "https://revalue.teamtailor.com/jobs.rss",
+"route": "Scale-up"
+},
+{
+"employer": "Sano Genetics Limited",
+"ats": "tt",
+"ref": "https://careers.sanogenetics.com/jobs.rss",
+"route": "Scale-up"
+},
+{
+"employer": "Sharegain Ltd",
+"ats": "tt",
+"ref": "https://careers.sharegain.com/jobs.rss",
+"route": "Scale-up"
+},
+{
+"employer": "Tree Energy Solutions UK Limited",
+"ats": "tt",
+"ref": "treeenergysolutions",
+"route": "Skilled Worker"
+},
+{
+"employer": "Varnish Software Limited",
+"ats": "tt",
+"ref": "varnish-software",
+"route": "Skilled Worker"
+},
+{
+"employer": "WellFish Tech Ltd",
+"ats": "tt",
+"ref": "wellfishtech",
+"route": "Skilled Worker"
+},
+{
+"employer": "Access Fintech (UK) Limited",
+"ats": "workable",
+"ref": "accessfintech",
+"route": "Skilled Worker"
+},
+{
+"employer": "Activision Europe, Limited",
+"ats": "workable",
+"ref": "activision",
+"route": "Skilled Worker"
+},
+{
+"employer": "Allwyn Entertainment Ltd",
+"ats": "workable",
+"ref": "allwyn",
+"route": "Skilled Worker"
+},
+{
+"employer": "Alpha Bank London Ltd",
+"ats": "workable",
+"ref": "alphabank",
+"route": "Skilled Worker"
+},
+{
+"employer": "Bank Mandiri (Europe) Limited",
+"ats": "workable",
+"ref": "bankmandiri",
+"route": "Skilled Worker"
+},
+{
+"employer": "Blockchain (GB) Limited",
+"ats": "workable",
+"ref": "blockchain",
+"route": "Skilled Worker"
+},
+{
+"employer": "Bossa Studios",
+"ats": "workable",
+"ref": "bossa",
+"route": "Skilled Worker"
+},
+{
+"employer": "Clear Junction Limited",
+"ats": "workable",
+"ref": "clearjunction",
+"route": "Scale-up"
+},
+{
+"employer": "Fusebox Games Ltd",
+"ats": "workable",
+"ref": "fuseboxgames",
+"route": "Skilled Worker"
+},
+{
+"employer": "Gaming Technology Solutions Ltd (Trading as GTS Ltd)",
+"ats": "workable",
+"ref": "gts",
+"route": "Skilled Worker"
+},
+{
+"employer": "Great Ape Games Ltd.",
+"ats": "workable",
+"ref": "greatapegames",
+"route": "Skilled Worker"
+},
+{
+"employer": "HSBC Holdings plc",
+"ats": "workable",
+"ref": "hsbc",
+"route": "Skilled Worker"
+},
+{
+"employer": "Hutch Games Ltd",
+"ats": "workable",
+"ref": "hutchgames",
+"route": "Skilled Worker"
+},
+{
+"employer": "ICICI Bank UK PLC",
+"ats": "workable",
+"ref": "icicibank",
+"route": "Skilled Worker"
+},
+{
+"employer": "Immersive Gamebox Ltd",
+"ats": "workable",
+"ref": "immersivegamebox",
+"route": "Skilled Worker"
+},
+{
+"employer": "Jagex Limited",
+"ats": "workable",
+"ref": "jagex",
+"route": "Skilled Worker"
+},
+{
+"employer": "Jagex Ltd",
+"ats": "workable",
+"ref": "jagex",
+"route": "Skilled Worker"
+},
+{
+"employer": "Keywords Studios Limited",
+"ats": "workable",
+"ref": "keywordsstudios",
+"route": "Skilled Worker"
+},
+{
+"employer": "Lighthouse Games Limited",
+"ats": "workable",
+"ref": "lighthousegames",
+"route": "Skilled Worker"
+},
+{
+"employer": "Lockwood Publishing Ltd",
+"ats": "workable",
+"ref": "lockwood-publishing",
+"route": "Skilled Worker"
+},
+{
+"employer": "METRO BANK PLC",
+"ats": "workable",
+"ref": "metrobank",
+"route": "Skilled Worker"
+},
+{
+"employer": "NatWest Group PLC",
+"ats": "workable",
+"ref": "natwest",
+"route": "Skilled Worker"
+},
+{
+"employer": "Ninja Theory Limited",
+"ats": "workable",
+"ref": "ninjatheory",
+"route": "Skilled Worker"
+},
+{
+"employer": "PARADOX LONDON LIMITED",
+"ats": "workable",
+"ref": "paradox",
+"route": "Skilled Worker"
+},
+{
+"employer": "PAVE FINTECH LIMITED",
+"ats": "workable",
+"ref": "pavefintech",
+"route": "Skilled Worker"
+},
+{
+"employer": "Paysafe Holdings UK Limited",
+"ats": "workable",
+"ref": "paysafe",
+"route": "Skilled Worker"
+},
+{
+"employer": "Raiffeisen Bank International AG",
+"ats": "workable",
+"ref": "raiffeisenbank",
+"route": "Skilled Worker"
+},
+{
+"employer": "Rebellion Group Ltd",
+"ats": "workable",
+"ref": "rebellion",
+"route": "Skilled Worker"
+},
+{
+"employer": "Revolut Ltd",
+"ats": "workable",
+"ref": "revolut",
+"route": "Skilled Worker"
+},
+{
+"employer": "SEGA Europe Limited",
+"ats": "workable",
+"ref": "sega",
+"route": "Skilled Worker"
+},
+{
+"employer": "SHIFT4 PAYMENTS UK LIMITED",
+"ats": "workable",
+"ref": "shift4payments",
+"route": "Skilled Worker"
+},
+{
+"employer": "STARLING GROUP LTD",
+"ats": "workable",
+"ref": "starling",
+"route": "Skilled Worker"
+},
+{
+"employer": "Santander UK PLC",
+"ats": "workable",
+"ref": "santander",
+"route": "Skilled Worker"
+},
+{
+"employer": "Scopely UK Limited",
+"ats": "workable",
+"ref": "scopely",
+"route": "Skilled Worker"
+},
+{
+"employer": "Splash Damage Ltd",
+"ats": "workable",
+"ref": "splash-damage",
+"route": "Skilled Worker"
+},
+{
+"employer": "Starling Bank Limited",
+"ats": "workable",
+"ref": "starlingbank",
+"route": "Skilled Worker"
+},
+{
+"employer": "Storm Games Limited",
+"ats": "workable",
+"ref": "stormgames",
+"route": "Skilled Worker"
+},
+{
+"employer": "Supermassive Games Limited",
+"ats": "workable",
+"ref": "supermassive-games",
+"route": "Skilled Worker"
+},
+{
+"employer": "Tandem Bank Limited",
+"ats": "workable",
+"ref": "tandembank",
+"route": "Skilled Worker"
+},
+{
+"employer": "The Access Bank UK Ltd",
+"ats": "workable",
+"ref": "accessbank",
+"route": "Skilled Worker"
+},
+{
+"employer": "Tripledot Studios Limited",
+"ats": "workable",
+"ref": "tripledotstudios",
+"route": "Skilled Worker"
+},
+{
+"employer": "UBS AG",
+"ats": "workable",
+"ref": "ubs",
+"route": "Skilled Worker"
+},
+{
+"employer": "Ustwo Games Ltd",
+"ats": "workable",
+"ref": "ustwogames",
+"route": "Skilled Worker"
+},
+{
+"employer": "Whiskey and Wealth Club",
+"ats": "workable",
+"ref": "whiskeywealthclub",
+"route": "Skilled Worker"
+},
+{
+"employer": "WorldPay (UK) Ltd",
+"ats": "workable",
+"ref": "worldpay",
+"route": "Skilled Worker"
+},
+{
+"employer": "Zenith Bank (UK) Limited",
+"ats": "workable",
+"ref": "zenithbank",
+"route": "Skilled Worker"
+},
+{
+"employer": "nDreams Limited",
+"ats": "workable",
+"ref": "ndreams",
+"route": "Skilled Worker"
+},
+{
+"employer": "Garrison Technology Ltd",
+"ats": "workday",
+"ref": "https://evergreenix.wd1.myworkdayjobs.com|evergreenix|external-careers2",
+"route": "Scale-up"
+}
+]
