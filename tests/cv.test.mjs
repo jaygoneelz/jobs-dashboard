@@ -31,3 +31,8 @@ test('hospitality CV lands in different families than the game-dev CV', () => {
   const b = buildProfile(read('samples/cv_hospitality_supervisor.txt'), deps(), 'b');
   assert.notDeepEqual(Object.keys(a.tr.clusters).sort(), Object.keys(b.tr.clusters).sort());
 });
+
+test('years written as words set the level', () => {
+  const text = 'Game developer with five years of experience in Unity and C#. '.repeat(3);
+  assert.equal(buildProfile(text, deps(), 'x').su.level, 'mid');
+});

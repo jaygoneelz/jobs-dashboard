@@ -1,0 +1,137 @@
+"""Browser smoke test: python -I tests/smoke.py [base_url]. Serves docs/ locally unless a URL is given."""
+import functools, http.server, json, shutil, sys, tempfile, threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+CV = ROOT / 'samples' / 'cv_game_developer.txt'
+CHROME = '/usr/bin/google-chrome'
+failures = []
+
+
+def check(cond, what):
+    print(('ok   ' if cond else 'FAIL ') + what, flush=True)
+    if not cond:
+        failures.append(what)
+
+
+def serve(directory):
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    handler = functools.partial(Quiet, directory=str(directory))
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, f'http://127.0.0.1:{srv.server_port}/'
+
+
+def page_for(browser, errors, width=400, init=None):
+    ctx = browser.new_context(viewport={'width': width, 'height': 900}, color_scheme='dark', service_workers='block')
+    if init:
+        ctx.add_init_script(init)
+    pg = ctx.new_page()
+    pg.on('pageerror', lambda e: errors.append(str(e)))
+    return pg
+
+
+def view_of(pg):
+    return pg.get_attribute('#jd-view', 'data-view')
+
+
+def no_hscroll(pg):
+    return pg.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+
+
+def shell_checks(browser, base):
+    errors = []
+    pg = page_for(browser, errors)
+    pg.goto(base, wait_until='networkidle')
+    check(view_of(pg) == 'scaleup', 'first visit lands on Scale-up')
+    for v in ['transferable', 'eu', 'scaleup', 'transferable']:
+        pg.click(f'.switch [data-view={v}]')
+        pg.wait_for_function(f"document.querySelector('#jd-view').dataset.view === '{v}'")
+    check(pg.evaluate('location.hash') == '#transferable', 'toggle writes the view hash')
+    pg.goto(base + '#foo', wait_until='networkidle')
+    check(view_of(pg) == 'transferable', 'unknown hash falls back to the last view')
+    pg.goto(base + '#eu', wait_until='networkidle')
+    check(view_of(pg) == 'eu', '#eu opens EU directly')
+    check(pg.locator('.switch [data-view] .when').count() == 3, 'each toggle shows when it was refreshed')
+
+    pg.set_input_files('#jd-cv-file', str(CV))
+    pg.wait_for_selector('#jd-cv-loaded:not([hidden])')
+    check(CV.name in pg.inner_text('#jd-cv-name'), 'CV loads once for the whole site')
+    stored = pg.evaluate("localStorage.getItem('jd.cv')")
+    check(stored and 'Unity' in stored and 'Gameplay programmer and technical artist' not in stored, 'stored profile has skills but no CV text')
+    check(pg.locator('#jd-today .today-group').count() >= 1, 'Today strip shows at least one group')
+    check(all(pg.locator(f'#jd-today .today-group[data-view={v}] .today-row').count() <= 8 for v in ['scaleup', 'transferable', 'eu']),
+          'Today strip shows at most 8 per view')
+    check(no_hscroll(pg), 'no horizontal scroll at 400px')
+    pg.click('#jd-cv-clear')
+    check(pg.evaluate("localStorage.getItem('jd.cv')") is None, 'Remove CV clears the stored profile')
+    check(not errors, f'no page errors ({errors[:2]})')
+
+
+def carry_over_checks(browser, base):
+    errors = []
+    jobs = json.loads((ROOT / 'docs/data/scaleup/jobs.json').read_text())
+    tjobs = json.loads((ROOT / 'docs/data/transferable/jobs.json').read_text())
+    sid, tid = jobs[0]['Job ID'], tjobs[0]['id']
+    old = {
+        'tracker': {sid: {'saved': True, 'snapshot': {'Title': jobs[0]['Title'], 'Employer': jobs[0]['Employer']}},
+                    'Lever:closed': {'applied': '2026-11-01', 'snapshot': {'Title': 'Closed role'}}},
+        'tsj.tracker': {tid: {**tjobs[0], 'saved': True}},
+    }
+    init = "if (!sessionStorage.seeded) { sessionStorage.seeded = 1; " + ''.join(
+        f"localStorage.setItem({json.dumps(k)}, {json.dumps(json.dumps(v))});" for k, v in old.items()) + " }"
+    pg = page_for(browser, errors, init=init)
+    pg.goto(base, wait_until='networkidle')
+    pg.click('#jd-mylist-btn')
+    rows = pg.locator('#jd-mylist .today-row')
+    check(rows.count() == 3, f'old saved lists carried over into My list ({rows.count()})')
+    check('Closed role' in pg.inner_text('#jd-mylist'), 'closed roles stay in My list')
+    check(pg.evaluate("localStorage.getItem('tracker') !== null && localStorage.getItem('tsj.tracker') !== null"), 'old keys are left in place')
+    check(not errors, f'no page errors in carry-over ({errors[:2]})')
+
+
+def missing_data_checks(browser):
+    tmp = Path(tempfile.mkdtemp())
+    shutil.copytree(ROOT / 'docs', tmp / 'docs')
+    (tmp / 'docs/data/eu/jobs.json').unlink()
+    srv, base = serve(tmp / 'docs')
+    errors = []
+    pg = page_for(browser, errors)
+    pg.goto(base + '#eu', wait_until='networkidle')
+    check("This dashboard hasn't been refreshed yet." in pg.inner_text('#jd-view'), 'missing EU data shows a message')
+    pg.click('.switch [data-view=scaleup]')
+    pg.wait_for_function("document.querySelector('#jd-view').dataset.view === 'scaleup'")
+    check("hasn't been refreshed" not in pg.inner_text('#jd-view'), 'Scale-up still works when EU data is missing')
+    check(not errors, f'no page errors with missing data ({errors[:2]})')
+    srv.shutdown()
+    shutil.rmtree(tmp)
+
+
+EXTRA = []  # view checks register here: fn(browser, base)
+
+
+def main():
+    base = sys.argv[1] if len(sys.argv) > 1 else None
+    srv = None
+    if not base:
+        srv, base = serve(ROOT / 'docs')
+    with sync_playwright() as p:
+        browser = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
+        shell_checks(browser, base)
+        carry_over_checks(browser, base)
+        if srv:
+            missing_data_checks(browser)
+        for fn in EXTRA:
+            fn(browser, base)
+        browser.close()
+    if srv:
+        srv.shutdown()
+    print(f'\n{len(failures)} failed' if failures else '\nall passed')
+    sys.exit(1 if failures else 0)
+
+
+if __name__ == '__main__':
+    main()

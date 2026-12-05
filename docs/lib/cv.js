@@ -1,3 +1,4 @@
+const WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const termRe = (t) => new RegExp('(?<![a-z0-9+#])' + escapeRe(t.toLowerCase()) + '(?![a-z0-9+#])', 'g');
 
@@ -16,7 +17,8 @@ function skillsProfile(text, vocab) {
     .sort((a, b) => b[1] - a[1])
     .slice(0, 4)
     .map(([f]) => f);
-  const years = [...t.matchAll(/(\d{1,2})\+?\s*(?:years|yrs)/g)].map((m) => Number(m[1])).filter((n) => n < 40);
+  const years = [...t.matchAll(/\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)\+?\s*(?:years|yrs)/g)]
+    .map((m) => Number(WORDS[m[1]] ?? m[1])).filter((n) => n < 40);
   const level = !years.length ? '' : Math.max(...years) >= 6 ? 'senior' : Math.max(...years) >= 3 ? 'mid' : 'early';
   return { skills, families, level };
 }

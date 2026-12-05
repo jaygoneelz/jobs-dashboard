@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jobs Dashboard</title>
+  <meta name="description" content="Three free job dashboards in one: UK Scale-up visa sponsors, UK roles your skills transfer to, and games and tech jobs in Germany, Ireland, Finland and the Netherlands. Refreshed daily. Your CV never leaves your device.">
+  <meta property="og:title" content="Jobs Dashboard: Scale-up, Transferable skills and EU jobs">
+  <meta property="og:description" content="UK Scale-up sponsor roles, transferable-skills matches and EU games and tech jobs, refreshed every day. Upload your CV once to rank them all.">
+  <meta property="og:image" content="icons/icon-512.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon-192.png" alt="" width="32" height="32">
+      <div>
+        <h1>Jobs Dashboard</h1>
+        <p class="sub" id="jd-updated">Loading…</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn ghost small" id="jd-mylist-btn" aria-pressed="false">★ My list <span class="count" id="jd-mylist-count"></span></button>
+      <button class="icon-btn" id="jd-refresh" aria-label="Reload latest data" title="Reload latest data">⟳</button>
+    </div>
+  </header>
+
+  <nav class="switch" aria-label="Dashboards">
+    <button data-view="scaleup"><span class="name">Scale-up <small>UK</small></span><span class="when"></span></button>
+    <button data-view="transferable"><span class="name">Transferable <small>UK</small></span><span class="when"></span></button>
+    <button data-view="eu"><span class="name">Countries <small>EU</small></span><span class="when"></span></button>
+  </nav>
+
+  <main>
+    <section class="cv-panel" id="jd-cv">
+      <div id="jd-cv-empty">
+        <h2>Match roles to your CV</h2>
+        <p class="hint">Upload once and all three dashboards use it. PDF, Word or text. It's read in your browser and never uploaded anywhere.</p>
+        <div class="cv-actions">
+          <label class="btn file-btn">Upload CV<input type="file" id="jd-cv-file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden></label>
+          <button class="btn ghost" id="jd-cv-paste-toggle" aria-expanded="false">Paste text instead</button>
+        </div>
+        <div id="jd-cv-paste" hidden>
+          <textarea id="jd-cv-text" rows="6" placeholder="Paste your CV text here"></textarea>
+          <button class="btn" id="jd-cv-analyse">Match roles</button>
+        </div>
+      </div>
+      <div id="jd-cv-loaded" hidden>
+        <div class="cv-head">
+          <div>
+            <h2>Matching to <span id="jd-cv-name"></span></h2>
+            <p class="hint" id="jd-cv-summary"></p>
+          </div>
+          <button class="btn ghost small" id="jd-cv-clear">Remove CV</button>
+        </div>
+      </div>
+      <p class="cv-status" id="jd-cv-status" role="status"></p>
+    </section>
+
+    <section class="today" id="jd-today" aria-labelledby="jd-today-h">
+      <h2 id="jd-today-h">New today</h2>
+      <div id="jd-today-groups"></div>
+    </section>
+
+    <div id="jd-view" class="view"></div>
+
+    <section class="mylist" id="jd-mylist" hidden>
+      <div class="cv-head">
+        <div>
+          <h2>My list</h2>
+          <p class="hint">Roles you've saved or applied to on any dashboard. Kept on this device only.</p>
+        </div>
+        <button class="btn ghost small" id="jd-mylist-export">Export CSV</button>
+      </div>
+      <ul class="today-list" id="jd-mylist-rows"></ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Jobs come from employers' own careers sites and the official Reed and Adzuna APIs. Each dashboard's About section lists its sources. Not affiliated with any government agency or employer, and not legal or immigration advice. <a href="https://github.com/jaygoneelz/jobs-dashboard" target="_blank" rel="noopener">Open source on GitHub</a>.</p>
+  </footer>
+
+  <script src="match.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
