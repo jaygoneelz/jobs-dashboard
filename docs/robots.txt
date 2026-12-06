@@ -1,0 +1,6 @@
+# Takes effect only at a domain root (for example after moving to a custom domain).
+# On github.io, the root robots.txt lives in the jaygoneelz.github.io repository.
+User-agent: *
+Allow: /
+Disallow: /data/
+Sitemap: https://jaygoneelz.github.io/jobs-dashboard/sitemap.xml
