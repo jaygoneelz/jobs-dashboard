@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-06T19:23+00:00",
+ "updated_at": "2026-12-06T23:04+00:00",
  "roles": 330,
  "out_of_scope_skipped": 351,
  "new_today": 17,
- "closed_since_last_run": 6,
+ "closed_since_last_run": 0,
  "boards_ok": 90,
  "boards_failed": [
   "Chimera Entertainment",
