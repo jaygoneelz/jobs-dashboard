@@ -365,6 +365,52 @@ def ukjobs_checks(browser, base):
 EXTRA.append(ukjobs_checks)
 
 
+def split_checks(browser, base):
+    errors = []
+    sc = json.loads((ROOT / 'docs/data/scaleup/jobs.json').read_text())
+    tr = json.loads((ROOT / 'docs/data/transferable/jobs.json').read_text())
+    pg = page_for(browser, errors, width=1280)
+    pg.goto(base + '#scaleup', wait_until='networkidle')
+    pg.wait_for_selector('#jd-view #cards .card')
+    n = lambda v: pg.inner_text(f'.switch [data-view={v}] .n').replace(',', '')
+    check(n('scaleup') == f'{len(sc)} roles', f'switcher shows the Scale-up job count ({n("scaleup")})')
+    check(n('ukjobs') == f'{len(tr)} roles', 'switcher shows the UK jobs count')
+    check(f'{len(sc)} roles' in pg.inner_text('#jd-view .headline').replace(',', ''), 'scaleup: headline names the number of roles')
+    pane = pg.locator('#jd-view .detail')
+    cards = pg.locator('#jd-view #cards .card')
+    check(pane.is_visible(), 'scaleup: wide screens show a detail pane')
+    check(pane.locator('.title').inner_text() == cards.first.locator('.title').inner_text(), 'scaleup: the first role is open in the pane')
+    check(cards.first.get_attribute('aria-current') == 'true', 'scaleup: the open role is marked as current')
+    second = cards.nth(1)
+    check(second.locator('.pick').evaluate('e => e.tagName') == 'BUTTON', 'scaleup: roles open with a real button')
+    second.locator('.pick').click()
+    check(pane.locator('.title').inner_text() == second.locator('.title').inner_text(), 'scaleup: picking a role opens it in the pane')
+    check(second.get_attribute('aria-current') == 'true' and cards.first.get_attribute('aria-current') != 'true', 'scaleup: current marker moves with the pick')
+    pane.locator('.star').click()
+    check(pg.inner_text('#jd-mylist-count') == '(1)', 'scaleup: saving from the pane adds to My list')
+    pg.set_input_files('#jd-cv-file', str(CV))
+    pg.wait_for_selector('#jd-view #cv-families .chip')
+    check('fit your CV' in pg.inner_text('#jd-view .headline'), 'scaleup: with a CV the headline says how many fit')
+    check(pane.locator('.meter').count() == 1, 'scaleup: the pane shows a match bar with a CV')
+    for view, item, title in [('transferable', '#jobs .job', '.job-title'), ('ukjobs', '#uk-jobs .uk-job', '.job-title')]:
+        pg.goto(base + '#' + view, wait_until='networkidle')
+        pg.wait_for_selector(f'#jd-view {item}')
+        rows = pg.locator(f'#jd-view {item}')
+        check(pg.locator('#jd-view .detail').is_visible(), f'{view}: wide screens show a detail pane')
+        rows.nth(2).locator('.pick').click()
+        check(pg.locator(f'#jd-view .detail {title}').inner_text() == rows.nth(2).locator(title).inner_text(), f'{view}: picking a role opens it in the pane')
+        check('fit your CV' in pg.inner_text('#jd-view .headline'), f'{view}: headline says how many fit the CV')
+    check(no_hscroll(pg), 'split view: no horizontal scroll at 1280px')
+    narrow = page_for(browser, errors)
+    narrow.goto(base + '#scaleup', wait_until='networkidle')
+    narrow.wait_for_selector('#jd-view #cards .card')
+    check(not narrow.locator('#jd-view .detail').is_visible() and narrow.locator('#jd-view .pick').count() == 0, 'phones keep full cards with no pane')
+    check(not errors, f'split view: no page errors ({errors[:2]})')
+
+
+EXTRA.append(split_checks)
+
+
 def offline_checks(browser, base):
     errors = []
     ctx = browser.new_context(viewport={'width': 400, 'height': 900}, service_workers='allow')

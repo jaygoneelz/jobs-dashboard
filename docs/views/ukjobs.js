@@ -1,3 +1,6 @@
+import { makeSplit } from '../lib/split.js';
+import { matchBox } from '../lib/matchbox.js';
+
 const PAGE = 40;
 const BAND_RANK = { Strong: 3, Moderate: 2, Stretch: 1 };
 const FILTERS = ['uk-q', 'uk-family', 'uk-match', 'uk-seniority', 'uk-city', 'uk-salary', 'uk-days', 'uk-source'];
@@ -21,6 +24,7 @@ function el(tag, attrs = {}, ...kids) {
 
 const TEMPLATE = `
 <div class="v-tr v-uk">
+  <h2 class="headline" id="headline"></h2>
   <p class="intro">Every UK opening we track, across all kinds of work, matched to your CV. For anyone who doesn't need a sponsored work visa: UK and Irish citizens, settled or pre-settled status, Graduate visa and dependant visa holders.</p>
   <section class="card">
     <div class="filters">
@@ -49,13 +53,15 @@ const TEMPLATE = `
       <button class="btn" id="uk-export" type="button">Export CSV</button>
     </div>
     <p class="muted small" id="uk-hint"></p>
-    <ul id="uk-jobs" class="jobs"></ul>
+    <div class="split"><ul id="uk-jobs" class="jobs"></ul><aside class="detail" id="detail" tabindex="-1" aria-label="Role details" hidden></aside></div>
     <button class="btn wide" id="uk-more" type="button" hidden>Show more</button>
   </section>
   <p class="muted small">Openings come from employers' own job boards and the Reed job board, refreshed daily. Matching uses the same skills taxonomy as the Transferable dashboard, so treat it as a guide. Every Apply button opens the original advert.</p>
 </div>`;
 
 let root = null, ctx = null, S = null;
+let split = null;
+const shown = new Map();
 const $ = (s, scope = root) => scope.querySelector(s);
 const live = () => root && ctx && !ctx._dead;
 
@@ -111,20 +117,22 @@ function list() {
     || String(b.posted || b.first_seen || '').localeCompare(String(a.posted || a.first_seen || '')));
 }
 
-function card(j) {
+function card(j, full = false) {
   const n = ctx.normalise(j);
   const t = ctx.isTracked(n.id);
   const fam = S.fam[j.family];
   const band = bandOf(j.family);
   const url = safeUrl(j.url);
-  return el('li', { class: 'job uk-job' },
+  const pick = full ? null : split.pickButton(n.id, `${j.title}, ${j.employer}`, j.title);
+  return el('li', { class: full ? 'job uk-job full' : 'job uk-job', 'data-jid': full ? null : n.id },
     el('div', { class: 'job-main' },
-      el('h3', { class: 'job-title uk-title' }, j.title),
+      el('h3', { class: 'job-title uk-title' }, pick || j.title),
       el('p', { class: 'job-meta' }, [j.employer, j.city, j.salary, j.posted ? `posted ${fmtDate(j.posted)}` : j.first_seen ? `first seen ${fmtDate(j.first_seen)}` : ''].filter(Boolean).join(' · ')),
       el('p', { class: 'badges' },
         band ? el('span', { class: `badge match ${band.toLowerCase()}` }, `${band} match`) : null,
         fam ? el('span', { class: 'badge' }, fam.name) : null,
-        j.seniority ? el('span', { class: 'badge' }, j.seniority) : null)),
+        j.seniority ? el('span', { class: 'badge' }, j.seniority) : null),
+      full ? matchBox(S.scores[j.family], (c) => S.cl[c]?.name) : null),
     el('div', { class: 'job-actions' },
       url ? el('a', { class: 'btn primary', href: url, target: '_blank', rel: 'noopener', 'aria-label': `Apply for ${j.title} at ${j.employer} on ${j.site}` }, `Apply on ${j.site} ↗`) : null,
       el('button', { class: 'btn save', type: 'button', onclick: () => ctx.toggle(n, 'saved') }, t?.saved ? 'Saved ✓' : 'Save'),
@@ -140,8 +148,17 @@ function render() {
   $('#uk-count').textContent = `${rows.length.toLocaleString('en-GB')} of ${S.jobs.length.toLocaleString('en-GB')} openings`;
   $('#uk-hint').textContent = has ? 'Best matches to your CV first.' : 'Add your CV above to rank these by how well they fit you. Until then, newest first.';
   const ul = $('#uk-jobs');
-  ul.replaceChildren(...rows.slice(0, S.shown).map(card));
+  const page = rows.slice(0, S.shown);
+  shown.clear();
+  page.forEach((j) => shown.set(ctx.normalise(j).id, j));
+  ul.replaceChildren(...page.map((j) => card(j)));
   if (!rows.length) ul.append(el('li', { class: 'empty muted' }, 'No openings match these filters.'));
+  split.sync([...shown.keys()]);
+  const total = S.jobs.length.toLocaleString('en-GB');
+  const fit = has ? S.jobs.filter((j) => (BAND_RANK[bandOf(j.family)] || 0) >= 2).length : 0;
+  $('#headline').textContent = has
+    ? `${fit.toLocaleString('en-GB')} ${fit === 1 ? 'opening fits' : 'openings fit'} your CV, from ${total} across the UK`
+    : `${total} UK openings for people who don't need a sponsored visa`;
   $('#uk-more').hidden = rows.length <= S.shown;
 }
 
@@ -163,6 +180,7 @@ async function load() {
   S.tax = tax; S.jobs = jobs || [];
   S.newest = S.jobs.reduce((m, j) => (j.first_seen > m ? j.first_seen : m), '');
   tax.families.forEach((f) => { S.fam[f.id] = f; });
+  tax.clusters.forEach((c) => { S.cl[c.id] = c; });
   rescore(); fill(); restore();
   for (const id of FILTERS) $('#' + id).addEventListener(id === 'uk-q' ? 'input' : 'change', onFilter);
   $('#uk-reset').addEventListener('click', () => { for (const id of FILTERS) $('#' + id).value = ''; onFilter(); });
@@ -178,9 +196,14 @@ export default {
   label: 'UK jobs',
   mount(el_, c) {
     root = el_; ctx = c;
-    S = { tax: null, fam: {}, jobs: [], scores: {}, shown: PAGE, newest: '' };
+    S = { tax: null, fam: {}, cl: {}, jobs: [], scores: {}, shown: PAGE, newest: '' };
     root.innerHTML = TEMPLATE;
+    split = makeSplit({
+      list: $('#uk-jobs'), pane: $('#detail'),
+      detail: (id) => (shown.has(id) ? card(shown.get(id), true) : null),
+      onWideChange: () => { if (S.tax) render(); },
+    });
     load().catch((e) => { if (live()) $('#uk-jobs').replaceChildren(el('li', { class: 'empty muted' }, 'Could not load this dashboard. ' + e.message)); });
   },
-  unmount() { root = null; ctx = null; },
+  unmount() { if (split) split.destroy(); split = null; root = null; ctx = null; },
 };

@@ -3,6 +3,7 @@ import { makeJobBoard, badge, fmtDate } from './jobboard.js';
 export default makeJobBoard({
   id: 'scaleup',
   label: 'Scale-up UK',
+  where: 'at Scale-up visa sponsors',
   orgFile: 'sponsors.json',
   orgTab: 'Sponsors',
   defaults: { match: 'good', family: '', sen: '', city: '', emp: '', source: '', permit: '', days: '', newOnly: false, q: '' },

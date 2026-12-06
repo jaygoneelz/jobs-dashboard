@@ -1,11 +1,11 @@
-const SHELL = 'jd-shell-v8';
+const SHELL = 'jd-shell-v9';
 const DATA = 'jd-data-v1';
 const SHELL_FILES = [
   './', 'index.html', 'style.css', 'app.js', 'match.js', 'manifest.webmanifest', 'skills.json', 'taxonomy/taxonomy.json',
-  'lib/cv.js', 'lib/normalise.js', 'lib/score.js', 'lib/sponsors.js', 'lib/store.js',
+  'lib/cv.js', 'lib/normalise.js', 'lib/score.js', 'lib/sponsors.js', 'lib/store.js', 'lib/split.js', 'lib/matchbox.js',
   'views/jobboard.js', 'views/scaleup.js', 'views/eu.js', 'views/transferable.js', 'views/ukjobs.js',
   'icons/icon-192.png', 'icons/icon-512.png',
-  'fonts/bricolage-grotesque-latin-wght-normal.woff2', 'fonts/public-sans-latin-wght-normal.woff2',
+  'fonts/figtree-latin-wght-normal.woff2',
 ];
 
 self.addEventListener('install', (e) => {

@@ -1,4 +1,6 @@
 import { searchRegister, openingsFor } from '../lib/sponsors.js';
+import { makeSplit } from '../lib/split.js';
+import { matchBox } from '../lib/matchbox.js';
 
 const PAGE = 40;
 const ROUTES = { S: 'Skilled Worker', U: 'Scale-up' };
@@ -24,6 +26,7 @@ function el(tag, attrs = {}, ...kids) {
 
 const TEMPLATE = `
 <div class="v-tr">
+  <h2 class="headline" id="headline"></h2>
   <p class="intro">See which UK role families your experience carries over to, including ones outside your job title. For each one you get the skills that transfer, what your CV doesn't show yet, typical pay, and live openings.</p>
   <p class="note small">A guide, not a verdict: matching uses keywords and an open skills taxonomy, so it can miss things a person would spot.</p>
 
@@ -86,7 +89,7 @@ const TEMPLATE = `
       <button class="btn" id="export" type="button">Export CSV</button>
     </div>
     <p class="muted small" id="sponsor-note" hidden>On a Graduate visa you can take any role, but if you plan to switch to a Skilled Worker visa later, the employer will need to be on the register. “Licensed sponsor” means the employer's name matches the Home Office register of licensed sponsors (Skilled Worker or Scale-up route). It doesn't mean this role will be sponsored: check the advert and confirm visa details on <a href="https://www.gov.uk/skilled-worker-visa" target="_blank" rel="noopener">gov.uk</a>.</p>
-    <ul id="jobs" class="jobs"></ul>
+    <div class="split"><ul id="jobs" class="jobs"></ul><aside class="detail" id="detail" tabindex="-1" aria-label="Role details" hidden></aside></div>
     <button class="btn wide" id="more" type="button" hidden>Show more</button>
   </section>
 
@@ -136,6 +139,8 @@ const TEMPLATE = `
 
 let root = null, ctx = null;
 let S = null;
+let split = null;
+const shown = new Map();
 
 const $ = (s, scope = root) => scope.querySelector(s);
 const $$ = (s) => [...root.querySelectorAll(s)];
@@ -307,15 +312,32 @@ function renderJobs() {
   $('#count').textContent = `${list.length.toLocaleString('en-GB')} of ${S.jobs.length.toLocaleString('en-GB')} openings` + (S.employer ? ` at ${S.employer}` : '');
   $('#clear-employer').hidden = !S.employer;
   if (!list.length) ul.append(el('li', { class: 'empty muted' }, 'No openings match these filters.'));
-  list.slice(0, S.shown).forEach((j) => ul.append(jobCard(j)));
+  shown.clear();
+  list.slice(0, S.shown).forEach((j) => { shown.set(ctx.normalise(j).id, j); ul.append(jobCard(j)); });
+  split.sync([...shown.keys()]);
+  renderHeadline();
   $('#more').hidden = list.length <= S.shown;
 }
 
-function jobCard(j) {
+function renderHeadline() {
+  const n = S.jobs.length.toLocaleString('en-GB');
+  if (!S.profile) { $('#headline').textContent = `${n} UK openings, at employers who can sponsor a visa and employers who can't`; return; }
+  const fit = S.jobs.filter((j) => (BAND_RANK[strengthOf(j.family)] || 0) >= 2).length;
+  $('#headline').textContent = `${fit.toLocaleString('en-GB')} ${fit === 1 ? 'opening fits' : 'openings fit'} your CV, from ${n} across the UK`;
+}
+
+function jobCard(j, full = false) {
   const li = $('#job-tpl').content.firstElementChild.cloneNode(true);
   const fam = S.fam[j.family];
   const band = strengthOf(j.family);
-  $('.job-title', li).textContent = j.title;
+  const id = ctx.normalise(j).id;
+  const pick = full ? null : split.pickButton(id, `${j.title}, ${j.employer}`, j.title);
+  if (pick) $('.job-title', li).append(pick); else $('.job-title', li).textContent = j.title;
+  if (full) {
+    li.classList.add('full');
+    const box = matchBox(S.scores[j.family], (c) => S.cl[c]?.name);
+    if (box) $('.job-main', li).append(box);
+  } else li.dataset.jid = id;
   $('.job-meta', li).textContent = [j.employer, j.city, j.salary, j.posted ? `posted ${fmtDate(j.posted)}` : j.first_seen ? `first seen ${fmtDate(j.first_seen)}` : ''].filter(Boolean).join(' · ');
   const b = $('.badges', li);
   if (fam) b.append(el('span', { class: 'badge' }, fam.name));
@@ -427,7 +449,12 @@ export default {
     S = { tax: null, fam: {}, cl: {}, jobs: [], meta: {}, profile: null, scores: {}, shown: PAGE, employer: null };
     register = null;
     root.innerHTML = TEMPLATE;
+    split = makeSplit({
+      list: $('#jobs'), pane: $('#detail'),
+      detail: (id) => (shown.has(id) ? jobCard(shown.get(id), true) : null),
+      onWideChange: () => { if (S.tax) renderJobs(); },
+    });
     load().catch((e) => { if (live()) $('#families').replaceChildren(el('p', { class: 'muted' }, 'Could not load this dashboard. ' + e.message)); });
   },
-  unmount() { root = null; ctx = null; },
+  unmount() { if (split) split.destroy(); split = null; root = null; ctx = null; },
 };

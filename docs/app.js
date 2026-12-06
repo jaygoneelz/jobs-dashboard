@@ -76,6 +76,7 @@ function renderHeader() {
     const fresh = s?.ok !== false && s?.refreshed_at;
     w.textContent = !S.raw[v] ? 'No data yet' : fresh ? `Updated ${fmtDate(s.refreshed_at)}` : s?.ok === false ? 'Not refreshed today' : '';
     w.classList.toggle('stale', !S.raw[v] || s?.ok === false);
+    $(`.switch [data-view=${view}] .n`).textContent = S.raw[v] ? `${S.raw[v].length.toLocaleString('en-GB')} roles` : '';
   }
   const n = Object.keys(S.tracker).length;
   $('#jd-mylist-count').textContent = n ? `(${n})` : '';

@@ -1,4 +1,5 @@
 import { suScore, EARLY } from '../lib/score.js';
+import { makeSplit } from '../lib/split.js';
 
 const TIER_RANK = { Strong: 0, Good: 1, Some: 2, Low: 3 };
 const MATCH_MIN = { strong: 0, good: 1, some: 2 };
@@ -41,6 +42,7 @@ function template(cfg) {
     <button role="tab" class="tab" data-tab="about" aria-selected="false">About</button>
   </nav>
   <section id="tab-jobs" class="panel">
+    <h2 class="headline" id="headline"></h2>
     <p class="intro">${cfg.intro}</p>
     <div class="cv-panel" id="cv-loaded" hidden>
       <p class="hint">Role types picked from your CV. Tap to add or remove them for this dashboard.</p>
@@ -99,7 +101,7 @@ function template(cfg) {
       </div>
     </div>
     <p class="result-line" id="result-line"></p>
-    <ul class="cards" id="cards"></ul>
+    <div class="split"><ul class="cards" id="cards"></ul><aside class="detail" id="detail" tabindex="-1" aria-label="Role details" hidden></aside></div>
   </section>
   <section id="tab-sponsors" class="panel" hidden>
     <div class="search-row">
@@ -141,7 +143,8 @@ export function makeJobBoard(cfg) {
   let jobs = [], orgs = [], meta = {}, vocab = null, extra = null;
   let filters = { ...cfg.defaults };
   let profile = null;
-  let qt;
+  let qt, split = null;
+  const shown = new Map();
 
   const $ = (s, el = root) => el.querySelector(s);
   const $$ = (s, el = root) => [...el.querySelectorAll(s)];
@@ -235,11 +238,13 @@ export function makeJobBoard(cfg) {
       String(b.j['Date Posted'] || '').localeCompare(String(a.j['Date Posted'] || '')));
   }
 
-  function card(j, sc) {
+  function card(j, sc, full = false) {
     const li = $('#card-tpl').content.firstElementChild.cloneNode(true);
     const n = ctx.normalise(j);
     const t = ctx.isTracked(n.id) || {};
-    $('.title', li).textContent = j.Title;
+    const pick = full ? null : split.pickButton(n.id, `${j.Title}, ${j.Employer}`, j.Title);
+    if (pick) $('.title', li).append(pick); else $('.title', li).textContent = j.Title;
+    if (full) li.classList.add('full'); else li.dataset.jid = n.id;
     $('.org', li).textContent = cfg.orgLine(j);
     const badges = $('.badges', li);
     if (isNew(j)) badges.append(badge('New', 'new'));
@@ -248,13 +253,26 @@ export function makeJobBoard(cfg) {
     if (j.Seniority) badges.append(badge(j.Seniority));
     cfg.badges(j).forEach((b) => badges.append(b));
     if (j.Stale) badges.append(badge(`Not re-checked since ${fmtDate(j['Last Seen'])}`, 'stale'));
+    if (full && sc) {
+      const box = document.createElement('div');
+      box.className = 'match-box';
+      const p = document.createElement('p');
+      p.textContent = `${sc.tier} match: ${sc.score}%`;
+      const m = document.createElement('div');
+      m.className = `meter ${sc.tier.toLowerCase()}`;
+      const fill = document.createElement('span');
+      fill.style.width = `${Math.max(0, Math.min(100, sc.score))}%`;
+      m.append(fill);
+      box.append(p, m);
+      badges.after(box);
+    }
     const skills = j.Skills || [];
     const sl = $('.skills-line', li);
     if (sc && sc.matched.length) sl.textContent = `Your skills: ${sc.matched.join(', ')}` + (skills.length > sc.matched.length ? ` · Also asks for: ${skills.filter((s) => !sc.matched.includes(s)).slice(0, 5).join(', ')}` : '');
     else if (skills.length) sl.textContent = `Skills: ${skills.slice(0, 8).join(', ')}`;
     else sl.remove();
     const snip = j['JD Snippet'] || '';
-    $('.snippet', li).textContent = snip.slice(0, 220) + (snip.length > 220 ? '…' : '');
+    $('.snippet', li).textContent = full ? snip : snip.slice(0, 220) + (snip.length > 220 ? '…' : '');
     $('.meta', li).textContent = [cfg.salary(j), j['Date Posted'] ? `Posted ${fmtDate(j['Date Posted'])}` : ''].filter(Boolean).join(' · ') || ' ';
     const apply = $('.apply', li);
     const url = safeUrl(j['Apply URL']);
@@ -280,12 +298,19 @@ export function makeJobBoard(cfg) {
     const all = scored();
     const rows = sortRows(all.filter(({ j, sc }) => matches(j, sc)));
     const cards = $('#cards');
+    shown.clear();
+    rows.forEach((r) => shown.set(ctx.normalise(r.j).id, r));
     cards.replaceChildren(...rows.map(({ j, sc }) => card(j, sc)));
     if (!rows.length) cards.innerHTML = '<li class="empty">No roles match these filters.</li>';
+    split.sync([...shown.keys()]);
     $('#result-line').textContent = `${rows.length} of ${jobs.length} roles` + (profile ? ', best matches first' : ', newest first');
     const early = jobs.filter((j) => EARLY.includes(j.Seniority)).length;
     const fresh = jobs.filter(isNew).length;
     const good = profile ? all.filter(({ sc }) => sc.tier === 'Strong' || sc.tier === 'Good').length : null;
+    const total = jobs.length.toLocaleString('en-GB');
+    $('#headline').textContent = profile
+      ? `${good.toLocaleString('en-GB')} ${good === 1 ? 'role fits' : 'roles fit'} your CV, from ${total} ${cfg.where}`
+      : `${total} ${jobs.length === 1 ? 'role' : 'roles'} ${cfg.where}`;
     $('#stats').replaceChildren(
       stat(jobs.length, cfg.rolesLabel),
       profile ? stat(good, 'Good or strong match') : stat(new Set(jobs.map((j) => j.Employer)).size, cfg.hiringLabel),
@@ -388,11 +413,16 @@ export function makeJobBoard(cfg) {
     mount(el, c) {
       root = el; ctx = c;
       root.innerHTML = template(cfg);
+      split = makeSplit({
+        list: $('#cards'), pane: $('#detail'),
+        detail: (id) => { const r = shown.get(id); return r ? card(r.j, r.sc, true) : null; },
+        onWideChange: render,
+      });
       filters = { ...cfg.defaults, ...ctx.filters.get({}) };
       readProfile();
       bind();
       load().catch((e) => { if (live()) $('#cards').innerHTML = `<li class="empty">Could not load this dashboard. ${e.message}</li>`; });
     },
-    unmount() { clearTimeout(qt); root = null; ctx = null; },
+    unmount() { clearTimeout(qt); if (split) split.destroy(); split = null; root = null; ctx = null; },
   };
 }

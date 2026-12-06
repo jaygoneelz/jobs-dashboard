@@ -1,0 +1,58 @@
+// List on the left, the picked role on the right. Only on wide screens; phones keep full cards.
+export const WIDE = '(min-width: 1040px)';
+
+export function makeSplit({ list, pane, detail, onWideChange }) {
+  const mq = matchMedia(WIDE);
+  let current = null;
+  let ids = [];
+
+  const wide = () => mq.matches;
+
+  function mark() {
+    for (const li of list.querySelectorAll(':scope > [data-jid]')) {
+      if (li.dataset.jid === current) li.setAttribute('aria-current', 'true');
+      else li.removeAttribute('aria-current');
+    }
+  }
+
+  function show() {
+    const node = wide() && current ? detail(current) : null;
+    pane.hidden = !node;
+    pane.replaceChildren(...(node ? [node] : []));
+    mark();
+  }
+
+  // Call after each list render with the ids in display order.
+  function sync(order) {
+    ids = order;
+    if (!ids.includes(current)) current = ids[0] || null;
+    show();
+  }
+
+  function pick(id, focus) {
+    current = id;
+    show();
+    if (focus) pane.focus({ preventScroll: true });
+  }
+
+  // A pick button on each row, only when the pane is showing.
+  function pickButton(id, label, title) {
+    if (!wide()) return null;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pick';
+    b.textContent = title;
+    b.setAttribute('aria-label', `Show details: ${label}`);
+    b.addEventListener('click', () => pick(id, false));
+    return b;
+  }
+
+  const onChange = () => { show(); if (onWideChange) onWideChange(); };
+  mq.addEventListener('change', onChange);
+
+  return {
+    wide, sync, pick, pickButton,
+    refresh: show,
+    destroy() { mq.removeEventListener('change', onChange); },
+  };
+}
