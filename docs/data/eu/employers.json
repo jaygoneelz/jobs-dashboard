@@ -337,7 +337,7 @@
 "Country": "Germany",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/n26",
-"Roles": 20,
+"Roles": 18,
 "Status": "ok",
 "Register": ""
 },
@@ -887,6 +887,51 @@
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/webershandwick",
 "Roles": 9,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Lottoland",
+"Country": "Gibraltar",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/lottoland",
+"Roles": 1,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Entain",
+"Country": "Gibraltar",
+"ATS": "SmartRecruiters",
+"Board": "https://jobs.smartrecruiters.com/Entain",
+"Roles": 13,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Playtech",
+"Country": "Gibraltar",
+"ATS": "SmartRecruiters",
+"Board": "https://jobs.smartrecruiters.com/Playtech",
+"Roles": 2,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Evolution",
+"Country": "Gibraltar",
+"ATS": "SmartRecruiters",
+"Board": "https://jobs.smartrecruiters.com/Evolution",
+"Roles": 1,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Sportradar",
+"Country": "Gibraltar",
+"ATS": "SmartRecruiters",
+"Board": "https://jobs.smartrecruiters.com/Sportradar",
+"Roles": 1,
 "Status": "ok",
 "Register": ""
 }

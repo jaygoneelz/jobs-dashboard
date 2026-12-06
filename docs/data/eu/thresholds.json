@@ -33,6 +33,12 @@
    "basis": "Gross monthly salary for specialists in 2026",
    "register": "Finland has no public sponsor register",
    "source": "https://migri.fi/en/specialist"
+  },
+  "Gibraltar": {
+   "route": "Gibraltar work permit",
+   "basis": "No fixed salary floor for the permit. A residence permit normally needs Gibraltar's average earnings (about £37,500), which can be waived for applicants under 30 if the employer pays a deposit",
+   "register": "Gibraltar has no public sponsor register: the employer applies for a work permit for the specific post. British, EU, EEA and Swiss nationals don't need one",
+   "source": "https://www.gibraltar.gov.gi/department-employment/employment-service-registration-explained"
   }
  }
 }
