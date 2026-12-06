@@ -3,9 +3,12 @@
 Only public JSON/XML/RSS endpoints that the boards publish for their own careers pages are used.
 Sources come from sources.csv. 3-6 s random delay between boards, errors skipped.
 """
-import csv, html, json, os, random, re, time, urllib.error, urllib.parse, urllib.request
+import csv, html, json, os, random, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scrub import scrub
 
 HERE = Path(__file__).resolve().parent
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'
@@ -320,7 +323,7 @@ def run(sources=None, delay=(2, 4)):
             status.append({'Employer': src['employer'], 'Country': src['country'], 'ATS': src['ats'], 'Board': src['board_url'], 'Roles': len(found), 'Status': 'ok'})
             print(f"[{i}/{len(sources)}] {src['employer']}: {len(found)}", flush=True)
         except Exception as e:
-            status.append({'Employer': src['employer'], 'Country': src['country'], 'ATS': src['ats'], 'Board': src['board_url'], 'Roles': 0, 'Status': f'error: {str(e)[:80]}'})
-            print(f"[{i}/{len(sources)}] {src['employer']}: skipped ({e})", flush=True)
+            status.append({'Employer': src['employer'], 'Country': src['country'], 'ATS': src['ats'], 'Board': src['board_url'], 'Roles': 0, 'Status': f'error: {scrub(e)[:80]}'})
+            print(f"[{i}/{len(sources)}] {src['employer']}: skipped ({scrub(e)})", flush=True)
         time.sleep(random.uniform(*delay))
     return list(jobs.values()), status

@@ -21,7 +21,7 @@ LEGAL = {'bv', 'b', 'v', 'nv', 'gmbh', 'ag', 'kg', 'se', 'ug', 'co', 'mbh', 'ltd
          'oy', 'oyj', 'ab', 'holding', 'holdings', 'group', 'the', 'and', 'international', 'nederland', 'netherlands', 'ireland', 'europe', 'emea'}
 
 
-def tokens(name):
+def name_words(name):
     n = re.sub(r'\(.*?\)', ' ', (name or '').lower())
     return [w for w in re.findall(r'[a-z0-9]+', n) if w not in LEGAL]
 
@@ -29,14 +29,14 @@ def tokens(name):
 def build_index(names):
     idx = {}
     for n in names:
-        t = tokens(n)
+        t = name_words(n)
         if t:
             idx.setdefault(t[0], []).append((t, n))
     return idx
 
 
 def lookup(idx, name):
-    t = tokens(name)
+    t = name_words(name)
     if not t:
         return None
     for cand, orig in idx.get(t[0], []):

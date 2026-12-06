@@ -30,7 +30,18 @@ def test_referrer_policy():
 
 
 def test_no_inline_script_or_style():
-    assert not re.search(r'<script(?![^>]*\bsrc=)[^>]*>', INDEX)
+    from html.parser import HTMLParser
+
+    class Tags(HTMLParser):
+        inline = []
+
+        def handle_starttag(self, tag, attrs):
+            if tag == 'script' and 'src' not in dict(attrs):
+                self.inline.append(attrs)
+
+    t = Tags()
+    t.feed(INDEX)
+    assert t.inline == []
     assert ' style="' not in INDEX and '<style' not in INDEX
     for f in list((DOCS / 'views').glob('*.js')) + list((DOCS / 'lib').glob('*.js')) + [DOCS / 'app.js']:
         assert ' style="' not in f.read_text(), f.name

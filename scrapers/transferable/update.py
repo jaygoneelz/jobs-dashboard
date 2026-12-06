@@ -8,6 +8,9 @@ import base64, csv, html, io, json, os, random, re, sys, threading, time, urllib
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scrub import scrub
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(os.environ.get('JD_DATA_DIR') or ROOT / 'docs' / 'data' / 'transferable')
 TAX = json.load(open(ROOT / 'docs' / 'taxonomy' / 'taxonomy.json'))
@@ -331,7 +334,7 @@ def run_boards():
                 found = [r for r in BOARD_FN[b['ats']](b['ref'], b['employer']) if r]
                 st = 'ok'
             except Exception as e:
-                found, st = [], f'error: {str(e)[:80]}'
+                found, st = [], f'error: {scrub(e)[:80]}'
             with lock:
                 jobs.extend(found)
                 status.append({'employer': b['employer'], 'site': SITE[b['ats']], 'roles': len(found), 'status': st})
@@ -351,9 +354,9 @@ def portal_queries():
     return [(f['id'], t) for f in TAX['families'] for t in f['titles'][:2]]
 
 
-def run_reed(key):
+def run_reed(auth):
     jobs, calls = [], 0
-    auth = {'Authorization': 'Basic ' + base64.b64encode(f'{key}:'.encode()).decode()}
+    auth = {'Authorization': 'Basic ' + base64.b64encode(f'{auth}:'.encode()).decode()}
     for fid, q in portal_queries():
         qs = urllib.parse.urlencode({'keywords': q, 'resultsToTake': 100})
         for j in fetch(f'https://www.reed.co.uk/api/1.0/search?{qs}', headers=auth).get('results', []):
@@ -444,21 +447,21 @@ def load_register():
 
 
 # ---------- main ----------
-def run_portals(reed_key):
+def run_portals(reed_auth):
     """Job-board APIs. Returns (jobs, portal status rows, names of portals that failed)."""
     jobs, portals, failed = [], [], set()
-    if not reed_key:
+    if not reed_auth:
         log('Reed: no API key set, skipped')
         return jobs, [dict(name='Reed', status='skipped (no key)', roles=0)], failed
     try:
-        found, calls = run_reed(reed_key)
+        found, calls = run_reed(reed_auth)
         jobs += found
         portals.append(dict(name='Reed', status='ok', roles=len(found), calls=calls))
         log(f'Reed: {len(found)} matching roles from {calls} searches')
     except Exception as e:
         failed.add('Reed')
-        portals.append(dict(name='Reed', status=f'error: {str(e)[:80]}', roles=0))
-        log(f'Reed: failed ({e})')
+        portals.append(dict(name='Reed', status=f'error: {scrub(e)[:80]}', roles=0))
+        log(f'Reed: failed ({scrub(e)})')
     return jobs, portals, failed
 
 
@@ -474,7 +477,7 @@ def main():
     try:
         register_meta, register = load_register()
     except Exception as e:
-        log(f'Register: failed ({e}); sponsor flags keep their previous values')
+        log(f'Register: failed ({scrub(e)}); sponsor flags keep their previous values')
 
     # dedupe: same id, then one role per employer + title (copies posted per town are merged; boards win over Reed)
     by_id = {}

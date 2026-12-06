@@ -5,6 +5,10 @@ Batches of 10 sources, 5-10 s random delay between requests, errors skipped.
 """
 import base64, csv, html, json, os, urllib.parse, random, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scrub import scrub
 
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'
 
@@ -327,22 +331,22 @@ def clean_name(name):
 STOP_WORDS = {'ltd', 'limited', 'llp', 'plc', 'inc', 'uk', 'holdings', 'group', 'services', 'private', 'the', 'company', 'co'}
 
 def _norm(s):
-    return ''.join(_tokens(s))
+    return ''.join(_name_words(s))
 
-def _tokens(name):
+def _name_words(name):
     return [w for w in re.findall(r'[a-z0-9&]+', (name or '').lower()) if w not in STOP_WORDS]
 
 def employer_matches(found, sponsor):
-    f, s = _tokens(found), _tokens(clean_name(sponsor))
+    f, s = _name_words(found), _name_words(clean_name(sponsor))
     if not f or not s:
         return False
     return f == s if len(s) == 1 else f[:len(s)] == s
 
-def reed_jobs(sponsor, key):
+def reed_jobs(sponsor, auth):
     q = urllib.parse.urlencode({'keywords': clean_name(sponsor), 'resultsToTake': 100})
     req = urllib.request.Request(f'https://www.reed.co.uk/api/1.0/search?{q}', headers={
         'User-Agent': UA, 'Accept': 'application/json',
-        'Authorization': 'Basic ' + base64.b64encode(f'{key}:'.encode()).decode()})
+        'Authorization': 'Basic ' + base64.b64encode(f'{auth}:'.encode()).decode()})
     with urllib.request.urlopen(req, timeout=30) as resp:
         d = json.loads(resp.read())
     out = []
@@ -363,26 +367,24 @@ def reed_jobs(sponsor, key):
 
 def portal_run(sponsors, skip=()):
     """Search Reed for each sponsor. Returns (jobs, status). Skipped without a key."""
-    keys = {'Reed': os.environ.get('REED_API_KEY')}
-    enabled = [p for p in ('Reed',) if keys[p]]
+    reed_auth = os.environ.get('REED_API_KEY')
     jobs, status = [], []
-    if not enabled:
+    if not reed_auth:
         print('Portals: no Reed API key set, skipping Reed', flush=True)
         return jobs, status
     names = [s for s in sponsors if s not in skip]
     for b in range(0, len(names), 10):
         print(f'Portal batch {b // 10 + 1}: {len(names[b:b + 10])} sponsors', flush=True)
         for sponsor in names[b:b + 10]:
-            for p in enabled:
-                try:
-                    found = reed_jobs(sponsor, keys['Reed'])
-                    jobs += found
-                    status.append({'Employer': sponsor, 'Portal': p, 'UK jobs': len(found), 'Status': 'ok'})
-                    if found:
-                        print(f'  {sponsor} via {p}: {len(found)}', flush=True)
-                except Exception as e:
-                    status.append({'Employer': sponsor, 'Portal': p, 'UK jobs': 0, 'Status': f'error: {str(e)[:80]}'})
-                time.sleep(random.uniform(1.5, 3))
+            try:
+                found = reed_jobs(sponsor, reed_auth)
+                jobs += found
+                status.append({'Employer': sponsor, 'Portal': 'Reed', 'UK jobs': len(found), 'Status': 'ok'})
+                if found:
+                    print(f'  {sponsor} via Reed: {len(found)}', flush=True)
+            except Exception as e:
+                status.append({'Employer': sponsor, 'Portal': 'Reed', 'UK jobs': 0, 'Status': f'error: {scrub(e)[:80]}'})
+            time.sleep(random.uniform(1.5, 3))
     return jobs, status
 
 HANDLERS = {'Workday': s_workday, 'Factorial': s_factorial, 'Greenhouse': s_greenhouse, 'Ashby': s_ashby, 'Workable': s_workable, 'Recruitee': s_recruitee, 'Teamtailor': s_teamtailor,
@@ -409,8 +411,8 @@ def run():
                 status.append({'Employer': emp, 'ATS': ats, 'Careers URL': careers, 'Sector': sector, 'UK jobs': len(found), 'Status': 'ok'})
                 print(f'  {emp}: {len(found)} UK', flush=True)
             except Exception as e:
-                status.append({'Employer': emp, 'ATS': ats, 'Careers URL': careers, 'Sector': sector, 'UK jobs': 0, 'Status': f'error: {str(e)[:80]}'})
-                print(f'  {emp}: skipped ({e})', flush=True)
+                status.append({'Employer': emp, 'ATS': ats, 'Careers URL': careers, 'Sector': sector, 'UK jobs': 0, 'Status': f'error: {scrub(e)[:80]}'})
+                print(f'  {emp}: skipped ({scrub(e)})', flush=True)
             time.sleep(random.uniform(5, 10))
     return list(jobs.values()), status
 
