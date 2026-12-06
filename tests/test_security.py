@@ -75,3 +75,9 @@ def test_workflow_actions_pinned_and_dependabot():
     uses = re.findall(r'uses:\s*(\S+)', wf)
     assert uses and all(re.search(r'@[0-9a-f]{40}$', u) for u in uses), uses
     assert (ROOT / '.github' / 'dependabot.yml').exists()
+
+
+def test_data_commit_survives_pushes_made_during_the_run():
+    wf = (ROOT / '.github' / 'workflows' / 'update.yml').read_text()
+    step = wf.split('- name: Commit new data', 1)[1].split('- name:', 1)[0]
+    assert 'pull --rebase' in step and step.index('pull --rebase') < step.rindex('git push')
