@@ -7,9 +7,9 @@
    "error": ""
   },
   "transferable": {
-   "ok": false,
-   "refreshed_at": "2026-12-05T21:03+00:00",
-   "error": "exit 1"
+   "ok": true,
+   "refreshed_at": "2026-12-06T15:52+00:00",
+   "error": ""
   },
   "eu": {
    "ok": true,
