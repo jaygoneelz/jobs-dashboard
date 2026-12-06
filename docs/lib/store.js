@@ -68,14 +68,51 @@ export function migrate(ls, datasets) {
   return { tracker, cv };
 }
 
-export function trackerToggle(tracker, job, kind, today) {
+export const STAGES = [
+  { id: 'saved', label: 'Saved' },
+  { id: 'applied', label: 'Applied' },
+  { id: 'interview', label: 'Interview' },
+  { id: 'offer', label: 'Offer' },
+  { id: 'rejected', label: 'Rejected' },
+];
+
+export const stageOf = (e) => (e && e.stage) || (e && e.applied ? 'applied' : 'saved');
+
+// In My list: saved or moved along. A role that is only hidden is not.
+export const listed = (e) => !!e && (!!e.saved || !!e.applied || stageOf(e) !== 'saved' || !!e.note);
+
+function keep(e) { return listed(e) || !!e.hidden; }
+
+export function trackerSet(tracker, job, patch, today) {
   const t = { ...tracker };
   const cur = { view: job.view, saved: false, applied: null, ...(t[job.id] || {}) };
-  if (kind === 'saved') cur.saved = !cur.saved;
-  else cur.applied = cur.applied ? null : today;
-  if (!cur.saved && !cur.applied) delete t[job.id];
-  else t[job.id] = { ...cur, at: new Date().toISOString(), job };
+  const next = { ...cur, ...patch };
+  if (patch.stage && patch.stage !== stageOf(cur)) {
+    next.stageAt = today;
+    if (patch.stage !== 'saved') next.saved = true;
+    if (patch.stage === 'applied' || (patch.stage !== 'saved' && !cur.applied)) next.applied = cur.applied || today;
+    if (patch.stage === 'saved') next.applied = null;
+  }
+  if (!next.note) delete next.note;
+  if (!next.hidden) delete next.hidden;
+  if (!keep(next)) delete t[job.id];
+  else t[job.id] = { ...next, at: new Date().toISOString(), job };
   return t;
+}
+
+export function trackerToggle(tracker, job, kind, today) {
+  const cur = tracker[job.id] || {};
+  if (kind === 'saved') return trackerSet(tracker, job, { saved: !cur.saved }, today);
+  if (cur.applied) return trackerSet(tracker, job, { applied: null, stage: undefined }, today);
+  return trackerSet(tracker, job, { stage: 'applied' }, today);
+}
+
+const DAY = 864e5;
+const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY);
+
+export function followUpDue(e, today, after = 10) {
+  if (!e || stageOf(e) !== 'applied' || !e.applied) return false;
+  return days(e.followedUp || e.applied, today) >= after;
 }
 
 export function resolveSaved(tracker, lists) {

@@ -34,7 +34,7 @@
         </div>
       </div>
       <div class="top-actions">
-        <button class="btn ghost small" id="jd-mylist-btn" aria-pressed="false">★ My list <span class="count" id="jd-mylist-count"></span></button>
+        <button class="btn ghost small" id="jd-mylist-btn" aria-pressed="false">★ My list <span class="count" id="jd-mylist-count"></span><span class="due" id="jd-mylist-due" hidden></span></button>
         <button class="icon-btn" id="jd-refresh" aria-label="Reload latest jobs" title="Reload latest jobs">⟳</button>
       </div>
     </div>
@@ -82,10 +82,11 @@
       <div class="cv-head">
         <div>
           <h2>My list</h2>
-          <p class="hint">Roles you've saved or applied to on any dashboard. Kept on this device only.</p>
+          <p class="hint">Track each role from saved to offer. Everything stays on this device; export a CSV to keep a copy.</p>
         </div>
         <button class="btn ghost small" id="jd-mylist-export">Export CSV</button>
       </div>
+      <div class="stage-tabs" id="jd-stage-tabs" role="group" aria-label="Show stage"></div>
       <ul class="list" id="jd-mylist-rows"></ul>
     </section>
   </main>

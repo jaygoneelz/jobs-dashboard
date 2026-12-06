@@ -1,5 +1,6 @@
 import { suScore, EARLY } from '../lib/score.js';
 import { makeSplit } from '../lib/split.js';
+import { makeExtras, makeShared } from '../lib/extras.js';
 
 const TIER_RANK = { Strong: 0, Good: 1, Some: 2, Low: 3 };
 const MATCH_MIN = { strong: 0, good: 1, some: 2 };
@@ -43,6 +44,7 @@ function template(cfg) {
   </nav>
   <section id="tab-jobs" class="panel">
     <h2 class="headline" id="headline"></h2>
+    <section class="shared" id="shared" aria-label="Role shared with you" hidden></section>
     <p class="intro">${cfg.intro}</p>
     <div class="cv-panel" id="cv-loaded" hidden>
       <p class="hint">Role types picked from your CV. Tap to add or remove them for this dashboard.</p>
@@ -100,6 +102,7 @@ function template(cfg) {
         <button class="btn" id="export">Export CSV</button>
       </div>
     </div>
+    <div id="extras"></div>
     <p class="result-line" id="result-line"></p>
     <div class="split"><ul class="cards" id="cards"></ul><aside class="detail" id="detail" tabindex="-1" aria-label="Role details" hidden></aside></div>
   </section>
@@ -143,7 +146,7 @@ export function makeJobBoard(cfg) {
   let jobs = [], orgs = [], meta = {}, vocab = null, extra = null;
   let filters = { ...cfg.defaults };
   let profile = null;
-  let qt, split = null;
+  let qt, split = null, xf = null, showShared = () => {};
   const shown = new Map();
 
   const $ = (s, el = root) => el.querySelector(s);
@@ -212,6 +215,7 @@ export function makeJobBoard(cfg) {
 
   function matches(j, sc) {
     const f = filters;
+    if (!xf.pass(j)) return false;
     if (profile && f.match && TIER_RANK[sc.tier] > MATCH_MIN[f.match]) return false;
     if (f.family && j.Family !== f.family) return false;
     if (f.sen === 'early' && !EARLY.includes(j.Seniority)) return false;
@@ -253,6 +257,8 @@ export function makeJobBoard(cfg) {
     if (j.Seniority) badges.append(badge(j.Seniority));
     cfg.badges(j).forEach((b) => badges.append(b));
     if (j.Stale) badges.append(badge(`Not re-checked since ${fmtDate(j['Last Seen'])}`, 'stale'));
+    badges.append(...xf.badges(j));
+    if (full) { const vn = xf.note(j); if (vn) badges.after(vn); }
     if (full && sc) {
       const box = document.createElement('div');
       box.className = 'match-box';
@@ -275,6 +281,7 @@ export function makeJobBoard(cfg) {
     $('.snippet', li).textContent = full ? snip : snip.slice(0, 220) + (snip.length > 220 ? '…' : '');
     $('.meta', li).textContent = [cfg.salary(j), j['Date Posted'] ? `Posted ${fmtDate(j['Date Posted'])}` : ''].filter(Boolean).join(' · ') || ' ';
     const apply = $('.apply', li);
+    apply.before(...xf.actions(n));
     const url = safeUrl(j['Apply URL']);
     if (url) {
       apply.href = url;
@@ -303,6 +310,8 @@ export function makeJobBoard(cfg) {
     cards.replaceChildren(...rows.map(({ j, sc }) => card(j, sc)));
     if (!rows.length) cards.innerHTML = '<li class="empty">No roles match these filters.</li>';
     split.sync([...shown.keys()]);
+    xf.update();
+    showShared();
     $('#result-line').textContent = `${rows.length} of ${jobs.length} roles` + (profile ? ', best matches first' : ', newest first');
     const early = jobs.filter((j) => EARLY.includes(j.Seniority)).length;
     const fresh = jobs.filter(isNew).length;
@@ -417,6 +426,19 @@ export function makeJobBoard(cfg) {
         list: $('#cards'), pane: $('#detail'),
         detail: (id) => { const r = shown.get(id); return r ? card(r.j, r.sc, true) : null; },
         onWideChange: render,
+      });
+      xf = makeExtras(ctx, {
+        id: (j) => ctx.normalise(j).id,
+        salary: (j) => j['Salary (GBP)'] || '',
+        route: () => cfg.visaRoute || null,
+        visa: !!cfg.visaRoute,
+        onChange: render,
+      });
+      xf.mount($('#extras'));
+      showShared = makeShared(ctx, $('#shared'), {
+        find: (id) => jobs.find((x) => ctx.normalise(x).id === id) || null,
+        render: (j) => card(j, score(j), true),
+        pick: (id) => { if (shown.has(id)) split.pick(id, false); },
       });
       filters = { ...cfg.defaults, ...ctx.filters.get({}) };
       readProfile();

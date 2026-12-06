@@ -1,5 +1,6 @@
 import { makeSplit } from '../lib/split.js';
 import { matchBox } from '../lib/matchbox.js';
+import { makeExtras, makeShared } from '../lib/extras.js';
 
 const PAGE = 40;
 const BAND_RANK = { Strong: 3, Moderate: 2, Stretch: 1 };
@@ -25,6 +26,7 @@ function el(tag, attrs = {}, ...kids) {
 const TEMPLATE = `
 <div class="v-tr v-uk">
   <h2 class="headline" id="headline"></h2>
+  <section class="shared" id="shared" aria-label="Role shared with you" hidden></section>
   <p class="intro">Every UK opening we track, across all kinds of work, matched to your CV. For anyone who doesn't need a sponsored work visa: UK and Irish citizens, settled or pre-settled status, Graduate visa and dependant visa holders.</p>
   <section class="card">
     <div class="filters">
@@ -52,6 +54,7 @@ const TEMPLATE = `
       <button class="btn" id="uk-reset" type="button">Clear filters</button>
       <button class="btn" id="uk-export" type="button">Export CSV</button>
     </div>
+    <div id="extras"></div>
     <p class="muted small" id="uk-hint"></p>
     <div class="split"><ul id="uk-jobs" class="jobs"></ul><aside class="detail" id="detail" tabindex="-1" aria-label="Role details" hidden></aside></div>
     <button class="btn wide" id="uk-more" type="button" hidden>Show more</button>
@@ -60,7 +63,7 @@ const TEMPLATE = `
 </div>`;
 
 let root = null, ctx = null, S = null;
-let split = null;
+let split = null, xf = null, showShared = () => {};
 const shown = new Map();
 const $ = (s, scope = root) => scope.querySelector(s);
 const live = () => root && ctx && !ctx._dead;
@@ -113,7 +116,7 @@ function matches(j, f) {
 function list() {
   const f = read();
   const ranked = !!ctx.profile()?.tr;
-  return S.jobs.filter((j) => matches(j, f)).sort((a, b) => (ranked ? scoreOf(b.family) - scoreOf(a.family) : 0)
+  return S.jobs.filter((j) => xf.pass(j) && matches(j, f)).sort((a, b) => (ranked ? scoreOf(b.family) - scoreOf(a.family) : 0)
     || String(b.posted || b.first_seen || '').localeCompare(String(a.posted || a.first_seen || '')));
 }
 
@@ -131,12 +134,14 @@ function card(j, full = false) {
       el('p', { class: 'badges' },
         band ? el('span', { class: `badge match ${band.toLowerCase()}` }, `${band} match`) : null,
         fam ? el('span', { class: 'badge' }, fam.name) : null,
-        j.seniority ? el('span', { class: 'badge' }, j.seniority) : null),
+        j.seniority ? el('span', { class: 'badge' }, j.seniority) : null,
+        ...xf.badges(j)),
       full ? matchBox(S.scores[j.family], (c) => S.cl[c]?.name) : null),
     el('div', { class: 'job-actions' },
       url ? el('a', { class: 'btn primary', href: url, target: '_blank', rel: 'noopener', 'aria-label': `Apply for ${j.title} at ${j.employer} on ${j.site}` }, `Apply on ${j.site} ↗`) : null,
       el('button', { class: 'btn save', type: 'button', onclick: () => ctx.toggle(n, 'saved') }, t?.saved ? 'Saved ✓' : 'Save'),
-      el('button', { class: 'btn applied', type: 'button', onclick: () => ctx.toggle(n, 'applied') }, t?.applied ? `Applied ${fmtDate(t.applied)}` : 'Mark applied')));
+      el('button', { class: 'btn applied', type: 'button', onclick: () => ctx.toggle(n, 'applied') }, t?.applied ? `Applied ${fmtDate(t.applied)}` : 'Mark applied'),
+      ...xf.actions(n)));
 }
 
 function render() {
@@ -159,6 +164,8 @@ function render() {
   $('#headline').textContent = has
     ? `${fit.toLocaleString('en-GB')} ${fit === 1 ? 'opening fits' : 'openings fit'} your CV, from ${total} across the UK`
     : `${total} UK openings for people who don't need a sponsored visa`;
+  xf.update();
+  showShared();
   $('#uk-more').hidden = rows.length <= S.shown;
 }
 
@@ -202,6 +209,13 @@ export default {
       list: $('#uk-jobs'), pane: $('#detail'),
       detail: (id) => (shown.has(id) ? card(shown.get(id), true) : null),
       onWideChange: () => { if (S.tax) render(); },
+    });
+    xf = makeExtras(ctx, { id: (j) => ctx.normalise(j).id, onChange: () => { if (S.tax) render(); } });
+    xf.mount($('#extras'));
+    showShared = makeShared(ctx, $('#shared'), {
+      find: (id) => S.jobs.find((j) => ctx.normalise(j).id === id) || null,
+      render: (j) => card(j, true),
+      pick: (id) => { if (shown.has(id)) split.pick(id, false); },
     });
     load().catch((e) => { if (live()) $('#uk-jobs').replaceChildren(el('li', { class: 'empty muted' }, 'Could not load this dashboard. ' + e.message)); });
   },

@@ -1,4 +1,5 @@
-import { makeStore, migrate, trackerToggle, resolveSaved } from './lib/store.js';
+import { makeStore, migrate, trackerToggle, trackerSet, resolveSaved, stageOf, followUpDue, listed, STAGES } from './lib/store.js';
+import { visit } from './lib/seen.js';
 import { normalise } from './lib/normalise.js';
 import { buildProfile, readCvFile } from './lib/cv.js';
 import scaleup from './views/scaleup.js';
@@ -78,7 +79,10 @@ function renderHeader() {
     w.classList.toggle('stale', !S.raw[v] || s?.ok === false);
     $(`.switch [data-view=${view}] .n`).textContent = S.raw[v] ? `${S.raw[v].length.toLocaleString('en-GB')} roles` : '';
   }
-  const n = Object.keys(S.tracker).length;
+  const n = Object.values(S.tracker).filter(listed).length;
+  const due = Object.values(S.tracker).filter((t) => followUpDue(t, todayIso())).length;
+  $('#jd-mylist-due').hidden = !due;
+  $('#jd-mylist-due').textContent = due ? `${due} to follow up` : '';
   $('#jd-mylist-count').textContent = n ? `(${n})` : '';
 }
 
@@ -86,14 +90,17 @@ function renderHeader() {
 
 function route() {
   const h = location.hash.slice(1);
-  const view = VIEWS[h] ? h : (VIEWS[store.get('view')] ? store.get('view') : 'scaleup');
-  if (h !== view) history.replaceState(null, '', '#' + view);
+  const [v, ...rest] = h.split('/');
+  let shared = null;
+  try { shared = rest.length ? decodeURIComponent(rest.join('/')) : null; } catch {}
+  const view = VIEWS[v] ? v : (VIEWS[store.get('view')] ? store.get('view') : 'scaleup');
+  if (v !== view) history.replaceState(null, '', '#' + view);
   showMyList(false);
-  mount(view);
+  mount(view, shared);
 }
 
-function mount(view) {
-  if (S.current === view && $('#jd-view').dataset.view === view) return;
+function mount(view, shared = null) {
+  if (S.current === view && $('#jd-view').dataset.view === view && !shared) return;
   if (S.current && VIEWS[S.current]) { try { VIEWS[S.current].unmount(); } catch {} }
   if (S.ctx) S.ctx._dead = true;
   S.current = view;
@@ -106,11 +113,31 @@ function mount(view) {
     host.append(el('p', { class: 'empty notice' }, "This dashboard hasn't been refreshed yet. Try again after the next daily update."));
     return;
   }
-  S.ctx = makeCtx(view);
+  S.ctx = makeCtx(view, shared);
   VIEWS[view].mount(host, S.ctx);
 }
 
-function makeCtx(view) {
+function freshFor(view) {
+  const ids = [...(S.byId[dataOf(view)]?.keys() || [])];
+  const r = visit(store.get(`seen.${view}`, null), ids, Date.now());
+  store.set(`seen.${view}`, r.state);
+  return { ready: !!r.state.base, isNew: r.isNew, count: r.count };
+}
+
+function shareLink(view, id) {
+  return `${location.origin}${location.pathname}#${view}/${encodeURIComponent(id)}`;
+}
+
+async function share(view, job, btn) {
+  const url = shareLink(view, job.id);
+  const done = (t) => { const old = btn.textContent; btn.textContent = t; setTimeout(() => { btn.textContent = old; }, 2000); };
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    try { await navigator.share({ title: `${job.title} at ${job.employer}`, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); done('Link copied'); } catch { btn.title = url; done('Copy failed'); }
+}
+
+function makeCtx(view, shared = null) {
   const subs = { profile: [], tracker: [] };
   const ctx = {
     view,
@@ -128,6 +155,17 @@ function makeCtx(view) {
     },
     isTracked: (id) => S.tracker[id],
     toggle: (job, kind) => toggleTrack(job, kind),
+    setTrack: (job, patch) => setTrack(job, patch),
+    isHidden: (id) => !!S.tracker[id]?.hidden,
+    hiddenCount: () => Object.entries(S.tracker).filter(([id, t]) => t.hidden && S.byId[dataOf(view)]?.has(id)).length,
+    fresh: freshFor(view),
+    shared,
+    closeShared: () => history.replaceState(null, '', '#' + view),
+    share: (job, btn) => share(view, job, btn),
+    prefs: {
+      get: (k, fallback) => store.get(`${k}.${view}`, fallback),
+      set: (k, v) => store.set(`${k}.${view}`, v),
+    },
     onTracker: (cb) => subs.tracker.push(cb),
     filters: {
       get: (fallback = {}) => store.get(`filters.${view}`, fallback),
@@ -144,6 +182,14 @@ function notify(kind) {
 
 // Tracker
 
+function setTrack(job, patch) {
+  S.tracker = trackerSet(S.tracker, job, patch, todayIso());
+  store.set('tracker', S.tracker);
+  renderHeader();
+  if (!$('#jd-mylist').hidden) renderMyList();
+  notify('tracker');
+}
+
 function toggleTrack(job, kind) {
   S.tracker = trackerToggle(S.tracker, job, kind, todayIso());
   store.set('tracker', S.tracker);
@@ -152,24 +198,43 @@ function toggleTrack(job, kind) {
   notify('tracker');
 }
 
+function stageSelect(job, t) {
+  const sel = el('select', { 'aria-label': `Stage for ${job.title || 'this role'}`, onchange: (e) => setTrack(job, { stage: e.target.value }) },
+    ...STAGES.map((s) => el('option', { value: s.id, selected: stageOf(t) === s.id }, s.label)));
+  return el('label', { class: 'stage' }, sel);
+}
+
+function noteBox(job, t) {
+  const ta = el('textarea', { rows: 3, 'aria-label': `Note for ${job.title || 'this role'}`, placeholder: 'Contacts, interview dates, what to follow up on', maxlength: 2000 });
+  ta.value = t.note || '';
+  ta.addEventListener('change', () => setTrack(job, { note: ta.value.trim() }));
+  return el('details', { class: 'note', open: !!t.note }, el('summary', {}, t.note ? 'Note' : 'Add a note'), ta);
+}
+
 function row(job, { showView = false } = {}) {
   const t = S.tracker[job.id] || {};
-  const listed = S.byId[job.view]?.has(job.id);
+  const listedNow = S.byId[dataOf(job.view)]?.has(job.id);
   const place = [job.employer, job.city, job.view === 'eu' && job.country && !job.city.includes(job.country) ? job.country : ''].filter(Boolean).join(' · ');
   const meta = [job.salaryText, job.posted ? `Posted ${fmtDate(job.posted)}` : ''].filter(Boolean).join(' · ');
-  return el('li', { class: 'list-row', 'data-id': job.id },
+  const stage = stageOf(t);
+  const due = followUpDue(t, todayIso());
+  const since = t.stageAt && stage !== 'saved' ? `${STAGES.find((s) => s.id === stage).label} ${fmtDate(t.stageAt)}` : t.applied ? `Applied ${fmtDate(t.applied)}` : '';
+  return el('li', { class: 'list-row' + (due ? ' due' : ''), 'data-id': job.id },
     el('div', { class: 'tr-main' },
       el('p', { class: 'tr-title' }, job.title || 'Untitled role'),
       el('p', { class: 'tr-org' }, place),
       el('p', { class: 'tr-meta' },
         showView ? el('span', { class: `badge route route-${job.view}` }, LABEL[job.view] || job.view) : null,
-        showView && !listed ? el('span', { class: 'badge stale' }, 'No longer listed') : null,
-        t.applied ? el('span', { class: 'badge strong' }, `Applied ${fmtDate(t.applied)}`) : null,
-        meta ? ' ' + meta : '')),
+        showView && !listedNow ? el('span', { class: 'badge stale' }, 'No longer listed') : null,
+        since ? el('span', { class: 'badge' + (stage === 'offer' ? ' strong' : stage === 'rejected' ? ' stale' : '') }, since) : null,
+        meta ? ' ' + meta : ''),
+      due ? el('p', { class: 'follow-up' }, `It's been ${Math.round((Date.parse(todayIso()) - Date.parse(t.followedUp || t.applied)) / 864e5)} days with no reply. A short, polite follow-up is worth sending. `,
+        el('button', { type: 'button', class: 'btn ghost small', onclick: () => setTrack(job, { followedUp: todayIso() }) }, 'I followed up')) : null,
+      noteBox(job, t)),
     el('div', { class: 'tr-actions' },
-      el('button', { class: 'star' + (t.saved ? ' on' : ''), 'aria-pressed': String(!!t.saved), 'aria-label': t.saved ? 'Remove from My list' : 'Save role', onclick: () => toggleTrack(job, 'saved') }, t.saved ? '★' : '☆'),
-      showView ? el('button', { class: 'btn ghost small' + (t.applied ? ' done' : ''), onclick: () => toggleTrack(job, 'applied') }, t.applied ? 'Applied ✓' : 'Mark applied') : null,
-      job.url ? el('a', { class: 'btn small', href: job.url, target: '_blank', rel: 'noopener', 'aria-label': `Apply for ${job.title} on ${job.site || 'the original site'}` }, 'Apply ↗') : null));
+      stageSelect(job, t),
+      el('button', { class: 'star' + (t.saved ? ' on' : ''), 'aria-pressed': String(!!t.saved), 'aria-label': `Remove ${job.title || 'role'} from My list`, onclick: () => setTrack(job, { saved: false, applied: null, stage: undefined, note: '' }) }, '★'),
+      job.url ? el('a', { class: 'btn small', href: job.url, target: '_blank', rel: 'noopener', 'aria-label': `Open the advert for ${job.title} on ${job.site || 'the original site'}` }, 'Advert ↗') : null));
 }
 
 // My list
@@ -183,24 +248,32 @@ function showMyList(on) {
 }
 
 function myListJobs() {
-  return resolveSaved(S.tracker, S.byId)
+  return resolveSaved(Object.fromEntries(Object.entries(S.tracker).filter(([, t]) => listed(t))), S.byId)
     .map(({ id, view, raw, entry }) => (raw ? normalise(view, raw) : { ...entry.job, id, view }))
-    .sort((a, b) => (S.tracker[b.id].at || '').localeCompare(S.tracker[a.id].at || ''));
+    .sort((a, b) => (followUpDue(S.tracker[b.id], todayIso()) - followUpDue(S.tracker[a.id], todayIso()))
+      || (S.tracker[b.id].at || '').localeCompare(S.tracker[a.id].at || ''));
 }
 
+let stageFilter = '';
+
 function renderMyList() {
-  const jobs = myListJobs();
+  const all = myListJobs();
+  const count = (id) => all.filter((j) => stageOf(S.tracker[j.id]) === id).length;
+  const tab = (id, label, n) => el('button', { type: 'button', class: 'chip', 'aria-pressed': String(stageFilter === id), onclick: () => { stageFilter = id; renderMyList(); } }, `${label} (${n})`);
+  $('#jd-stage-tabs').replaceChildren(tab('', 'All', all.length), ...STAGES.filter((s) => count(s.id)).map((s) => tab(s.id, s.label, count(s.id))));
+  if (stageFilter && !count(stageFilter)) stageFilter = '';
+  const jobs = stageFilter ? all.filter((j) => stageOf(S.tracker[j.id]) === stageFilter) : all;
   const ul = $('#jd-mylist-rows');
   ul.replaceChildren(...jobs.map((j) => row(j, { showView: true })));
-  if (!jobs.length) ul.append(el('li', { class: 'empty' }, 'Tap ☆ on any role to save it here.'));
+  if (!all.length) ul.append(el('li', { class: 'empty' }, 'Nothing here yet. Tap ☆ on any role to save it, then track it from applied to offer.'));
 }
 
 function exportMyList() {
-  const cols = ['Dashboard', 'Title', 'Employer', 'City', 'Country', 'Salary', 'Posted', 'Saved', 'Applied', 'Apply URL'];
+  const cols = ['Dashboard', 'Title', 'Employer', 'City', 'Country', 'Salary', 'Posted', 'Stage', 'Stage date', 'Applied', 'Followed up', 'Note', 'Apply URL'];
   const cell = (v) => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   const lines = myListJobs().map((j) => {
     const t = S.tracker[j.id];
-    return [LABEL[j.view], j.title, j.employer, j.city, j.country, j.salaryText, j.posted, t.saved ? 'yes' : '', t.applied || '', j.url].map(cell).join(',');
+    return [LABEL[j.view], j.title, j.employer, j.city, j.country, j.salaryText, j.posted, STAGES.find((s) => s.id === stageOf(t)).label, t.stageAt || '', t.applied || '', t.followedUp || '', t.note || '', j.url].map(cell).join(',');
   });
   const a = el('a', { href: URL.createObjectURL(new Blob(['﻿' + [cols.join(','), ...lines].join('\r\n')], { type: 'text/csv' })), download: `my-jobs-${todayIso()}.csv` });
   document.body.append(a); a.click(); a.remove();

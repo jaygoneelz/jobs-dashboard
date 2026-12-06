@@ -47,6 +47,20 @@ export function makeSplit({ list, pane, detail, onWideChange }) {
     return b;
   }
 
+  // Up/Down (or j/k) move between roles and open each one.
+  list.addEventListener('keydown', (e) => {
+    if (!wide() || !e.target.classList?.contains('pick')) return;
+    const step = { ArrowDown: 1, ArrowUp: -1, j: 1, k: -1 }[e.key];
+    if (!step) return;
+    const picks = [...list.querySelectorAll(':scope > [data-jid] .pick')];
+    const next = picks[picks.indexOf(e.target) + step];
+    if (!next) return;
+    e.preventDefault();
+    next.focus();
+    next.scrollIntoView({ block: 'nearest' });
+    pick(next.closest('[data-jid]').dataset.jid, false);
+  });
+
   const onChange = () => { show(); if (onWideChange) onWideChange(); };
   mq.addEventListener('change', onChange);
 
