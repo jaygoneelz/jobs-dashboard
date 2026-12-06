@@ -36,5 +36,47 @@ def main(views=VIEWS, root=ROOT):
     return out
 
 
+NAMES = {'scaleup': 'Scale-up', 'transferable': 'Transferable and UK jobs', 'eu': 'Europe'}
+TOO_MANY = 0.25
+
+
+def _meta(root, view):
+    try:
+        return json.loads((root / 'docs' / 'data' / view / 'meta.json').read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def problems(status, root=ROOT):
+    """Things worth an email: a dashboard that didn't refresh, Reed failing, the register missing,
+    or more than a quarter of a dashboard's employer boards failing. A few failing boards is normal."""
+    out = []
+    for v, s in status['views'].items():
+        if not s.get('ok'):
+            out.append(f"{NAMES.get(v, v)} didn't refresh ({s.get('error') or 'unknown error'}); it still shows the previous data")
+    t = _meta(root, 'transferable')
+    for p in t.get('portals', []):
+        if p.get('status') != 'ok':
+            out.append(f"{p.get('name')} listings weren't fetched: {p.get('status')}")
+    if t and not (t.get('register') or {}).get('url'):
+        out.append("The Home Office sponsor register couldn't be downloaded; sponsor flags kept yesterday's values")
+    counts = {
+        'transferable': ((t.get('boards') or {}).get('total', 0), len((t.get('boards') or {}).get('failed', []))),
+        'eu': (lambda m: (m.get('boards_ok', 0) + len(m.get('boards_failed', [])), len(m.get('boards_failed', []))))(_meta(root, 'eu')),
+        'scaleup': (lambda m: (m.get('sources_ok', 0) + len(m.get('sources_failed', [])), len(m.get('sources_failed', []))))(_meta(root, 'scaleup')),
+    }
+    for v, (total, failed) in counts.items():
+        if total and failed / total > TOO_MANY:
+            out.append(f"{NAMES[v]}: {failed} of {total} employer boards failed")
+    return out
+
+
 if __name__ == '__main__':
-    print(json.dumps(main(), indent=1))
+    status = main()
+    found = problems(status)
+    status['problems'] = found
+    (ROOT / 'docs' / 'data' / 'status.json').write_text(json.dumps(status, indent=1))
+    print(json.dumps(status, indent=1))
+    if found:
+        print('::error::' + ' | '.join(found))
+        sys.exit(1)

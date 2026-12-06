@@ -1,6 +1,7 @@
 import { makeSplit } from '../lib/split.js';
 import { matchBox } from '../lib/matchbox.js';
 import { makeExtras, makeShared } from '../lib/extras.js';
+import { inCity, cityLabel, urlFor, cityCounts, placesList } from '../lib/places.js';
 
 const PAGE = 40;
 const BAND_RANK = { Strong: 3, Moderate: 2, Stretch: 1 };
@@ -83,7 +84,7 @@ function fill() {
   const fc = count('family');
   opts('uk-family', S.tax.families.filter((f) => fc.get(f.id)).map((f) => [f.id, `${f.name} (${fc.get(f.id)})`]), 'All kinds of work');
   opts('uk-seniority', ['Intern / placement', 'Entry / junior', 'Mid / unspecified', 'Manager', 'Senior / lead'].map((s) => [s, s]), 'Any seniority');
-  opts('uk-city', [...count('city')].sort((a, b) => b[1] - a[1]).map(([c, n]) => [c, `${c} (${n})`]), 'All UK');
+  opts('uk-city', [...cityCounts(S.jobs)].sort((a, b) => b[1] - a[1]).map(([c, n]) => [c, `${c} (${n})`]), 'All UK');
   opts('uk-source', [...count('site')].sort((a, b) => b[1] - a[1]).map(([s, n]) => [s, `${s} (${n})`]), 'All sources');
 }
 
@@ -103,7 +104,7 @@ function restore() {
 function matches(j, f) {
   if (f.family && j.family !== f.family) return false;
   if (f.sen && j.seniority !== f.sen) return false;
-  if (f.city && j.city !== f.city) return false;
+  if (!inCity(j, f.city)) return false;
   if (f.source && j.site !== f.source) return false;
   if (f.salary && !(j.salary_min >= Number(f.salary))) return false;
   if (f.days === 'new') { if (j.first_seen !== S.newest) return false; }
@@ -125,17 +126,19 @@ function card(j, full = false) {
   const t = ctx.isTracked(n.id);
   const fam = S.fam[j.family];
   const band = bandOf(j.family);
-  const url = safeUrl(j.url);
+  const city = $('#uk-city').value;
+  const url = safeUrl(urlFor(j, city));
   const pick = full ? null : split.pickButton(n.id, `${j.title}, ${j.employer}`, j.title);
   return el('li', { class: full ? 'job uk-job full' : 'job uk-job', 'data-jid': full ? null : n.id },
     el('div', { class: 'job-main' },
       el('h3', { class: 'job-title uk-title' }, pick || j.title),
-      el('p', { class: 'job-meta' }, [j.employer, j.city, j.salary, j.posted ? `posted ${fmtDate(j.posted)}` : j.first_seen ? `first seen ${fmtDate(j.first_seen)}` : ''].filter(Boolean).join(' · ')),
+      el('p', { class: 'job-meta' }, [j.employer, cityLabel(j, city), j.salary, j.posted ? `posted ${fmtDate(j.posted)}` : j.first_seen ? `first seen ${fmtDate(j.first_seen)}` : ''].filter(Boolean).join(' · ')),
       el('p', { class: 'badges' },
         band ? el('span', { class: `badge match ${band.toLowerCase()}` }, `${band} match`) : null,
         fam ? el('span', { class: 'badge' }, fam.name) : null,
         j.seniority ? el('span', { class: 'badge' }, j.seniority) : null,
         ...xf.badges(j)),
+      full ? placesList(j, safeUrl) : null,
       full ? matchBox(S.scores[j.family], (c) => S.cl[c]?.name) : null),
     el('div', { class: 'job-actions' },
       url ? el('a', { class: 'btn primary', href: url, target: '_blank', rel: 'noopener', 'aria-label': `Apply for ${j.title} at ${j.employer} on ${j.site}` }, `Apply on ${j.site} ↗`) : null,

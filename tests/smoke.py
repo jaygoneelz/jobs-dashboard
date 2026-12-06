@@ -422,6 +422,7 @@ def extras_checks(browser, base):
     pg.goto(base + '#scaleup', wait_until='networkidle')
     pg.wait_for_selector('#jd-view #cards .card')
     fresh = pg.locator('#extras label', has_text='New since your last visit')
+    check('null' not in pg.inner_text('#extras'), 'filter row has no stray text')
     check(fresh.count() == 1 and '(3)' in fresh.inner_text(), f'new since last visit counts roles not seen before ({fresh.inner_text() if fresh.count() else "missing"})')
     fresh.locator('input').check()
     check(pg.locator('#jd-view #cards .card').count() == 3, 'new since last visit filter shows only those roles')
@@ -493,6 +494,31 @@ def extras_checks(browser, base):
 
 
 EXTRA.append(extras_checks)
+
+
+def places_checks(browser, base):
+    errors = []
+    tr = json.loads((ROOT / 'docs/data/transferable/jobs.json').read_text())
+    merged = next(j for j in tr if j.get('places') and len(j['places']) > 2)
+    city, url = merged['places'][1]
+    pg = page_for(browser, errors, width=1280)
+    pg.goto(base + '#ukjobs', wait_until='networkidle')
+    pg.wait_for_selector('#jd-view #uk-jobs .uk-job')
+    check(len(tr) == len({j['id'] for j in tr}), 'no duplicate role ids after merging copies')
+    pg.click('#jd-view .more-filters summary')
+    pg.select_option('#uk-city', city)
+    pg.fill('#uk-q', merged['title'])
+    pg.wait_for_timeout(400)
+    row = pg.locator('#jd-view #uk-jobs .uk-job', has_text=merged['employer']).first
+    check(f'{city} and ' in row.locator('.job-meta').inner_text(), f'a merged role shows the chosen town ({row.locator(".job-meta").inner_text()[:80]})')
+    row.locator('.pick').click()
+    pane = pg.locator('#jd-view .detail')
+    check(pane.locator('a.btn.primary').get_attribute('href') == url, 'apply opens the advert for the chosen town')
+    check(pane.locator('.places li').count() == len(merged['places']), 'the full role lists every place')
+    check(not errors, f'places: no page errors ({errors[:2]})')
+
+
+EXTRA.append(places_checks)
 
 
 def offline_checks(browser, base):

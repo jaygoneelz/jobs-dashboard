@@ -4,7 +4,7 @@ Four free job dashboards in one app, refreshed every day:
 
 - **Scale-up (UK):** every UK role at companies licensed to sponsor the Scale-up visa, with each ad's permit signal and the full sponsor list.
 - **Transferable (UK):** upload your CV to see which UK role families your experience transfers to, the skills your CV doesn't show yet, ONS pay for each family, and live openings. Covers tech, games, business, hospitality, and media and communications (journalism, editing, PR, content, social media, broadcast, policy). Includes a **visa sponsor check** that searches the full Home Office register of Skilled Worker and Scale-up sponsors.
-- **Countries (EU):** games, tech, media and communications roles in Germany, Ireland, Finland and the Netherlands, with visa signals and a check against each country's work-permit salary threshold.
+- **Europe:** games, tech, media and communications roles in Germany, Ireland, Finland and the Netherlands, plus iGaming and tech roles in Gibraltar, with visa signals and a check against each country's work-permit salary threshold.
 - **UK jobs:** every UK opening tracked, across all kinds of work, ranked against your CV, with no visa framing. For people who don't need sponsorship: UK and Irish citizens, settled status, Graduate or dependant visa holders.
 
 **Open the app:** https://jaygoneelz.github.io/jobs-dashboard/
@@ -12,13 +12,19 @@ On Android, open it in Chrome → ⋮ → **Install app**. Link straight to a da
 
 ## Features
 
-- One CV upload ranks roles on all three dashboards. The CV is read in your browser (pdf.js, mammoth) and never uploaded. Only the extracted skills, skill groups and level are kept, and **Remove CV** clears them.
-- **My list** keeps saved and applied roles from every dashboard in one place on your device, with CSV export. Saved lists from the old separate apps are carried over automatically.
-- Works offline with the last data you loaded.
+- One CV upload ranks roles on every dashboard. The CV is read in your browser (pdf.js, mammoth) and never uploaded. Only the extracted skills, skill groups and level are kept, and **Remove CV** clears them.
+- **Split view** on wide screens: the list on the left, the picked role's details on the right. Up/Down arrows (or j/k) move through roles.
+- **Visa salary check:** roles whose advertised pay is below the Skilled Worker (£41,700, or £33,400 for new entrants) or Scale-up (£39,100) minimum are flagged and can be filtered out. The occupation's going rate can be higher.
+- **Application tracker (My list):** move each role through Saved, Applied, Interview, Offer and Rejected, add notes, and get a nudge to follow up 10 days after applying. CSV export.
+- **New since your last visit**, **Hide** for roles you've ruled out, and **Share** links that open a specific role (`#view/role-id`).
+- The same advert posted in many towns shows once, listing every place, with Apply going to the advert for the town you filtered to.
+- No account, no ads, no tracking: everything you save stays in your browser. Works offline with the last data you loaded.
 
 ## How the daily sweep works
 
-`.github/workflows/update.yml` runs `scrapers/run_all.py` every day at 05:41 UTC (and on demand from the Actions tab). The runner starts each dashboard's scraper in its own process and writes `docs/data/status.json`. If one fails, it keeps its previous data and the app marks it "not refreshed today". The other two are unaffected.
+`.github/workflows/update.yml` runs `scrapers/run_all.py` every day at 05:41 UTC (and on demand from the Actions tab). The runner starts each dashboard's scraper in its own process and writes `docs/data/status.json`. If one fails, it keeps its previous data and the app marks it "not refreshed today". The others are unaffected.
+
+The data is always committed. If a dashboard didn't refresh, Reed failed, the sponsor register couldn't be downloaded, or more than a quarter of a dashboard's employer boards failed, the run is then marked as failed, so GitHub emails the repository owner. Listings past their closing date are dropped.
 
 | Dashboard | Scraper | Data |
 |---|---|---|

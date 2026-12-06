@@ -51,3 +51,31 @@ def test_running_one_view_keeps_the_others_status(tmp_path):
     status = run_all.main(views=['scaleup'], root=root)
     assert set(status['views']) == {'scaleup', 'eu', 'transferable'}
     assert status['views']['eu']['refreshed_at'] == '2026-12-04T05:41+00:00'
+
+
+def write_meta(root, view, meta):
+    d = root / 'docs' / 'data' / view
+    d.mkdir(parents=True, exist_ok=True)
+    (d / 'meta.json').write_text(json.dumps(meta))
+
+
+def test_problems_lists_failed_views_reed_and_many_failed_boards(tmp_path):
+    write_meta(tmp_path, 'transferable', {'boards': {'total': 10, 'ok': 6, 'failed': list('abcd')}, 'portals': [{'name': 'Reed', 'status': 'error: 401'}], 'register': {}})
+    write_meta(tmp_path, 'eu', {'boards_ok': 90, 'boards_failed': list('abc')})
+    write_meta(tmp_path, 'scaleup', {'sources_ok': 2, 'sources_failed': ['x', 'y', 'z']})
+    status = {'views': {'scaleup': {'ok': True}, 'transferable': {'ok': True}, 'eu': {'ok': False, 'error': 'exit 1'}}}
+    p = run_all.problems(status, tmp_path)
+    assert any('Europe' in x and 'exit 1' in x for x in p)
+    assert any('Reed' in x and '401' in x for x in p)
+    assert any('4 of 10' in x for x in p)
+    assert any('register' in x.lower() for x in p)
+    assert any('3 of 5' in x for x in p)
+    assert not any('Europe' in x and 'boards' in x for x in p)
+
+
+def test_no_problems_on_a_normal_day(tmp_path):
+    write_meta(tmp_path, 'transferable', {'boards': {'total': 357, 'ok': 356, 'failed': ['a']}, 'portals': [{'name': 'Reed', 'status': 'ok'}], 'register': {'url': 'u'}})
+    write_meta(tmp_path, 'eu', {'boards_ok': 85, 'boards_failed': list('abcdefghijklmn')})
+    write_meta(tmp_path, 'scaleup', {'sources_ok': 24, 'sources_failed': ['Revolut Ltd']})
+    status = {'views': {v: {'ok': True} for v in run_all.VIEWS}}
+    assert run_all.problems(status, tmp_path) == []

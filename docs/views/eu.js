@@ -9,9 +9,9 @@ function renderThresholds(root, thresholds) {
   list.replaceChildren(...Object.entries(thresholds.countries).map(([c, t]) => {
     const li = document.createElement('li');
     const b = document.createElement('b'); b.textContent = `${c}: `;
-    const amount = t.annual_eur ? `${eur(t.annual_eur)} a year` : `${eur(t.monthly_eur)} a month`;
+    const amount = t.annual_eur ? `, ${eur(t.annual_eur)} a year` : t.monthly_eur ? `, ${eur(t.monthly_eur)} a month` : '';
     const std = t.standard_annual_eur ? ` (standard rate ${eur(t.standard_annual_eur)})` : '';
-    li.append(b, document.createTextNode(`${t.route}, ${amount}${std}. ${t.basis}. ${t.register}. `));
+    li.append(b, document.createTextNode(`${t.route}${amount}${std}. ${t.basis}. ${t.register}. `));
     const url = safeUrl(t.source);
     if (url) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Source ↗'; li.append(a); }
     return li;
@@ -22,12 +22,12 @@ function renderThresholds(root, thresholds) {
 export default makeJobBoard({
   id: 'eu',
   label: 'Countries EU',
-  where: 'in Germany, Ireland, Finland and the Netherlands',
+  where: 'in Germany, Ireland, Finland, the Netherlands and Gibraltar',
   orgFile: 'employers.json',
   extraFile: 'thresholds.json',
   orgTab: 'Employers',
   defaults: { match: 'good', family: '', sen: '', country: '', city: '', emp: '', source: '', visa: '', thr: '', lang: '', days: '', newOnly: false, q: '' },
-  intro: "Games, tech, media and communications roles in <b>Germany, Ireland, Finland and the Netherlands</b>, from employers' own job boards. Each role shows its visa signal, the language it needs, and whether the advertised salary meets the work-permit threshold. Updated every day.",
+  intro: "Games, tech, media and communications roles in <b>Germany, Ireland, Finland and the Netherlands</b>, plus iGaming and tech roles in <b>Gibraltar</b>, from employers' own job boards. Each role shows its visa signal, the language it needs, and whether the advertised salary meets the work-permit threshold. Updated every day.",
   filtersHtml: `
       <label>Country <select data-f="country" data-opts="Country"></select></label>
       <label>City <select data-f="city" data-opts="City Group"></select></label>
@@ -68,14 +68,15 @@ export default makeJobBoard({
         <option value="Germany">Germany</option>
         <option value="Ireland">Ireland</option>
         <option value="Finland">Finland</option>
-        <option value="Netherlands">Netherlands</option>`,
+        <option value="Netherlands">Netherlands</option>
+        <option value="Gibraltar">Gibraltar</option>`,
   about: `
       <h2>What this is</h2>
-      <p>A free list of open games, tech, media and communications roles in Germany, Ireland, Finland and the Netherlands, built for non-EU applicants. Media and communications roles in Germany, the Netherlands and Finland often need the local language: use the Language filter to hide those. Each role shows whether the employer is a known visa sponsor and whether the advertised salary meets the national work-permit threshold.</p>
+      <p>A free list of open games, tech, media and communications roles in Germany, Ireland, Finland and the Netherlands, and all roles at the iGaming and sports tech employers covered in Gibraltar, built for applicants who need a work permit. Media and communications roles in Germany, the Netherlands and Finland often need the local language: use the Language filter to hide those. Each role shows whether the employer is a known visa sponsor and whether the advertised salary meets the national work-permit threshold.</p>
       <h2>Where the jobs come from</h2>
       <p>Every day the list is rebuilt from employers' public job-board feeds (Greenhouse, Lever, Ashby, Personio, Recruitee, Teamtailor, Workable, SmartRecruiters). No site that forbids automated access or uses bot checks is read. "Apply" always takes you to the original ad.</p>
       <h2>Visa signals</h2>
-      <p><b>Netherlands:</b> the employer is checked against the <a href="https://ind.nl/en/public-register-recognised-sponsors/public-register-work" target="_blank" rel="noopener">IND public register of recognised sponsors</a>. Only recognised sponsors can hire through the highly skilled migrant route. <b>Ireland:</b> the employer is checked against the government's <a href="https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/statistics/" target="_blank" rel="noopener">list of companies issued employment permits</a> this year. <b>Germany and Finland</b> have no public sponsor register, so any employer can hire you if the role meets the rules. The ad's own wording (visa or relocation help, or "no sponsorship") is shown too.</p>
+      <p><b>Netherlands:</b> the employer is checked against the <a href="https://ind.nl/en/public-register-recognised-sponsors/public-register-work" target="_blank" rel="noopener">IND public register of recognised sponsors</a>. Only recognised sponsors can hire through the highly skilled migrant route. <b>Ireland:</b> the employer is checked against the government's <a href="https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/statistics/" target="_blank" rel="noopener">list of companies issued employment permits</a> this year. <b>Germany and Finland</b> have no public sponsor register, so any employer can hire you if the role meets the rules. <b>Gibraltar</b> isn't in the EU: the employer applies for a work permit for the specific post, and British, EU, EEA and Swiss nationals don't need one. Gibraltar pay is in pounds, so the euro salary check doesn't apply there. The ad's own wording (visa or relocation help, or "no sponsorship") is shown too.</p>
       <h2>Salary thresholds</h2>
       <ul class="thr-list" id="thr-list"></ul>
       <p>The check uses the lowest salary in the ad, converted to a yearly figure. "Borderline" means within 8% of the floor. Most ads don't list pay, so many roles show "No salary in ad". These floors change every year: confirm with the official agency before you rely on them.</p>

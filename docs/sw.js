@@ -1,8 +1,8 @@
-const SHELL = 'jd-shell-v10';
+const SHELL = 'jd-shell-v11';
 const DATA = 'jd-data-v1';
 const SHELL_FILES = [
   './', 'index.html', 'style.css', 'app.js', 'match.js', 'manifest.webmanifest', 'skills.json', 'taxonomy/taxonomy.json',
-  'lib/cv.js', 'lib/normalise.js', 'lib/score.js', 'lib/sponsors.js', 'lib/store.js', 'lib/split.js', 'lib/matchbox.js', 'lib/salary.js', 'lib/seen.js', 'lib/extras.js',
+  'lib/cv.js', 'lib/normalise.js', 'lib/score.js', 'lib/sponsors.js', 'lib/store.js', 'lib/split.js', 'lib/matchbox.js', 'lib/salary.js', 'lib/seen.js', 'lib/extras.js', 'lib/places.js',
   'views/jobboard.js', 'views/scaleup.js', 'views/eu.js', 'views/transferable.js', 'views/ukjobs.js',
   'icons/icon-192.png', 'icons/icon-512.png',
   'fonts/figtree-latin-wght-normal.woff2',

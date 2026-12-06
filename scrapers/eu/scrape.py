@@ -15,9 +15,11 @@ COUNTRY_TERMS = {
     'Netherlands': 'netherlands|nederland|holland|amsterdam|rotterdam|utrecht|the hague|den haag|eindhoven|delft|leiden|haarlem|groningen|amersfoort|hilversum|breda|nijmegen|enschede|tilburg|zwolle|arnhem|almere|hoofddorp|schiphol|amstelveen|diemen',
     'Ireland': 'ireland|éire|dublin|cork|galway|limerick|waterford|kilkenny|athlone|sligo|dundalk|maynooth',
     'Finland': 'finland|suomi|helsinki|espoo|tampere|oulu|turku|vantaa|jyväskylä|jyvaskyla|kuopio|lahti|joensuu',
+    'Gibraltar': 'gibraltar',
 }
 COUNTRY_RE = {c: re.compile(r'(?<![a-zà-ÿ])(' + t + r')(?![a-zà-ÿ])', re.I) for c, t in COUNTRY_TERMS.items()}
-CODES = {'de': 'Germany', 'nl': 'Netherlands', 'ie': 'Ireland', 'fi': 'Finland'}
+CODES = {'de': 'Germany', 'nl': 'Netherlands', 'ie': 'Ireland', 'fi': 'Finland', 'gi': 'Gibraltar'}
+CODE_OF = {v: k for k, v in CODES.items()}
 
 VOCAB = json.load(open(HERE.parents[1] / 'docs' / 'skills.json'))
 
@@ -279,7 +281,9 @@ def s_personio(src):
 
 def s_smartrecruiters(src):
     slug = src['ats_slug']
-    d = json.loads(fetch(f'https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=100'))
+    # Big employers list hundreds of roles; ask only for the country this source is for.
+    only = f"&country={CODE_OF[src['country']]}" if src.get('country') == 'Gibraltar' else ''
+    d = json.loads(fetch(f'https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=100{only}'))
     out = []
     for j in d.get('content', []):
         loc = j.get('location') or {}

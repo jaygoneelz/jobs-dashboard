@@ -361,10 +361,39 @@ def run_reed(key):
             r = row('reed', j.get('jobId'), j.get('jobTitle'), j.get('employerName'), (j.get('locationName') or '') + ' (UK)',
                     j.get('jobUrl') or f"https://www.reed.co.uk/jobs/{j.get('jobId')}", iso(j.get('date')), sal, 'Reed')
             if r:
+                r['expires'] = iso(j.get('expirationDate'))
                 jobs.append(r)
         calls += 1
         time.sleep(random.uniform(1.5, 3))
     return jobs, calls
+
+
+def is_open(j, today):
+    return not j.get('expires') or j['expires'] >= today
+
+
+def _title_key(t):
+    return re.sub(r'[^a-z0-9]+', ' ', (t or '').lower()).strip()
+
+
+def merge_copies(jobs):
+    """One role per employer and title. Copies posted per town become one role listing every place.
+    Employer boards win over Reed, so callers should pass boards first or rely on the sort here."""
+    groups = {}
+    for j in sorted(jobs, key=lambda j: j['site'] == 'Reed'):
+        groups.setdefault((norm_name(j['employer']), _title_key(j['title'])), []).append(j)
+    out = []
+    for g in groups.values():
+        head = dict(g[0])
+        places = {}
+        for j in g:
+            places.setdefault(j['city'], j['url'])
+        if len(places) > 1:
+            head['places'] = sorted([c, u] for c, u in places.items())
+        if len(g) > 1:
+            head['also'] = [j['id'] for j in g[1:]]
+        out.append(head)
+    return out
 
 
 STOP = {'ltd', 'limited', 'llp', 'plc', 'inc', 'uk', 'u', 'k', 'holdings', 'group', 'services', 'the', 'company', 'co',
@@ -447,24 +476,24 @@ def main():
     except Exception as e:
         log(f'Register: failed ({e}); sponsor flags keep their previous values')
 
-    # dedupe: same id, then same employer + title + city across sites (employer board wins over portals)
-    out, keys = {}, set()
-    jobs.sort(key=lambda j: j['site'] == 'Reed')
+    # dedupe: same id, then one role per employer + title (copies posted per town are merged; boards win over Reed)
+    by_id = {}
     for j in jobs:
-        k = (norm_name(j['employer']), j['title'].lower(), j['city'].lower())
-        if j['id'] in out or k in keys:
-            continue
-        keys.add(k)
-        out[j['id']] = j
+        if is_open(j, TODAY):
+            by_id.setdefault(j['id'], j)
+    merged = merge_copies(list(by_id.values()))
+    out = {j['id']: j for j in merged}
+    absorbed = {a for j in merged for a in j.get('also', [])}
+    log(f'Merged {len(by_id) - len(merged)} copies of the same role posted in several places')
 
     failed_employers = {s['employer'] for s in board_status if s['status'] != 'ok'}
     grace = (NOW - timedelta(days=GRACE_DAYS)).date().isoformat()
     for j in prev.values():
         lost = j['employer'] in failed_employers or j['site'] in failed_sites
-        if lost and j['id'] not in out and j.get('last_seen', TODAY) >= grace:
+        if lost and j['id'] not in out and j['id'] not in absorbed and is_open(j, TODAY) and j.get('last_seen', TODAY) >= grace:
             out[j['id']] = j
 
-    live = {x['id'] for x in jobs}
+    live = {x['id'] for x in jobs if is_open(x, TODAY)}
     final = []
     for j in out.values():
         old = prev.get(j['id'], {})

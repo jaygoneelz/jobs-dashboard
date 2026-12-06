@@ -36,11 +36,11 @@ export function makeExtras(ctx, { route = () => null, salary = () => '', id, onC
   function update() {
     if (!box) return;
     const hidden = ctx.hiddenCount();
-    box.replaceChildren(
+    box.replaceChildren(...[
       ctx.fresh.ready ? check('fresh', 'New since your last visit', ctx.fresh.count) : null,
       visa ? check('visa', 'Hide roles paying below the visa minimum') : null,
       hidden || st.hidden ? check('hidden', 'Show roles you hid', hidden) : null,
-    );
+    ].filter(Boolean));
   }
 
   function pass(j) {

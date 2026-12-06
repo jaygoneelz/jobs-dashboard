@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Jobs Dashboard</title>
-  <meta name="description" content="Four free job dashboards in one: UK Scale-up visa sponsors, UK roles your skills transfer to, EU jobs in Germany, Ireland, Finland and the Netherlands, and every UK job for people who don't need sponsorship. Refreshed daily. Your CV never leaves your device.">
-  <meta property="og:title" content="Jobs Dashboard: Scale-up, Transferable skills and EU jobs">
-  <meta property="og:description" content="UK Scale-up sponsor roles, transferable-skills matches and EU games and tech jobs, refreshed every day. Upload your CV once to rank them all.">
-  <meta property="og:image" content="icons/icon-512.png">
+  <meta name="description" content="Free job search for people moving to or within the UK and Europe: Scale-up visa sponsors, UK roles your skills transfer to, jobs in Germany, Ireland, Finland, the Netherlands and Gibraltar, and every UK job for people who don't need sponsorship. Refreshed daily, with an application tracker. Your CV never leaves your device.">
+  <meta property="og:title" content="Jobs Dashboard: visa-aware job search, refreshed daily">
+  <meta property="og:description" content="UK visa sponsor roles, transferable-skills matches and European jobs, ranked against your CV in your browser. Free, no account, nothing uploaded.">
+  <meta property="og:url" content="https://jaygoneelz.github.io/jobs-dashboard/">
+  <meta property="og:image" content="https://jaygoneelz.github.io/jobs-dashboard/icons/icon-512.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)">
@@ -34,7 +35,7 @@
         </div>
       </div>
       <div class="top-actions">
-        <button class="btn ghost small" id="jd-mylist-btn" aria-pressed="false">★ My list <span class="count" id="jd-mylist-count"></span><span class="due" id="jd-mylist-due" hidden></span></button>
+        <button class="btn ghost small" id="jd-mylist-btn" aria-pressed="false">★ My list <span class="count" id="jd-mylist-count"></span><span class="due-pill" id="jd-mylist-due" hidden></span></button>
         <button class="icon-btn" id="jd-refresh" aria-label="Reload latest jobs" title="Reload latest jobs">⟳</button>
       </div>
     </div>
@@ -44,7 +45,7 @@
     <div class="switch-inner">
       <button data-view="scaleup"><span class="name">Scale-up</span><span class="desc">Scale-up visa sponsors</span><span class="n"></span><span class="when"></span></button>
       <button data-view="transferable"><span class="name">Transferable</span><span class="desc">Where your skills fit</span><span class="n"></span><span class="when"></span></button>
-      <button data-view="eu"><span class="name">Europe</span><span class="desc">Four EU countries</span><span class="n"></span><span class="when"></span></button>
+      <button data-view="eu"><span class="name">Europe</span><span class="desc">EU and Gibraltar</span><span class="n"></span><span class="when"></span></button>
       <button data-view="ukjobs"><span class="name">UK jobs</span><span class="desc">No sponsorship needed</span><span class="n"></span><span class="when"></span></button>
     </div>
   </nav>
@@ -92,7 +93,7 @@
   </main>
 
   <footer class="foot">
-    <p>Jobs come from employers' own careers sites and the official Reed API. Each dashboard's About section lists its sources. Not affiliated with any government agency or employer, and not legal or immigration advice. <a href="https://github.com/jaygoneelz/jobs-dashboard" target="_blank" rel="noopener">Open source on GitHub</a>.</p>
+    <p>Free, with no account, no ads and no tracking. Your CV and your list stay on this device. Jobs come from employers' own careers sites and the official reed.co.uk API, and every Apply link opens the original advert. Each dashboard's About section lists its sources. Not affiliated with any government agency or employer, and not legal or immigration advice. <a href="https://github.com/jaygoneelz/jobs-dashboard" target="_blank" rel="noopener">Open source on GitHub</a>.</p>
   </footer>
 
   <script src="match.js"></script>

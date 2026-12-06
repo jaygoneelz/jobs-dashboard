@@ -2,6 +2,7 @@ import { searchRegister, openingsFor } from '../lib/sponsors.js';
 import { makeSplit } from '../lib/split.js';
 import { matchBox } from '../lib/matchbox.js';
 import { makeExtras, makeShared } from '../lib/extras.js';
+import { inCity, cityLabel, urlFor, cityCounts, placesList } from '../lib/places.js';
 
 const PAGE = 40;
 const ROUTES = { S: 'Skilled Worker', U: 'Scale-up' };
@@ -243,7 +244,7 @@ function fillFilters() {
   const fc = count('family');
   opts('#f-family', S.tax.families.map((f) => [f.id, `${f.name} (${fc.get(f.id) || 0})`]), 'All role families');
   opts('#f-seniority', ['Intern / placement', 'Entry / junior', 'Mid / unspecified', 'Manager', 'Senior / lead'].map((s) => [s, s]), 'Any seniority');
-  opts('#f-city', [...count('city')].sort((a, b) => b[1] - a[1]).map(([c, n]) => [c, `${c} (${n})`]), 'All UK');
+  opts('#f-city', [...cityCounts(S.jobs)].sort((a, b) => b[1] - a[1]).map(([c, n]) => [c, `${c} (${n})`]), 'All UK');
   opts('#f-source', [...count('site')].sort((a, b) => b[1] - a[1]).map(([s, n]) => [s, `${s} (${n})`]), 'All sources');
 }
 
@@ -269,7 +270,7 @@ function matches(j, f) {
   if (S.employer && openingsFor([j], S.employer).length === 0) return false;
   if (f['f-family'] && j.family !== f['f-family']) return false;
   if (f['f-seniority'] && j.seniority !== f['f-seniority']) return false;
-  if (f['f-city'] && j.city !== f['f-city']) return false;
+  if (!inCity(j, f['f-city'])) return false;
   if (f['f-source'] && j.site !== f['f-source']) return false;
   if (f['f-sponsor'] === 'yes' && !j.sponsor) return false;
   if (f['f-sponsor'] === 'no' && j.sponsor) return false;
@@ -343,7 +344,7 @@ function jobCard(j, full = false) {
     const box = matchBox(S.scores[j.family], (c) => S.cl[c]?.name);
     if (box) $('.job-main', li).append(box);
   } else li.dataset.jid = id;
-  $('.job-meta', li).textContent = [j.employer, j.city, j.salary, j.posted ? `posted ${fmtDate(j.posted)}` : j.first_seen ? `first seen ${fmtDate(j.first_seen)}` : ''].filter(Boolean).join(' · ');
+  $('.job-meta', li).textContent = [j.employer, cityLabel(j, $('#f-city').value), j.salary, j.posted ? `posted ${fmtDate(j.posted)}` : j.first_seen ? `first seen ${fmtDate(j.first_seen)}` : ''].filter(Boolean).join(' · ');
   const b = $('.badges', li);
   if (fam) b.append(el('span', { class: 'badge' }, fam.name));
   if (band) b.append(el('span', { class: `badge ${band.toLowerCase()}` }, `${band} transfer`));
@@ -353,7 +354,8 @@ function jobCard(j, full = false) {
   b.append(...xf.badges(j));
   if (full) { const vn = xf.note(j); if (vn) b.after(vn); }
   const a = $('.apply', li);
-  const url = safeUrl(j.url);
+  const url = safeUrl(urlFor(j, $('#f-city').value));
+  if (full) { const pl = placesList(j, safeUrl); if (pl) $('.job-main', li).append(pl); }
   if (url) { a.href = url; a.textContent = `Apply on ${j.site} ↗`; a.setAttribute('aria-label', `Apply for ${j.title} at ${j.employer} on ${j.site} (opens the original advert)`); } else a.remove();
   const n = ctx.normalise(j);
   const t = ctx.isTracked(n.id);

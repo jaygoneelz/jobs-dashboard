@@ -19,7 +19,7 @@ const store = makeStore();
 const todayIso = () => new Date().toISOString().slice(0, 10);
 const fmtDate = (iso) => (iso ? new Date(iso.slice(0, 10) + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }) : '');
 
-const S = { status: {}, raw: {}, byId: {}, norm: {}, tracker: {}, cv: null, vocab: null, tax: null, current: null, ctx: null };
+const S = { status: {}, raw: {}, byId: {}, anyId: {}, norm: {}, tracker: {}, cv: null, vocab: null, tax: null, current: null, ctx: null };
 const cache = new Map();
 
 function getJson(path, force = false) {
@@ -54,8 +54,12 @@ async function loadData(force = false) {
     S.raw[v] = Array.isArray(lists[i]) ? lists[i] : null;
     S.norm[v] = (S.raw[v] || []).map((r) => normalise(v, r));
     S.byId[v] = new Map((S.raw[v] || []).map((r, k) => [S.norm[v][k].id, r]));
+    // Roles merged from copies keep their old ids, so anything saved under them still resolves.
+    S.anyId[v] = new Map(S.byId[v]);
+    for (const r of S.raw[v] || []) for (const a of r.also || []) if (!S.anyId[v].has(a)) S.anyId[v].set(a, r);
   });
   S.byId.ukjobs = S.byId.transferable;
+  S.anyId.ukjobs = S.anyId.transferable;
 }
 
 async function loadMatchers() {
@@ -213,13 +217,13 @@ function noteBox(job, t) {
 
 function row(job, { showView = false } = {}) {
   const t = S.tracker[job.id] || {};
-  const listedNow = S.byId[dataOf(job.view)]?.has(job.id);
+  const listedNow = S.anyId[dataOf(job.view)]?.has(job.id);
   const place = [job.employer, job.city, job.view === 'eu' && job.country && !job.city.includes(job.country) ? job.country : ''].filter(Boolean).join(' · ');
   const meta = [job.salaryText, job.posted ? `Posted ${fmtDate(job.posted)}` : ''].filter(Boolean).join(' · ');
   const stage = stageOf(t);
   const due = followUpDue(t, todayIso());
   const since = t.stageAt && stage !== 'saved' ? `${STAGES.find((s) => s.id === stage).label} ${fmtDate(t.stageAt)}` : t.applied ? `Applied ${fmtDate(t.applied)}` : '';
-  return el('li', { class: 'list-row' + (due ? ' due' : ''), 'data-id': job.id },
+  return el('li', { class: 'list-row' + (due ? ' follow-due' : ''), 'data-id': job.id },
     el('div', { class: 'tr-main' },
       el('p', { class: 'tr-title' }, job.title || 'Untitled role'),
       el('p', { class: 'tr-org' }, place),
@@ -248,8 +252,8 @@ function showMyList(on) {
 }
 
 function myListJobs() {
-  return resolveSaved(Object.fromEntries(Object.entries(S.tracker).filter(([, t]) => listed(t))), S.byId)
-    .map(({ id, view, raw, entry }) => (raw ? normalise(view, raw) : { ...entry.job, id, view }))
+  return resolveSaved(Object.fromEntries(Object.entries(S.tracker).filter(([, t]) => listed(t))), S.anyId)
+    .map(({ id, view, raw, entry }) => (raw ? { ...normalise(view, raw), id } : { ...entry.job, id, view }))
     .sort((a, b) => (followUpDue(S.tracker[b.id], todayIso()) - followUpDue(S.tracker[a.id], todayIso()))
       || (S.tracker[b.id].at || '').localeCompare(S.tracker[a.id].at || ''));
 }

@@ -79,7 +79,7 @@ def dete_register():
 def threshold_check(j):
     t = THRESHOLDS['countries'].get(j['Country'])
     sal = j.get('Salary EUR (annual min)')
-    if not t:
+    if not t or not (t.get('annual_eur') or t.get('monthly_eur')):
         return ''
     floor = t.get('annual_eur') or t['monthly_eur'] * 12
     if not sal:
@@ -103,6 +103,8 @@ def visa_signal(j, ind, dete, dete_year):
             return 'Irish permit list not checked today'
         hit = lookup(dete[0], j['Employer'])
         return permits(dete[1][hit], dete_year) if hit else f'No Irish permits found for {dete_year}'
+    if c == 'Gibraltar':
+        return 'Employer applies for a Gibraltar work permit'
     return 'No national register (Blue Card open to any employer)' if c == 'Germany' else 'No national register'
 
 
@@ -114,6 +116,7 @@ CITIES = {
     'Eindhoven': 'eindhoven', 'Delft': 'delft', 'Leiden': 'leiden', 'Groningen': 'groningen',
     'Dublin': 'dublin', 'Cork': 'cork', 'Galway': 'galway', 'Limerick': 'limerick',
     'Helsinki': r'helsinki|espoo|vantaa', 'Tampere': 'tampere', 'Oulu': 'oulu', 'Turku': 'turku',
+    'Gibraltar': 'gibraltar',
 }
 CITY_RE = [(c, re.compile(r'(?<![a-zà-ÿ])(' + t + r')(?![a-zà-ÿ])', re.I)) for c, t in CITIES.items()]
 
@@ -131,7 +134,15 @@ def city_group(j):
 KEEP = {'Media & Communications', 'Marketing & Content', 'Game Development', 'Software Engineering', 'Data & AI', 'Design & UX', 'QA & Testing', 'DevOps & Infrastructure', 'Security', 'Product', 'Hardware & Science'}
 
 
+POOL = re.compile(r'talent (community|pool|network)|general application|open application|speculative application|initiativbewerbung', re.I)
+
+
 def in_scope(r):
+    if POOL.search(r.get('Title') or ''):
+        return False
+    # Gibraltar's market is mostly iGaming, so every role there is in scope.
+    if r.get('Country') == 'Gibraltar':
+        return True
     return r['Family'] in KEEP or (r['Family'] == 'Other' and r.get('Type') == 'Games studio')
 
 

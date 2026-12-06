@@ -1,38 +1,44 @@
 {
-  "checked": "2026-12-03",
-  "note": "Salary floors for a non-EU hire. They change every year, so confirm with the official agency before relying on them.",
-  "countries": {
-    "Germany": {
-      "route": "EU Blue Card",
-      "annual_eur": 45934.20,
-      "basis": "Reduced Blue Card salary for graduates within 3 years of finishing, IT specialists and shortage occupations",
-      "standard_annual_eur": 50700,
-      "standard_basis": "Standard Blue Card salary",
-      "register": "Germany has no public sponsor register: any employer can hire through the Blue Card",
-      "source": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card"
-    },
-    "Netherlands": {
-      "route": "Highly skilled migrant",
-      "monthly_eur": 4357,
-      "basis": "Gross monthly salary for applicants under 30, excluding the 8% holiday allowance",
-      "register": "The employer must be an IND recognised sponsor",
-      "source": "https://ind.nl/en/news/fees-and-required-amounts-for-2026-known"
-    },
-    "Ireland": {
-      "route": "Critical Skills Employment Permit",
-      "annual_eur": 36848,
-      "basis": "Critical Skills salary for graduates within 12 months of finishing (Level 8+), for occupations on the Critical Skills list",
-      "standard_annual_eur": 40904,
-      "standard_basis": "Standard Critical Skills salary",
-      "register": "Ireland publishes which companies received employment permits this year",
-      "source": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/economic-migration-policy/minimum-annual-remuneration/minimum-annual-remuneration-mar-thresholds.html"
-    },
-    "Finland": {
-      "route": "Specialist residence permit",
-      "monthly_eur": 3937,
-      "basis": "Gross monthly salary for specialists in 2026",
-      "register": "Finland has no public sponsor register",
-      "source": "https://migri.fi/en/specialist"
-    }
+ "checked": "2026-12-03",
+ "note": "Salary floors for a non-EU hire. They change every year, so confirm with the official agency before relying on them.",
+ "countries": {
+  "Germany": {
+   "route": "EU Blue Card",
+   "annual_eur": 45934.2,
+   "basis": "Reduced Blue Card salary for graduates within 3 years of finishing, IT specialists and shortage occupations",
+   "standard_annual_eur": 50700,
+   "standard_basis": "Standard Blue Card salary",
+   "register": "Germany has no public sponsor register: any employer can hire through the Blue Card",
+   "source": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card"
+  },
+  "Netherlands": {
+   "route": "Highly skilled migrant",
+   "monthly_eur": 4357,
+   "basis": "Gross monthly salary for applicants under 30, excluding the 8% holiday allowance",
+   "register": "The employer must be an IND recognised sponsor",
+   "source": "https://ind.nl/en/news/fees-and-required-amounts-for-2026-known"
+  },
+  "Ireland": {
+   "route": "Critical Skills Employment Permit",
+   "annual_eur": 36848,
+   "basis": "Critical Skills salary for graduates within 12 months of finishing (Level 8+), for occupations on the Critical Skills list",
+   "standard_annual_eur": 40904,
+   "standard_basis": "Standard Critical Skills salary",
+   "register": "Ireland publishes which companies received employment permits this year",
+   "source": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/economic-migration-policy/minimum-annual-remuneration/minimum-annual-remuneration-mar-thresholds.html"
+  },
+  "Finland": {
+   "route": "Specialist residence permit",
+   "monthly_eur": 3937,
+   "basis": "Gross monthly salary for specialists in 2026",
+   "register": "Finland has no public sponsor register",
+   "source": "https://migri.fi/en/specialist"
+  },
+  "Gibraltar": {
+   "route": "Gibraltar work permit",
+   "basis": "No fixed salary floor for the permit. A residence permit normally needs Gibraltar's average earnings (about £37,500), which can be waived for applicants under 30 if the employer pays a deposit",
+   "register": "Gibraltar has no public sponsor register: the employer applies for a work permit for the specific post. British, EU, EEA and Swiss nationals don't need one",
+   "source": "https://www.gibraltar.gov.gi/department-employment/employment-service-registration-explained"
   }
+ }
 }
