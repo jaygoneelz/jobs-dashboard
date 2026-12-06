@@ -1,0 +1,66 @@
+import json, re
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / 'docs'
+INDEX = (DOCS / 'index.html').read_text()
+
+
+def csp():
+    m = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"', INDEX)
+    assert m, 'index.html sets a Content-Security-Policy'
+    return {d.split()[0]: d.split()[1:] for d in (x.strip() for x in m.group(1).split(';')) if d}
+
+
+def test_csp_is_strict():
+    p = csp()
+    assert p['default-src'] == ["'self'"]
+    assert p['script-src'] == ["'self'"]
+    assert p['object-src'] == ["'none'"]
+    assert p['base-uri'] == ["'self'"]
+    assert p['form-action'] == ["'none'"]
+    assert 'upgrade-insecure-requests' in p
+    flat = ' '.join(sum(p.values(), []))
+    assert 'unsafe-inline' not in flat and 'unsafe-eval' not in flat and '*' not in flat.split()
+
+
+def test_referrer_policy():
+    assert '<meta name="referrer" content="strict-origin-when-cross-origin">' in INDEX
+
+
+def test_no_inline_script_or_style():
+    assert not re.search(r'<script(?![^>]*\bsrc=)[^>]*>', INDEX)
+    assert ' style="' not in INDEX and '<style' not in INDEX
+    for f in list((DOCS / 'views').glob('*.js')) + list((DOCS / 'lib').glob('*.js')) + [DOCS / 'app.js']:
+        assert ' style="' not in f.read_text(), f.name
+
+
+def test_pdfjs_has_the_font_injection_fix():
+    v = re.search(r'pdfjsVersion\s*=\s*"(\d+)\.(\d+)\.(\d+)"|"(\d+)\.(\d+)\.(\d+)"', (DOCS / 'vendor' / 'pdf.min.mjs').read_text())
+    nums = tuple(int(x) for x in (v.groups()[:3] if v.group(1) else v.groups()[3:]))
+    assert nums >= (4, 2, 67), nums
+    cv = (DOCS / 'lib' / 'cv.js').read_text()
+    assert 'isEvalSupported: false' in cv
+
+
+def test_no_untrusted_text_written_as_html():
+    for f in list((DOCS / 'views').glob('*.js')) + [DOCS / 'app.js']:
+        for line in f.read_text().splitlines():
+            if 'innerHTML' in line:
+                assert '.message' not in line and '${j' not in line and '${r' not in line, f'{f.name}: {line.strip()}'
+
+
+def test_security_txt_and_policy():
+    t = (DOCS / '.well-known' / 'security.txt').read_text()
+    assert re.search(r'^Contact: https://', t, re.M)
+    exp = re.search(r'^Expires: (\S+)', t, re.M).group(1)
+    assert datetime.fromisoformat(exp.replace('Z', '+00:00')) > datetime.now(timezone.utc)
+    assert (ROOT / 'SECURITY.md').exists()
+
+
+def test_workflow_actions_pinned_and_dependabot():
+    wf = (ROOT / '.github' / 'workflows' / 'update.yml').read_text()
+    uses = re.findall(r'uses:\s*(\S+)', wf)
+    assert uses and all(re.search(r'@[0-9a-f]{40}$', u) for u in uses), uses
+    assert (ROOT / '.github' / 'dependabot.yml').exists()

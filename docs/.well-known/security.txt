@@ -1,0 +1,5 @@
+Contact: https://github.com/jaygoneelz/jobs-dashboard/security/advisories/new
+Expires: 2027-12-06T00:00:00Z
+Preferred-Languages: en
+Canonical: https://jaygoneelz.github.io/jobs-dashboard/.well-known/security.txt
+Policy: https://github.com/jaygoneelz/jobs-dashboard/blob/main/SECURITY.md

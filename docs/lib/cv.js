@@ -35,16 +35,27 @@ function loadScript(src) {
   });
 }
 
-let pdfReady;
+let pdfjs;
+const MAX_BYTES = 10 * 1024 * 1024;
+const MAX_PAGES = 20;
+
+async function loadPdf() {
+  pdfjs ??= import('../vendor/pdf.min.mjs').then((m) => {
+    m.GlobalWorkerOptions.workerSrc = new URL('../vendor/pdf.worker.min.mjs', import.meta.url).href;
+    return m;
+  });
+  return pdfjs;
+}
 
 export async function readCvFile(file) {
+  if (file.size > MAX_BYTES) throw new Error('That file is over 10 MB. A CV is usually much smaller: try exporting it again as PDF.');
   const name = file.name.toLowerCase();
   if (name.endsWith('.pdf') || file.type === 'application/pdf') {
-    pdfReady ??= loadScript('vendor/pdf.min.js').then(() => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js'; });
-    await pdfReady;
-    const doc = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+    const lib = await loadPdf();
+    // isEvalSupported off: fonts are never compiled to code, whatever the PDF contains.
+    const doc = await lib.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false, enableXfa: false }).promise;
     const pages = [];
-    for (let i = 1; i <= doc.numPages; i++) {
+    for (let i = 1; i <= Math.min(doc.numPages, MAX_PAGES); i++) {
       const items = (await (await doc.getPage(i)).getTextContent()).items;
       let line = '', lastY = null;
       const lines = [];

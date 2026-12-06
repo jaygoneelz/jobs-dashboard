@@ -1,4 +1,4 @@
-const SHELL = 'jd-shell-v11';
+const SHELL = 'jd-shell-v12';
 const DATA = 'jd-data-v1';
 const SHELL_FILES = [
   './', 'index.html', 'style.css', 'app.js', 'match.js', 'manifest.webmanifest', 'skills.json', 'taxonomy/taxonomy.json',

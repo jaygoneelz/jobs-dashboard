@@ -1,3 +1,10 @@
+// Never run inside another site's frame (GitHub Pages can't send frame-ancestors or X-Frame-Options).
+if (window.top !== window.self) {
+  document.documentElement.hidden = true;
+  try { window.top.location.replace(window.location.href); } catch {}
+  throw new Error('Framed');
+}
+
 import { makeStore, migrate, trackerToggle, trackerSet, resolveSaved, stageOf, followUpDue, listed, STAGES } from './lib/store.js';
 import { visit } from './lib/seen.js';
 import { normalise } from './lib/normalise.js';

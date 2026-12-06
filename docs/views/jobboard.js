@@ -443,7 +443,13 @@ export function makeJobBoard(cfg) {
       filters = { ...cfg.defaults, ...ctx.filters.get({}) };
       readProfile();
       bind();
-      load().catch((e) => { if (live()) $('#cards').innerHTML = `<li class="empty">Could not load this dashboard. ${e.message}</li>`; });
+      load().catch((e) => {
+        if (!live()) return;
+        const li = document.createElement('li');
+        li.className = 'empty';
+        li.textContent = `Could not load this dashboard. ${e.message}`;
+        $('#cards').replaceChildren(li);
+      });
     },
     unmount() { clearTimeout(qt); if (split) split.destroy(); split = null; root = null; ctx = null; },
   };

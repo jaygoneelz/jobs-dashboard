@@ -34,6 +34,17 @@ def page_for(browser, errors, width=400, init=None):
     return pg
 
 
+def wait_until(pg, expr, timeout=30000):
+    """Poll from outside the page: wait_for_function evaluates strings in-page, which the site's CSP blocks."""
+    import time
+    end = time.time() + timeout / 1000
+    while time.time() < end:
+        if pg.evaluate(expr):
+            return
+        pg.wait_for_timeout(100)
+    raise TimeoutError(f'timed out waiting for: {expr[:80]}')
+
+
 def view_of(pg):
     return pg.get_attribute('#jd-view', 'data-view')
 
@@ -49,7 +60,7 @@ def shell_checks(browser, base):
     check(view_of(pg) == 'scaleup', 'first visit lands on Scale-up')
     for v in ['transferable', 'eu', 'scaleup', 'transferable']:
         pg.click(f'.switch [data-view={v}]')
-        pg.wait_for_function(f"document.querySelector('#jd-view').dataset.view === '{v}'")
+        wait_until(pg, f"document.querySelector('#jd-view').dataset.view === '{v}'")
     check(pg.evaluate('location.hash') == '#transferable', 'toggle writes the view hash')
     pg.goto(base + '#foo', wait_until='networkidle')
     check(view_of(pg) == 'transferable', 'unknown hash falls back to the last view')
@@ -101,7 +112,7 @@ def missing_data_checks(browser):
     pg.goto(base + '#eu', wait_until='networkidle')
     check("This dashboard hasn't been refreshed yet." in pg.inner_text('#jd-view'), 'missing EU data shows a message')
     pg.click('.switch [data-view=scaleup]')
-    pg.wait_for_function("document.querySelector('#jd-view').dataset.view === 'scaleup'")
+    wait_until(pg, "document.querySelector('#jd-view').dataset.view === 'scaleup'")
     check("hasn't been refreshed" not in pg.inner_text('#jd-view'), 'Scale-up still works when EU data is missing')
     check(not errors, f'no page errors with missing data ({errors[:2]})')
     srv.shutdown()
@@ -285,7 +296,7 @@ def cv_switch_checks(browser, base):
     pg.locator('#jd-view .fam button:has-text("Show openings")').first.click()
     pg.select_option('#jd-view #f-strength', 'Strong')
     pg.click('.switch [data-view=eu]')
-    pg.wait_for_function("document.querySelector('#jd-view').dataset.view === 'eu'")
+    wait_until(pg, "document.querySelector('#jd-view').dataset.view === 'eu'")
     pg.set_input_files('#jd-cv-file', str(J))
     pg.wait_for_timeout(800)
     pg.click('.switch [data-view=transferable]')
@@ -519,6 +530,62 @@ def places_checks(browser, base):
 
 
 EXTRA.append(places_checks)
+
+
+def make_pdf(text):
+    objs = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+            '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>',
+            None, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>']
+    stream = 'BT /F1 12 Tf 72 720 Td (%s) Tj ET' % text
+    objs[3] = '<< /Length %d >>\nstream\n%s\nendstream' % (len(stream), stream)
+    out, offs = '%PDF-1.4\n', []
+    for i, o in enumerate(objs, 1):
+        offs.append(len(out))
+        out += f'{i} 0 obj\n{o}\nendobj\n'
+    x = len(out)
+    out += f'xref\n0 {len(objs) + 1}\n0000000000 65535 f \n' + ''.join(f'{o:010d} 00000 n \n' for o in offs)
+    out += f'trailer\n<< /Size {len(objs) + 1} /Root 1 0 R >>\nstartxref\n{x}\n%%EOF\n'
+    return out.encode('latin-1')
+
+
+def make_docx(text, path):
+    import zipfile
+    with zipfile.ZipFile(path, 'w') as z:
+        z.writestr('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>')
+        z.writestr('_rels/.rels', '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>')
+        z.writestr('word/document.xml', '<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>%s</w:t></w:r></w:p></w:body></w:document>' % text)
+
+
+def security_checks(browser, base):
+    errors = []
+    watch = "window.__csp = []; document.addEventListener('securitypolicyviolation', (e) => window.__csp.push(e.violatedDirective + ' ' + e.blockedURI));"
+    pg = page_for(browser, errors, width=1280, init=watch)
+    pg.on('console', lambda m: errors.append(m.text) if 'Content Security Policy' in m.text else None)
+    for v in ['scaleup', 'transferable', 'eu', 'ukjobs']:
+        pg.goto(base + '#' + v, wait_until='networkidle')
+        pg.wait_for_timeout(600)
+    pdf = Path('/tmp/smoke-cv.pdf')
+    pdf.write_bytes(make_pdf('Software engineer with five years of Python, C++, Unity and Git experience building games and tools'))
+    pg.set_input_files('#jd-cv-file', str(pdf))
+    wait_until(pg, "document.querySelector('#jd-cv-name').textContent === 'smoke-cv.pdf' || /empty|couldn|could not/i.test(document.querySelector('#jd-cv-status').textContent)", timeout=30000)
+    check(pg.inner_text('#jd-cv-name') == 'smoke-cv.pdf' and not pg.inner_text('#jd-cv-summary').startswith('0 skills'), f'a PDF CV is read with the updated pdf.js ({pg.inner_text("#jd-cv-status")[:80]})')
+    docx = Path('/tmp/smoke-cv.docx')
+    make_docx('Journalist and editor with six years of news writing, copy editing, social media, interviewing and Adobe InDesign', docx)
+    pg.set_input_files('#jd-cv-file', str(docx))
+    wait_until(pg, "document.querySelector('#jd-cv-name').textContent === 'smoke-cv.docx' || /empty|couldn|could not/i.test(document.querySelector('#jd-cv-status').textContent)", timeout=30000)
+    check(pg.inner_text('#jd-cv-name') == 'smoke-cv.docx' and not pg.inner_text('#jd-cv-summary').startswith('0 skills'), f'a Word CV is read under the security policy ({pg.inner_text("#jd-cv-status")[:80]})')
+    viol = pg.evaluate('window.__csp')
+    check(viol == [], f'no Content-Security-Policy violations on any dashboard or upload ({viol[:3]})')
+    framed = page_for(browser, errors, width=800)
+    framed.set_content(f'<iframe id="f" src="{base}" width="600" height="400"></iframe>')
+    framed.wait_for_timeout(2500)
+    inner = framed.frames[1] if len(framed.frames) > 1 else None
+    busted = framed.url.startswith(base)
+    check(busted or (inner is not None and inner.url.startswith(base) and inner.evaluate('document.documentElement.hidden')), 'the site refuses to run inside another site\'s frame')
+    check(not [e for e in errors if 'Content Security Policy' in e], f'no CSP errors in the console ({[e for e in errors if "Content Security Policy" in e][:2]})')
+
+
+EXTRA.append(security_checks)
 
 
 def offline_checks(browser, base):
