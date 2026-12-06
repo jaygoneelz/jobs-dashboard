@@ -337,6 +337,10 @@ def run_reed(key):
     return jobs, calls
 
 
+STOP = {'ltd', 'limited', 'llp', 'plc', 'inc', 'uk', 'u', 'k', 'holdings', 'group', 'services', 'the', 'company', 'co',
+        'gb', 'europe', 'international', 'llc', 'gmbh', 'branch', 'london'}
+
+
 def norm_name(n):
     m = re.search(r'\b(?:t/a|trading as)\s+(.+)$', n or '', re.I)
     n = (m.group(1) if m else n or '').lower().replace('&', ' and ')
@@ -381,27 +385,31 @@ def load_register():
 
 
 # ---------- main ----------
+def run_portals(reed_key):
+    """Job-board APIs. Returns (jobs, portal status rows, names of portals that failed)."""
+    jobs, portals, failed = [], [], set()
+    if not reed_key:
+        log('Reed: no API key set, skipped')
+        return jobs, [dict(name='Reed', status='skipped (no key)', roles=0)], failed
+    try:
+        found, calls = run_reed(reed_key)
+        jobs += found
+        portals.append(dict(name='Reed', status='ok', roles=len(found), calls=calls))
+        log(f'Reed: {len(found)} matching roles from {calls} searches')
+    except Exception as e:
+        failed.add('Reed')
+        portals.append(dict(name='Reed', status=f'error: {str(e)[:80]}', roles=0))
+        log(f'Reed: failed ({e})')
+    return jobs, portals, failed
+
+
 def main():
     DATA.mkdir(parents=True, exist_ok=True)
     prev = {j['id']: j for j in json.loads((DATA / 'jobs.json').read_text())} if (DATA / 'jobs.json').exists() else {}
 
     jobs, board_status = run_boards()
-    portals, failed_sites = [], set()
-    reed_key = os.environ.get('REED_API_KEY')
-    for name, ok, fn, args in (('Reed', bool(reed_key), run_reed, (reed_key,))):
-        if not ok:
-            log(f'{name}: no API key set, skipped')
-            portals.append(dict(name=name, status='skipped (no key)', roles=0))
-            continue
-        try:
-            found, calls = fn(*args)
-            jobs += found
-            portals.append(dict(name=name, status='ok', roles=len(found), calls=calls))
-            log(f'{name}: {len(found)} matching roles from {calls} searches')
-        except Exception as e:
-            failed_sites.add(name)
-            portals.append(dict(name=name, status=f'error: {str(e)[:80]}', roles=0))
-            log(f'{name}: failed ({e})')
+    found, portals, failed_sites = run_portals(os.environ.get('REED_API_KEY'))
+    jobs += found
 
     register_meta, register = {}, {}
     try:
