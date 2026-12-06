@@ -11,7 +11,7 @@ const VIEWS = { scaleup, transferable, eu, ukjobs };
 const DATA_OF = { ukjobs: 'transferable' };
 const dataOf = (v) => DATA_OF[v] || v;
 const VIEW_ORDER = ['scaleup', 'transferable', 'eu'];
-const LABEL = { scaleup: 'Scale-up UK', transferable: 'Transferable UK', eu: 'Countries EU', ukjobs: 'UK jobs' };
+const LABEL = { scaleup: 'Scale-up', transferable: 'Transferable', eu: 'Europe', ukjobs: 'UK jobs' };
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const store = makeStore();
@@ -67,14 +67,14 @@ async function loadMatchers() {
 function renderHeader() {
   const when = S.status.updated_at ? new Date(S.status.updated_at) : null;
   $('#jd-updated').textContent = when
-    ? `Daily sweep ${when.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`
-    : 'Daily sweep not run yet';
+    ? `Jobs updated ${when.toLocaleString('en-GB', { day: 'numeric', month: 'short' })} at ${when.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`
+    : 'First daily update not run yet';
   for (const view of Object.keys(VIEWS)) {
     const v = dataOf(view);
     const s = S.status.views?.[v];
     const w = $(`.switch [data-view=${view}] .when`);
     const fresh = s?.ok !== false && s?.refreshed_at;
-    w.textContent = !S.raw[v] ? 'no data yet' : fresh ? `updated ${fmtDate(s.refreshed_at)}` : s?.ok === false ? 'not refreshed today' : '';
+    w.textContent = !S.raw[v] ? 'No data yet' : fresh ? `Updated ${fmtDate(s.refreshed_at)}` : s?.ok === false ? 'Not refreshed today' : '';
     w.classList.toggle('stale', !S.raw[v] || s?.ok === false);
   }
   const n = Object.keys(S.tracker).length;
@@ -161,7 +161,7 @@ function row(job, { showView = false } = {}) {
       el('p', { class: 'tr-title' }, job.title || 'Untitled role'),
       el('p', { class: 'tr-org' }, place),
       el('p', { class: 'tr-meta' },
-        showView ? el('span', { class: 'badge' }, LABEL[job.view] || job.view) : null,
+        showView ? el('span', { class: `badge route route-${job.view}` }, LABEL[job.view] || job.view) : null,
         showView && !listed ? el('span', { class: 'badge stale' }, 'No longer listed') : null,
         t.applied ? el('span', { class: 'badge strong' }, `Applied ${fmtDate(t.applied)}`) : null,
         meta ? ' ' + meta : '')),
