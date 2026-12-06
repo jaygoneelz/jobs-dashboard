@@ -1,19 +1,19 @@
 {
- "updated_at": "2026-12-05T20:54+00:00",
+ "updated_at": "2026-12-06T14:39+00:00",
  "views": {
   "scaleup": {
    "ok": true,
-   "refreshed_at": "2026-12-05T19:57+00:00",
-   "error": ""
-  },
-  "eu": {
-   "ok": true,
-   "refreshed_at": "2026-12-05T20:26+00:00",
+   "refreshed_at": "2026-12-06T14:46+00:00",
    "error": ""
   },
   "transferable": {
-   "ok": true,
+   "ok": false,
    "refreshed_at": "2026-12-05T21:03+00:00",
+   "error": "exit 1"
+  },
+  "eu": {
+   "ok": true,
+   "refreshed_at": "2026-12-06T15:03+00:00",
    "error": ""
   }
  }
