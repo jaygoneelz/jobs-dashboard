@@ -30,3 +30,19 @@ def test_portal_error_is_recorded_not_raised(monkeypatch):
 def test_norm_name_drops_legal_words():
     assert TR.norm_name('The Economist Newspaper Limited') == 'economist newspaper'
     assert TR.norm_name('Atnahs Pharma UK Ltd T/A Pharmanovia') == 'pharmanovia'
+
+
+def test_uk_city_turns_reed_postcodes_into_places():
+    assert TR.uk_city('Ec1A1Aa (UK)') == 'London'
+    assert TR.uk_city('Nw10Ab (UK)') == 'London'
+    assert TR.uk_city('B775Dq (UK)') == 'Birmingham'
+    assert TR.uk_city('Ws123Dz (UK)') == 'Walsall'
+    assert TR.uk_city('S38Jy (UK)') == 'Sheffield'
+    assert TR.uk_city('Pr18Xj (UK)') == 'Preston'
+    assert TR.uk_city('EH1 1YZ (UK)') == 'Edinburgh'
+
+
+def test_uk_city_leaves_real_places_alone():
+    assert TR.uk_city('Leeds (UK)') == 'Leeds'
+    assert TR.uk_city('Bath (UK)') == 'Bath'
+    assert TR.uk_city('Manchester, United Kingdom') == 'Manchester'

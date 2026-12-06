@@ -78,6 +78,33 @@ def primary(loc):
     return re.split(r'\s*[;|]\s*|\s+or\s+', loc or '')[0].strip()
 
 
+# Reed often gives a full postcode as the location; its letters name the postcode area.
+POSTCODE_AREA = dict(
+    AB='Aberdeen', AL='St Albans', B='Birmingham', BA='Bath', BB='Blackburn', BD='Bradford', BH='Bournemouth', BL='Bolton',
+    BN='Brighton', BR='Bromley', BS='Bristol', BT='Belfast', CA='Carlisle', CB='Cambridge', CF='Cardiff', CH='Chester',
+    CM='Chelmsford', CO='Colchester', CR='Croydon', CT='Canterbury', CV='Coventry', CW='Crewe', DA='Dartford', DD='Dundee',
+    DE='Derby', DG='Dumfries', DH='Durham', DL='Darlington', DN='Doncaster', DT='Dorchester', DY='Dudley', E='London',
+    EC='London', EH='Edinburgh', EN='Enfield', EX='Exeter', FK='Falkirk', FY='Blackpool', G='Glasgow', GL='Gloucester',
+    GU='Guildford', HA='Harrow', HD='Huddersfield', HG='Harrogate', HP='Hemel Hempstead', HR='Hereford', HS='Outer Hebrides',
+    HU='Hull', HX='Halifax', IG='Ilford', IP='Ipswich', IV='Inverness', KA='Kilmarnock', KT='Kingston upon Thames',
+    KW='Kirkwall', KY='Kirkcaldy', L='Liverpool', LA='Lancaster', LD='Llandrindod Wells', LE='Leicester', LL='Llandudno',
+    LN='Lincoln', LS='Leeds', LU='Luton', M='Manchester', ME='Rochester', MK='Milton Keynes', ML='Motherwell', N='London',
+    NE='Newcastle upon Tyne', NG='Nottingham', NN='Northampton', NP='Newport', NR='Norwich', NW='London', OL='Oldham',
+    OX='Oxford', PA='Paisley', PE='Peterborough', PH='Perth', PL='Plymouth', PO='Portsmouth', PR='Preston', RG='Reading',
+    RH='Redhill', RM='Romford', S='Sheffield', SA='Swansea', SE='London', SG='Stevenage', SK='Stockport', SL='Slough',
+    SM='Sutton', SN='Swindon', SO='Southampton', SP='Salisbury', SR='Sunderland', SS='Southend-on-Sea', ST='Stoke-on-Trent',
+    SW='London', SY='Shrewsbury', TA='Taunton', TD='Galashiels', TF='Telford', TN='Tonbridge', TQ='Torquay', TR='Truro',
+    TS='Middlesbrough', TW='Twickenham', UB='Southall', W='London', WA='Warrington', WC='London', WD='Watford',
+    WF='Wakefield', WN='Wigan', WR='Worcester', WS='Walsall', WV='Wolverhampton', YO='York', ZE='Lerwick',
+)
+POSTCODE = re.compile(r'([A-Z]{1,2})\d[A-Z\d]?\s*\d[A-Z]{2}', re.I)
+
+
+def postcode_place(text):
+    m = POSTCODE.fullmatch(text.strip())
+    return POSTCODE_AREA.get(m.group(1).upper()) if m else None
+
+
 def uk_city(loc):
     """Return a display city for a UK primary location, or None if the primary location is outside the UK."""
     p = primary(loc)
@@ -95,6 +122,9 @@ def uk_city(loc):
         return 'Remote / UK-wide'
     if re.search(r'london', c, re.I):
         return 'London'
+    place = postcode_place(c.split(',')[0])
+    if place:
+        return place
     return c.split(',')[0].strip().title() if c.isupper() or c.islower() else c.split(',')[0].strip()
 
 
