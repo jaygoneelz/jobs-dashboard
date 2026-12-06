@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-06T14:39+00:00",
+ "updated_at": "2026-12-06T15:09+00:00",
  "views": {
   "scaleup": {
    "ok": true,
-   "refreshed_at": "2026-12-06T14:46+00:00",
+   "refreshed_at": "2026-12-06T15:20+00:00",
    "error": ""
   },
   "transferable": {
@@ -13,7 +13,7 @@
   },
   "eu": {
    "ok": true,
-   "refreshed_at": "2026-12-06T15:03+00:00",
+   "refreshed_at": "2026-12-06T15:38+00:00",
    "error": ""
   }
  }
