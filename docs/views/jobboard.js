@@ -300,6 +300,30 @@ export function makeJobBoard(cfg) {
     return li;
   }
 
+  // When a CV matches nothing here, say so and offer a way forward instead of an empty list.
+  function emptyState() {
+    const li = document.createElement('li');
+    li.className = 'empty';
+    const sel = $('#filters [data-f="match"]');
+    if (!(ctx.profile() && sel && sel.value)) { li.textContent = 'No roles match these filters.'; return li; }
+    const p = document.createElement('p');
+    p.textContent = `None of these roles is a good match for your CV yet. This dashboard is mostly ${cfg.emptyHint || 'one kind of work'}. You can see every role here, or try Transferable, which covers many more kinds of work, including media, hospitality and admin.`;
+    const all = document.createElement('button');
+    all.type = 'button';
+    all.className = 'btn small';
+    all.textContent = 'Show all roles';
+    all.onclick = () => { sel.value = ''; sel.dispatchEvent(new Event('change', { bubbles: true })); };
+    const tr = document.createElement('a');
+    tr.className = 'btn ghost small';
+    tr.href = '#transferable';
+    tr.textContent = 'Open Transferable';
+    const row = document.createElement('p');
+    row.className = 'empty-actions';
+    row.append(all, ' ', tr);
+    li.append(p, row);
+    return li;
+  }
+
   function render() {
     if (!live()) return;
     const all = scored();
@@ -308,7 +332,7 @@ export function makeJobBoard(cfg) {
     shown.clear();
     rows.forEach((r) => shown.set(ctx.normalise(r.j).id, r));
     cards.replaceChildren(...rows.map(({ j, sc }) => card(j, sc)));
-    if (!rows.length) cards.innerHTML = '<li class="empty">No roles match these filters.</li>';
+    if (!rows.length) cards.replaceChildren(emptyState());
     split.sync([...shown.keys()]);
     xf.update();
     showShared();

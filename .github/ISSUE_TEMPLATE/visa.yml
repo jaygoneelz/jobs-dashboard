@@ -1,0 +1,17 @@
+name: Visa or sponsor information
+description: A salary minimum, sponsor flag or visa note that looks out of date or wrong
+title: "Visa info: "
+labels: [visa-info]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong, and where?
+      description: For example, a salary minimum that changed, or an employer flagged as a sponsor that isn't.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A gov.uk (or other official) page that shows the right information.

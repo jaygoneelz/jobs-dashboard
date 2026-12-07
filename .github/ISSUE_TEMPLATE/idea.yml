@@ -1,0 +1,12 @@
+name: Idea or feature request
+description: Something that would make the dashboard more useful
+title: "Idea: "
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: Describe what you're trying to do and what's missing.
+    validations:
+      required: true

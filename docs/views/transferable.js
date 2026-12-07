@@ -104,7 +104,7 @@ const TEMPLATE = `
       <ul>
         <li><strong>Skills taxonomy:</strong> 35 skill groups and 27 role families, each linked to an ESCO occupation and its essential skills, an O*NET occupation code and a UK SOC 2020 code. <a href="https://github.com/jaygoneelz/jobs-dashboard/blob/main/scrapers/transferable/TAXONOMY.md" target="_blank" rel="noopener">Full design and scoring rules</a>.</li>
         <li><strong>Pay:</strong> full-time gross annual pay for each family's SOC 2020 group, from ONS ASHE 2026 provisional, Table 14.7a (published 22 October 2026). The lower quartile covers everyone in that occupation, not only new starters, so treat it as the lower end of typical pay rather than a starting salary.</li>
-        <li><strong>Openings:</strong> employers' own public job boards (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Teamtailor, Recruitee, Pinpoint, Workday) and the official Reed API. Refreshed daily. Every Apply button opens the original advert and names the site.</li>
+        <li><strong>Openings:</strong> employers' own public job boards (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Teamtailor, Recruitee, Pinpoint, Workday) the official Reed API, the NHS Jobs search feed and the job feeds of 26 UK universities. Internal-only roles are left out. Refreshed daily. Every Apply button opens the original advert and names the site.</li>
         <li><strong>Salary filter thresholds:</strong> £41,700 is the Skilled Worker general salary threshold and £33,400 the reduced floor for new entrants, as published on <a href="https://www.gov.uk/skilled-worker-visa/your-job" target="_blank" rel="noopener">gov.uk</a> (checked 2 Dec 2026). The going rate for each occupation can be higher, so check gov.uk.</li>
         <li><strong>Visa sponsors:</strong> the latest Home Office <a href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers" target="_blank" rel="noopener">register of licensed sponsors</a>, Skilled Worker and Scale-up routes, matched by employer name.</li>
       </ul>
@@ -356,7 +356,7 @@ function jobCard(j, full = false) {
   const a = $('.apply', li);
   const url = safeUrl(urlFor(j, $('#f-city').value));
   if (full) { const pl = placesList(j, safeUrl); if (pl) $('.job-main', li).append(pl); }
-  if (url) { a.href = url; a.textContent = `Apply on ${j.site} ↗`; a.setAttribute('aria-label', `Apply for ${j.title} at ${j.employer} on ${j.site} (opens the original advert)`); } else a.remove();
+  if (url) { a.href = url; a.textContent = `Apply on ${j.site} ↗`; a.setAttribute('aria-label', `Apply on ${j.site}: ${j.title} at ${j.employer} (opens the original advert)`); } else a.remove();
   const n = ctx.normalise(j);
   const t = ctx.isTracked(n.id);
   const save = $('.save', li), applied = $('.applied', li);

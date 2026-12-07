@@ -7,6 +7,7 @@ if (window.top !== window.self) {
 
 import { makeStore, migrate, trackerToggle, trackerSet, resolveSaved, stageOf, followUpDue, listed, STAGES } from './lib/store.js';
 import { visit } from './lib/seen.js';
+import { startTour } from './lib/tour.js';
 import { normalise } from './lib/normalise.js';
 import { buildProfile, readCvFile } from './lib/cv.js';
 import scaleup from './views/scaleup.js';
@@ -29,10 +30,10 @@ const fmtDate = (iso) => (iso ? new Date(iso.slice(0, 10) + 'T00:00:00Z').toLoca
 const S = { status: {}, raw: {}, byId: {}, anyId: {}, norm: {}, tracker: {}, cv: null, vocab: null, tax: null, current: null, ctx: null };
 const cache = new Map();
 
-function getJson(path, force = false) {
+function getJson(path, force = false, priority = 'auto') {
   if (force) cache.delete(path);
   if (!cache.has(path)) {
-    cache.set(path, fetch(path, force ? { cache: 'no-store' } : { cache: 'no-cache' })
+    cache.set(path, fetch(path, { cache: force ? 'no-store' : 'no-cache', priority })
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null));
   }
@@ -51,10 +52,17 @@ function el(tag, attrs = {}, ...kids) {
   return e;
 }
 
+function startingView() {
+  const v = location.hash.slice(1).split('/')[0];
+  return VIEWS[v] ? v : (VIEWS[store.get('view')] ? store.get('view') : 'scaleup');
+}
+
 async function loadData(force = false) {
+  // The dashboard on screen first; the others (for counts and My list) at low priority.
+  const first = dataOf(startingView());
   const [status, ...lists] = await Promise.all([
-    getJson('data/status.json', force),
-    ...VIEW_ORDER.map((v) => getJson(`data/${v}/jobs.json`, force)),
+    getJson('data/status.json', force, 'high'),
+    ...VIEW_ORDER.map((v) => getJson(`data/${v}/jobs.json`, force, v === first ? 'high' : 'low')),
   ]);
   S.status = status || { views: {} };
   VIEW_ORDER.forEach((v, i) => {
@@ -171,6 +179,8 @@ function makeCtx(view, shared = null) {
     hiddenCount: () => Object.entries(S.tracker).filter(([id, t]) => t.hidden && S.byId[dataOf(view)]?.has(id)).length,
     fresh: freshFor(view),
     shared,
+    feed: FEED[view],
+    label: LABEL[view],
     closeShared: () => history.replaceState(null, '', '#' + view),
     share: (job, btn) => share(view, job, btn),
     prefs: {
@@ -364,6 +374,8 @@ function bind() {
     if (location.hash === '#' + b.dataset.view) route(); else location.hash = b.dataset.view;
   }));
   $('#jd-mylist-btn').onclick = () => showMyList($('#jd-mylist').hidden);
+  $('#jd-tour-btn').onclick = () => { showMyList(false); tour(); };
+  for (const b of document.querySelectorAll('[data-sample]')) b.onclick = () => useSample(b.dataset.sample, b.textContent);
   $('#jd-mylist-export').onclick = exportMyList;
   $('#jd-refresh').onclick = async () => {
     const btn = $('#jd-refresh');
@@ -376,7 +388,25 @@ function bind() {
   window.addEventListener('hashchange', route);
 }
 
+function tour() {
+  startTour({ onDone: () => store.set('tour.done', 1) });
+}
+
+const FEED = { scaleup: 'scaleup', transferable: 'uk', ukjobs: 'uk', eu: 'europe' };
+
+async function useSample(name, label) {
+  cvStatus(`Loading the ${label.toLowerCase()} sample…`);
+  try {
+    const r = await fetch(`samples/${name}.txt`);
+    if (!r.ok) throw new Error();
+    await useText(await r.text(), `Sample CV: ${label}`);
+  } catch { cvStatus('Couldn’t load the sample. Check your connection and try again.'); }
+}
+
 async function init() {
+  const view = startingView();
+  if (view === 'transferable' || view === 'ukjobs' || store.get('cv')) getJson('taxonomy/taxonomy.json', false, 'high');
+  if (store.get('cv')) getJson('skills.json');
   await loadData();
   const sets = Object.fromEntries(VIEW_ORDER.map((v) => [v, new Set(S.byId[v].keys())]));
   const m = migrate(localStorage, sets);
@@ -387,6 +417,8 @@ async function init() {
   renderHeader();
   renderCv();
   route();
+  // First visit gets the tour; automated browsers (tests, crawlers) don't.
+  if (!store.get('tour.done') && !navigator.webdriver) setTimeout(() => tour(), 900);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 

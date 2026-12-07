@@ -73,6 +73,11 @@ def problems(status, root=ROOT):
 
 if __name__ == '__main__':
     status = main()
+    try:
+        import feeds
+        feeds.write_all(ROOT)
+    except Exception as e:
+        status.setdefault('feeds_error', str(e)[:120])
     found = problems(status)
     status['problems'] = found
     (ROOT / 'docs' / 'data' / 'status.json').write_text(json.dumps(status, indent=1))

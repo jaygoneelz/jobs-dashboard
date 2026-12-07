@@ -4,6 +4,7 @@ export default makeJobBoard({
   id: 'scaleup',
   label: 'Scale-up UK',
   visaRoute: 'scaleup',
+  emptyHint: 'tech, product and engineering roles',
   where: 'at Scale-up visa sponsors',
   orgFile: 'sponsors.json',
   orgTab: 'Sponsors',

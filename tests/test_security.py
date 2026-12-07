@@ -81,3 +81,9 @@ def test_data_commit_survives_pushes_made_during_the_run():
     wf = (ROOT / '.github' / 'workflows' / 'update.yml').read_text()
     step = wf.split('- name: Commit new data', 1)[1].split('- name:', 1)[0]
     assert 'pull --rebase' in step and step.index('pull --rebase') < step.rindex('git push')
+
+
+def test_every_module_is_preloaded():
+    pre = set(re.findall(r'<link rel="modulepreload" href="([^"]+)">', INDEX))
+    mods = {'app.js'} | {str(p.relative_to(DOCS)) for p in list((DOCS / 'lib').glob('*.js')) + list((DOCS / 'views').glob('*.js'))}
+    assert pre == mods, mods ^ pre

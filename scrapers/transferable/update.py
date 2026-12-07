@@ -21,7 +21,8 @@ NOW = datetime.now(timezone.utc)
 TODAY = NOW.date().isoformat()
 GRACE_DAYS = 7          # keep last-known roles of a source that failed today for up to this long
 SITE = dict(gh='Greenhouse', lever='Lever', levereu='Lever', ashby='Ashby', sr='SmartRecruiters', workable='Workable',
-            tt='Teamtailor', rec='Recruitee', pin='Pinpoint', workday='Workday', reed='Reed')
+            tt='Teamtailor', rec='Recruitee', pin='Pinpoint', workday='Workday', reed='Reed',
+            nhs='NHS Jobs', uni='University')
 
 log = lambda *a: print(*a, flush=True)
 
@@ -51,7 +52,7 @@ def iso(v):
         return ''
     if isinstance(v, (int, float)):
         return datetime.fromtimestamp(v / 1000, timezone.utc).date().isoformat()
-    for fmt in ('%a, %d %b %Y %H:%M:%S %z', '%d/%m/%Y'):
+    for fmt in ('%a, %d %b %Y %H:%M:%S %z', '%a, %d %b %Y %H:%M:%S %Z', '%d/%m/%Y'):
         try:
             return datetime.strptime(v.strip(), fmt).date().isoformat()
         except ValueError:
@@ -447,6 +448,74 @@ def load_register():
 
 
 # ---------- main ----------
+UNIVERSITIES = json.loads((Path(__file__).resolve().parent / 'universities.json').read_text())
+
+
+def run_nhs(pages=2):
+    """NHS Jobs' public search feed, which NHSBSA publishes for other sites to use. Same title searches as Reed."""
+    import xml.etree.ElementTree as ET
+    jobs, calls = [], 0
+    for fid, q in portal_queries():
+        for page in range(1, pages + 1):
+            qs = urllib.parse.urlencode({'keyword': q, 'page': page})
+            root = ET.fromstring(fetch(f'https://www.jobs.nhs.uk/api/v1/search_xml?{qs}', accept='application/xml'))
+            calls += 1
+            for v in root.iter('vacancyDetails'):
+                t = lambda k: (v.findtext(k) or '').strip()
+                loc = next((x.text for x in v.iter('location') if x.text), '')
+                r = row('nhs', t('id'), t('title'), t('employer'), loc + ' (UK)', t('url'), iso(t('postDate')), salary_from_text(f"salary {t('salary')}"), 'NHS Jobs')
+                if r:
+                    r['expires'] = iso(t('closeDate'))
+                    jobs.append(r)
+            if page >= int(root.findtext('totalPages') or 1):
+                break
+            time.sleep(random.uniform(1, 2))
+    return jobs, calls
+
+
+def uni_feed(u):
+    import xml.etree.ElementTree as ET
+    host = urllib.parse.urlparse(u['feed']).netloc
+    for item in ET.fromstring(fetch(u['feed'], accept='application/rss+xml')).iter('item'):
+        link = (item.findtext('link') or '').strip()
+        ref = urllib.parse.parse_qs(urllib.parse.urlparse(link).query).get('ref', [link])[0]
+        title = re.sub(r'\s*\([A-Z0-9/-]{3,}\)\s*$', '', item.findtext('title') or '')
+        if re.search(r'internal (only|applicants|candidates)', title, re.I):
+            continue
+        desc = re.sub(r'<[^>]+>', ' ', html.unescape(item.findtext('description') or ''))
+        r = row('uni', f'{host}/{ref}', title, u['name'], u['city'] + ' (UK)', link, iso(item.findtext('pubDate')), salary_from_text(desc), 'University')
+        if r:
+            yield r
+
+
+def run_feeds():
+    """Sources that need no key: NHS Jobs and university job feeds. Returns (jobs, status rows, failed names)."""
+    jobs, rows, failed = [], [], set()
+    try:
+        found, calls = run_nhs()
+        jobs += found
+        rows.append(dict(name='NHS Jobs', status='ok', roles=len(found), calls=calls))
+        log(f'NHS Jobs: {len(found)} matching roles from {calls} searches')
+    except Exception as e:
+        failed.add('NHS Jobs')
+        rows.append(dict(name='NHS Jobs', status=f'error: {scrub(e)[:80]}', roles=0))
+        log(f'NHS Jobs: failed ({scrub(e)})')
+    found, bad = [], []
+    for u in UNIVERSITIES:
+        try:
+            found += list(uni_feed(u))
+        except Exception as e:
+            bad.append(u['name'])
+            log(f"{u['name']}: feed failed ({scrub(e)})")
+        time.sleep(random.uniform(0.5, 1.5))
+    jobs += found
+    rows.append(dict(name='Universities', status='ok' if len(bad) < len(UNIVERSITIES) else 'error: every feed failed', roles=len(found), feeds=len(UNIVERSITIES), failed=bad))
+    log(f'Universities: {len(found)} matching roles from {len(UNIVERSITIES) - len(bad)} of {len(UNIVERSITIES)} feeds')
+    if len(bad) == len(UNIVERSITIES):
+        failed.add('Universities')
+    return jobs, rows, failed
+
+
 def run_portals(reed_auth):
     """Job-board APIs. Returns (jobs, portal status rows, names of portals that failed)."""
     jobs, portals, failed = [], [], set()
@@ -472,6 +541,10 @@ def main():
     jobs, board_status = run_boards()
     found, portals, failed_sites = run_portals(os.environ.get('REED_API_KEY'))
     jobs += found
+    found, feed_rows, feed_failed = run_feeds()
+    jobs += found
+    portals += feed_rows
+    failed_sites |= feed_failed
 
     register_meta, register = {}, {}
     try:

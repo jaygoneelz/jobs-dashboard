@@ -1,0 +1,36 @@
+name: Problem with a listing
+description: A job that's closed, wrong, duplicated or in the wrong place
+title: "Listing: "
+labels: [listing]
+body:
+  - type: input
+    id: listing
+    attributes:
+      label: Link to the advert
+      description: The Apply link from the dashboard.
+    validations:
+      required: true
+  - type: input
+    id: dashboard
+    attributes:
+      label: Dashboard
+      placeholder: Scale-up, Transferable, Europe or UK jobs
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What's wrong?
+      options:
+        - The role has closed
+        - The link doesn't work
+        - Wrong location, salary or employer
+        - Wrong visa or sponsor information
+        - Duplicate
+        - It isn't a real job or looks like a scam
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything else?
+      description: Please don't include personal details or your CV.

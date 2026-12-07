@@ -1,0 +1,132 @@
+[
+ {
+  "name": "University of Nottingham",
+  "city": "Nottingham",
+  "feed": "https://jobs.nottingham.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "University of Leeds",
+  "city": "Leeds",
+  "feed": "https://jobs.leeds.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "University of Southampton",
+  "city": "Southampton",
+  "feed": "https://jobs.soton.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "University of Surrey",
+  "city": "Guildford",
+  "feed": "https://jobs.surrey.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "University of Bath",
+  "city": "Bath",
+  "feed": "https://www.bath.ac.uk/jobs/rss/rss.aspx"
+ },
+ {
+  "name": "University of Lancashire",
+  "city": "Preston",
+  "feed": "https://jobs.lancashire.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "Lancaster University",
+  "city": "Lancaster",
+  "feed": "https://hr-jobs.lancaster.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "Aston University",
+  "city": "Birmingham",
+  "feed": "https://jobs.aston.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "University of Derby",
+  "city": "Derby",
+  "feed": "https://jobs.derby.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "Birmingham City University",
+  "city": "Birmingham",
+  "feed": "https://jobs.bcu.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "University of Lincoln",
+  "city": "Lincoln",
+  "feed": "https://jobs.lincoln.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "University of Cumbria",
+  "city": "Carlisle",
+  "feed": "https://jobs.cumbria.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "University of Brighton",
+  "city": "Brighton",
+  "feed": "https://jobs.brighton.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "Edge Hill University",
+  "city": "Ormskirk",
+  "feed": "https://jobs.edgehill.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "Harper Adams University",
+  "city": "Newport, Shropshire",
+  "feed": "https://jobs.harper-adams.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "Middlesex University",
+  "city": "London",
+  "feed": "https://jobs.mdx.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "University of Chester",
+  "city": "Chester",
+  "feed": "https://jobs.chester.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "Staffordshire University",
+  "city": "Stoke-on-Trent",
+  "feed": "https://jobs.staffs.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "Cardiff Metropolitan University",
+  "city": "Cardiff",
+  "feed": "https://jobs.cardiffmet.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "Goldsmiths, University of London",
+  "city": "London",
+  "feed": "https://jobs.gold.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "University of Kent",
+  "city": "Canterbury",
+  "feed": "https://jobs.kent.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "York St John University",
+  "city": "York",
+  "feed": "https://jobs.yorksj.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "University of East London",
+  "city": "London",
+  "feed": "https://jobs.uel.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "University of Greenwich",
+  "city": "London",
+  "feed": "https://jobs.gre.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "University of Greater Manchester",
+  "city": "Bolton",
+  "feed": "https://jobs.greatermanchester.ac.uk/rss/rss.aspx"
+ },
+ {
+  "name": "University of Sunderland",
+  "city": "Sunderland",
+  "feed": "https://jobs.sunderland.ac.uk/rss/rss.aspx"
+ }
+]

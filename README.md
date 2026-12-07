@@ -18,6 +18,9 @@ On Android, open it in Chrome → ⋮ → **Install app**. Link straight to a da
 - **Application tracker (My list):** move each role through Saved, Applied, Interview, Offer and Rejected, add notes, and get a nudge to follow up 10 days after applying. CSV export.
 - **New since your last visit**, **Hide** for roles you've ruled out, and **Share** links that open a specific role (`#view/role-id`).
 - The same advert posted in many towns shows once, listing every place, with Apply going to the advert for the town you filtered to.
+- **Guided tour** on the first visit (and from **How it works**), and **sample CVs** to try matching without uploading anything.
+- **RSS feeds** of new roles: `feeds/scaleup.xml`, `feeds/uk.xml`, `feeds/europe.xml`, rebuilt by the daily run.
+- **Feedback:** every role has a Report link that opens a pre-filled GitHub issue form.
 - No account, no ads, no tracking: everything you save stays in your browser. Works offline with the last data you loaded.
 
 ## How the daily sweep works
@@ -32,7 +35,7 @@ The data is always committed. If a dashboard didn't refresh, Reed failed, the sp
 | Transferable | `scrapers/transferable/` (taxonomy in `scrapers/transferable/taxonomy/`, design in `TAXONOMY.md`) | `docs/data/transferable/` |
 | EU | `scrapers/eu/` | `docs/data/eu/` |
 
-Jobs come only from employers' public job-board feeds and the official Reed API. No site that forbids automated access or uses bot checks is read.
+Jobs come only from employers' public job-board feeds, the official Reed API, the NHS Jobs search feed (published by NHSBSA for other sites to use) and the public job feeds of 26 UK universities (`scrapers/transferable/universities.json`). No site that forbids automated access or uses bot checks is read.
 
 ### Reed API key (optional, free)
 

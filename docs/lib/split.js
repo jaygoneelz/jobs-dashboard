@@ -1,6 +1,15 @@
 // List on the left, the picked role on the right. Only on wide screens; phones keep full cards.
 export const WIDE = '(min-width: 1040px)';
 
+// Role cards are list items; shown on their own they still need a list around them.
+export function asList(node) {
+  if (node.tagName !== 'LI') return node;
+  const ul = document.createElement('ul');
+  ul.className = 'solo';
+  ul.append(node);
+  return ul;
+}
+
 export function makeSplit({ list, pane, detail, onWideChange }) {
   const mq = matchMedia(WIDE);
   let current = null;
@@ -18,7 +27,7 @@ export function makeSplit({ list, pane, detail, onWideChange }) {
   function show() {
     const node = wide() && current ? detail(current) : null;
     pane.hidden = !node;
-    pane.replaceChildren(...(node ? [node] : []));
+    pane.replaceChildren(...(node ? [asList(node)] : []));
     mark();
   }
 

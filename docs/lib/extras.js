@@ -1,6 +1,9 @@
 // Filters, badges and actions every dashboard shares: new since last visit, hidden roles,
 // pay below the visa minimum, hide and share.
 import { visaPay, visaPayNote } from './salary.js';
+import { asList } from './split.js';
+
+const ISSUES = 'https://github.com/jaygoneelz/jobs-dashboard/issues/new';
 
 function el(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);
@@ -40,6 +43,7 @@ export function makeExtras(ctx, { route = () => null, salary = () => '', id, onC
       ctx.fresh.ready ? check('fresh', 'New since your last visit', ctx.fresh.count) : null,
       visa ? check('visa', 'Hide roles paying below the visa minimum') : null,
       hidden || st.hidden ? check('hidden', 'Show roles you hid', hidden) : null,
+      ctx.feed ? el('a', { class: 'feed', href: `feeds/${ctx.feed}.xml`, title: 'Add this link to a feed reader to get new roles as they appear' }, 'Follow new roles (RSS)') : null,
     ].filter(Boolean));
   }
 
@@ -70,7 +74,9 @@ export function makeExtras(ctx, { route = () => null, salary = () => '', id, onC
     const hidden = ctx.isHidden(job.id);
     const share = el('button', { type: 'button', class: 'btn ghost small share', onclick: (e) => ctx.share(job, e.currentTarget) }, 'Share');
     const hide = el('button', { type: 'button', class: 'btn ghost small hide', 'aria-pressed': String(hidden), onclick: () => ctx.setTrack(job, { hidden: !hidden }) }, hidden ? 'Unhide' : 'Hide');
-    return [hide, share];
+    const q = new URLSearchParams({ template: 'listing.yml', title: `Listing: ${job.title || 'role'} at ${job.employer || 'employer'}`, listing: job.url || '', dashboard: ctx.label || '' });
+    const report = el('a', { class: 'btn ghost small report', href: `${ISSUES}?${q}`, target: '_blank', rel: 'noopener', 'aria-label': `Report a problem with ${job.title || 'this listing'}` }, 'Report');
+    return [hide, share, report];
   }
 
   return { mount, update, pass, badges, note, actions, state: st };
@@ -86,7 +92,7 @@ export function makeShared(ctx, box, { find, render, pick }) {
     const close = el('button', { type: 'button', class: 'btn ghost small', onclick: () => { closed = true; box.hidden = true; ctx.closeShared(); } }, 'Close');
     box.replaceChildren(el('div', { class: 'shared-head' }, el('h2', {}, j ? 'Role shared with you' : 'That shared role is no longer listed'), close));
     if (j) {
-      box.append(render(j));
+      box.append(asList(render(j)));
       if (!done) pick(id);
     }
     box.hidden = false;

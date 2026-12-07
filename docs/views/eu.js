@@ -22,6 +22,7 @@ function renderThresholds(root, thresholds) {
 export default makeJobBoard({
   id: 'eu',
   label: 'Countries EU',
+  emptyHint: 'games, tech and media roles',
   where: 'in Germany, Ireland, Finland, the Netherlands and Gibraltar',
   orgFile: 'employers.json',
   extraFile: 'thresholds.json',

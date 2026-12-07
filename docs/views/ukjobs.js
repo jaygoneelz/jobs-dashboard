@@ -60,7 +60,7 @@ const TEMPLATE = `
     <div class="split"><ul id="uk-jobs" class="jobs"></ul><aside class="detail" id="detail" tabindex="-1" aria-label="Role details" hidden></aside></div>
     <button class="btn wide" id="uk-more" type="button" hidden>Show more</button>
   </section>
-  <p class="muted small">Openings come from employers' own job boards and the Reed job board, refreshed daily. Matching uses the same skills taxonomy as the Transferable dashboard, so treat it as a guide. Every Apply button opens the original advert.</p>
+  <p class="muted small">Openings come from employers' own job boards, the Reed job board, NHS Jobs and UK university job feeds, refreshed daily. Matching uses the same skills taxonomy as the Transferable dashboard, so treat it as a guide. Every Apply button opens the original advert.</p>
 </div>`;
 
 let root = null, ctx = null, S = null;
@@ -141,7 +141,7 @@ function card(j, full = false) {
       full ? placesList(j, safeUrl) : null,
       full ? matchBox(S.scores[j.family], (c) => S.cl[c]?.name) : null),
     el('div', { class: 'job-actions' },
-      url ? el('a', { class: 'btn primary', href: url, target: '_blank', rel: 'noopener', 'aria-label': `Apply for ${j.title} at ${j.employer} on ${j.site}` }, `Apply on ${j.site} ↗`) : null,
+      url ? el('a', { class: 'btn primary', href: url, target: '_blank', rel: 'noopener', 'aria-label': `Apply on ${j.site}: ${j.title} at ${j.employer} (opens the original advert)` }, `Apply on ${j.site} ↗`) : null,
       el('button', { class: 'btn save', type: 'button', onclick: () => ctx.toggle(n, 'saved') }, t?.saved ? 'Saved ✓' : 'Save'),
       el('button', { class: 'btn applied', type: 'button', onclick: () => ctx.toggle(n, 'applied') }, t?.applied ? `Applied ${fmtDate(t.applied)}` : 'Mark applied'),
       ...xf.actions(n)));
