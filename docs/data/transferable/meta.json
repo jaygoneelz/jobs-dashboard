@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-06T22:55+00:00",
- "roles": 1615,
- "sponsor_roles": 466,
+ "updated": "2026-12-07T02:17+00:00",
+ "roles": 1739,
+ "sponsor_roles": 551,
  "boards": {
   "total": 357,
   "ok": 357,
@@ -11,8 +11,21 @@
   {
    "name": "Reed",
    "status": "ok",
-   "roles": 3059,
+   "roles": 3053,
    "calls": 68
+  },
+  {
+   "name": "NHS Jobs",
+   "status": "ok",
+   "roles": 219,
+   "calls": 133
+  },
+  {
+   "name": "Universities",
+   "status": "ok",
+   "roles": 21,
+   "feeds": 26,
+   "failed": []
   }
  ],
  "register": {
