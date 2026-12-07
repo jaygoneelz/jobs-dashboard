@@ -22,7 +22,7 @@
 "Country": "Finland",
 "ATS": "Teamtailor",
 "Board": "https://paradox-interactive.teamtailor.com",
-"Roles": 5,
+"Roles": 6,
 "Status": "ok",
 "Register": ""
 },
@@ -67,7 +67,7 @@
 "Country": "Germany",
 "ATS": "Personio",
 "Board": "https://aesir.jobs.personio.de",
-"Roles": 11,
+"Roles": 9,
 "Status": "ok",
 "Register": ""
 },
@@ -238,7 +238,7 @@
 "Country": "Germany",
 "ATS": "Lever",
 "Board": "https://jobs.lever.co/finn",
-"Roles": 31,
+"Roles": 30,
 "Status": "ok",
 "Register": ""
 },
@@ -337,7 +337,7 @@
 "Country": "Germany",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/n26",
-"Roles": 18,
+"Roles": 19,
 "Status": "ok",
 "Register": ""
 },
@@ -346,7 +346,7 @@
 "Country": "Germany",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/navvis",
-"Roles": 18,
+"Roles": 20,
 "Status": "ok",
 "Register": ""
 },
@@ -400,7 +400,7 @@
 "Country": "Germany",
 "ATS": "SmartRecruiters",
 "Board": "https://jobs.smartrecruiters.com/ScalableGmbH",
-"Roles": 94,
+"Roles": 95,
 "Status": "ok",
 "Register": ""
 },
@@ -562,7 +562,7 @@
 "Country": "Ireland",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/wayflyer",
-"Roles": 6,
+"Roles": 7,
 "Status": "ok",
 "Register": "3 Irish permits in 2026"
 },
@@ -643,7 +643,7 @@
 "Country": "Netherlands",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/grafanalabs",
-"Roles": 70,
+"Roles": 65,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -661,7 +661,7 @@
 "Country": "Netherlands",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/housinganywhere",
-"Roles": 7,
+"Roles": 5,
 "Status": "ok",
 "Register": "Not on IND register"
 },
@@ -715,7 +715,7 @@
 "Country": "Netherlands",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/openup",
-"Roles": 12,
+"Roles": 10,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -733,8 +733,8 @@
 "Country": "Netherlands",
 "ATS": "Lever",
 "Board": "https://jobs.lever.co/protolabs",
-"Roles": 8,
-"Status": "ok",
+"Roles": 0,
+"Status": "error: The read operation timed out",
 "Register": "IND recognised sponsor"
 },
 {
@@ -823,7 +823,7 @@
 "Country": "Netherlands",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/vio",
-"Roles": 11,
+"Roles": 12,
 "Status": "ok",
 "Register": "Not on IND register"
 },
@@ -877,7 +877,7 @@
 "Country": "Netherlands",
 "ATS": "Recruitee",
 "Board": "https://rtl.recruitee.com",
-"Roles": 4,
+"Roles": 5,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },

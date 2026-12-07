@@ -368,8 +368,8 @@
 "In scope": "Yes",
 "ATS": "Workday (Everfox)",
 "Careers URL": "https://www.everfox.com/about/careers/",
-"Notes": "Scraped",
-"UK jobs": 13
+"Notes": "Last run failed (error: HTTP Error 429: Too Many Requests); showing last known roles",
+"UK jobs": 0
 },
 {
 "Sponsor": "Goaco Group Ltd",
@@ -824,8 +824,8 @@
 "In scope": "Yes",
 "ATS": "Teamtailor",
 "Careers URL": "https://careers.sanogenetics.com/",
-"Notes": "Scraped",
-"UK jobs": 1
+"Notes": "No longer on the Scale-up register. Scraped",
+"UK jobs": 2
 },
 {
 "Sponsor": "Sharegain Ltd",
