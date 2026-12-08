@@ -1,0 +1,807 @@
+{
+ "_note": "Fit judged by reading each role against the sample CV: 2 good fit, 1 plausible stretch, 0 not a fit. Judged blind to which method surfaced the role.",
+ "cv_game_developer": [
+  {
+   "id": "Greenhouse:5013759101",
+   "grade": 1,
+   "title": "Lead Game Designer",
+   "employer": "Tripledot Studios Limited"
+  },
+  {
+   "id": "Workable:26DF4756B0",
+   "grade": 1,
+   "title": "Senior Technical Artist - Vehicle Team",
+   "employer": "Lighthouse Games Limited"
+  },
+  {
+   "id": "scaleup:Revolut:aa3cc201-5808-4d7e-ba8e-e82e443d90d3",
+   "grade": 0,
+   "title": "Internship Programme 2027: Strategy & Operations Manager",
+   "employer": "Revolut Ltd"
+  },
+  {
+   "id": "Recruitee:2836007",
+   "grade": 1,
+   "title": "Senior Technical Artist",
+   "employer": "Railsimulator.com t/a Dovetail Games"
+  },
+  {
+   "id": "Greenhouse:6222338004",
+   "grade": 0,
+   "title": "Commercial Solutions Engineer | UK | Remote",
+   "employer": "Grafana Labs Ltd"
+  },
+  {
+   "id": "Greenhouse:6270309004",
+   "grade": 0,
+   "title": "Senior Engine Programmer, Verse Framework",
+   "employer": "Epic Games UK Ltd"
+  },
+  {
+   "id": "Lever:5508e499-7686-4e1a-90a3-e2a907b806a6",
+   "grade": 2,
+   "title": "Game Designer",
+   "employer": "Kwalee Ltd"
+  },
+  {
+   "id": "eu:Lever:c586648f-02cc-4c7e-b189-d68b71d5fa4a",
+   "grade": 1,
+   "title": "RPG Designer",
+   "employer": "Larian Studios"
+  },
+  {
+   "id": "Workable:9715F9A25F",
+   "grade": 0,
+   "title": "Principal Technical Artist - Vehicle Team",
+   "employer": "Lighthouse Games Limited"
+  },
+  {
+   "id": "eu:Greenhouse:6277385004",
+   "grade": 0,
+   "title": "Sales Engineer | EMEIA",
+   "employer": "JAMF Software Atlantic, B.V."
+  },
+  {
+   "id": "Workable:336E965FE5",
+   "grade": 0,
+   "title": "Narrative Designer",
+   "employer": "Rebellion Group Ltd"
+  },
+  {
+   "id": "Teamtailor:632c62f5-cd6c-47df-8e56-d29e6672a072",
+   "grade": 0,
+   "title": "iOS Vulnerability Researcher",
+   "employer": "Interrupt Labs Ltd"
+  },
+  {
+   "id": "Greenhouse:5449846008",
+   "grade": 0,
+   "title": "Lead UX Designer - Star Trek Fleet Command",
+   "employer": "Scopely UK Limited"
+  },
+  {
+   "id": "Lever:304a351a-a78b-4d9b-90a0-d449b95177a6",
+   "grade": 1,
+   "title": "Senior Programmer",
+   "employer": "Frontier Developments plc"
+  },
+  {
+   "id": "eu:Greenhouse:8442323",
+   "grade": 0,
+   "title": "Senior Product Manager",
+   "employer": "Payrails"
+  },
+  {
+   "id": "Greenhouse:5309508007",
+   "grade": 0,
+   "title": "Flight Test Engineer UAE, Omen",
+   "employer": "Anduril Industries UK Limited"
+  },
+  {
+   "id": "Greenhouse:5379017008",
+   "grade": 1,
+   "title": "Lead Systems Designer - Star Trek Fleet Command",
+   "employer": "Scopely UK Limited"
+  },
+  {
+   "id": "Greenhouse:4711902006",
+   "grade": 0,
+   "title": "Digital Video Producer (Casual Worker)",
+   "employer": "Newsweek"
+  },
+  {
+   "id": "Ashby:a06bcd33-b7f2-4556-ab31-0dc40c86d247",
+   "grade": 0,
+   "title": "System Test Engineer",
+   "employer": "Salience Labs Ltd"
+  },
+  {
+   "id": "Workable:449E2573F0",
+   "grade": 1,
+   "title": "Level Designer",
+   "employer": "Rebellion Group Ltd"
+  },
+  {
+   "id": "eu:Teamtailor:a1366c64-c679-471e-b313-be40e4fd334f",
+   "grade": 2,
+   "title": "Game Designer (PvE) (m/f/d)",
+   "employer": "Sandbox Interactive (Stillfront Group)"
+  },
+  {
+   "id": "Teamtailor:cfbc7c2f-69bc-4ef2-bbd7-cd3f12fd8ff0",
+   "grade": 1,
+   "title": "Senior Software Engineer",
+   "employer": "Push Gaming"
+  },
+  {
+   "id": "Greenhouse:5310650007",
+   "grade": 0,
+   "title": "Senior Flight Test Engineer",
+   "employer": "Anduril Industries UK Limited"
+  },
+  {
+   "id": "eu:Teamtailor:c20c7046-b60a-48bc-9699-5a39022075c6",
+   "grade": 2,
+   "title": "Software Developer (m/f/d)",
+   "employer": "Sandbox Interactive (Stillfront Group)"
+  },
+  {
+   "id": "Teamtailor:a0b959ac-3e2c-4b95-909b-83f531ae3c21",
+   "grade": 0,
+   "title": "Experienced Vulnerability Researcher",
+   "employer": "Interrupt Labs Ltd"
+  },
+  {
+   "id": "scaleup:Greenhouse:4536689101",
+   "grade": 0,
+   "title": "Commercial Pre-Sales Engineer",
+   "employer": "Techary Limited"
+  },
+  {
+   "id": "Ashby:8cb44f35-c0d2-4f68-85b7-ca412ba3efde",
+   "grade": 0,
+   "title": "Flight Test Engineer",
+   "employer": "Cambridge Aerospace Limited"
+  },
+  {
+   "id": "eu:Lever:72d04588-5bdd-4be8-ad28-a5c0d3adecb6",
+   "grade": 2,
+   "title": "Game Economy Designer (f/m/d)",
+   "employer": "Kolibri Games"
+  },
+  {
+   "id": "Greenhouse:6248481004",
+   "grade": 0,
+   "title": "Senior Language Programmer",
+   "employer": "Epic Games UK Ltd"
+  },
+  {
+   "id": "Greenhouse:8179645",
+   "grade": 0,
+   "title": "Senior Software Development Engineer in Test (SDET)",
+   "employer": "Adaptive Financial Consulting Ltd"
+  },
+  {
+   "id": "Greenhouse:6230937004",
+   "grade": 0,
+   "title": "Senior Software Engineer - Databases SRE | UK | Remote",
+   "employer": "Grafana Labs Ltd"
+  },
+  {
+   "id": "Ashby:80a5ac9e-c799-44b3-ae81-5e94f621c35c",
+   "grade": 0,
+   "title": "Growth Marketing Associate",
+   "employer": "Geordie AI Ltd"
+  },
+  {
+   "id": "Lever:efc83fcf-d205-4c81-bdf0-ac99dd7f4653",
+   "grade": 0,
+   "title": "Principal Engine Programmer",
+   "employer": "Frontier Developments plc"
+  },
+  {
+   "id": "Greenhouse:5307926007",
+   "grade": 0,
+   "title": "Flight Test Engineer",
+   "employer": "Anduril Industries UK Limited"
+  },
+  {
+   "id": "eu:Greenhouse:6275325004",
+   "grade": 0,
+   "title": "Sales Engineer | EMEIA",
+   "employer": "JAMF Software Atlantic, B.V."
+  },
+  {
+   "id": "NHS Jobs:5761522",
+   "grade": 0,
+   "title": "IT Manager - Service Desk",
+   "employer": "SECamb"
+  },
+  {
+   "id": "eu:Personio:aesir-2795704",
+   "grade": 0,
+   "title": "Funding Assistant (f/m/d) Junior",
+   "employer": "Aesir Interactive"
+  },
+  {
+   "id": "Workable:211E332232",
+   "grade": 0,
+   "title": "Senior Level Designer",
+   "employer": "Rebellion Group Ltd"
+  },
+  {
+   "id": "Greenhouse:6101637004",
+   "grade": 0,
+   "title": "Staff Software Engineer - Databases SRE | UK | Remote",
+   "employer": "Grafana Labs Ltd"
+  },
+  {
+   "id": "eu:Personio:aesir-145370",
+   "grade": 2,
+   "title": "Technical Artist (f/m/d)",
+   "employer": "Aesir Interactive"
+  },
+  {
+   "id": "SmartRecruiters:744000160926359",
+   "grade": 0,
+   "title": "Case Closure Team Administrator",
+   "employer": "FRP Advisory Group PLC"
+  },
+  {
+   "id": "eu:Teamtailor:c9b47221-f47a-4f74-bb7b-9cf070cbb496",
+   "grade": 1,
+   "title": "3D Artist",
+   "employer": "Paradox Interactive"
+  }
+ ],
+ "cv_journalist": [
+  {
+   "id": "SmartRecruiters:744000163901569",
+   "grade": 2,
+   "title": "Political Correspondent",
+   "employer": "Reach plc"
+  },
+  {
+   "id": "Greenhouse:8514495002",
+   "grade": 1,
+   "title": "Associate, TMT Strategic Communications",
+   "employer": "Brunswick Group"
+  },
+  {
+   "id": "Greenhouse:8378060",
+   "grade": 1,
+   "title": "Lead Video Editor & Motion Graphics Designer - 6-Months freelance",
+   "employer": "Associated Newspapers Ltd"
+  },
+  {
+   "id": "Greenhouse:4711236006",
+   "grade": 2,
+   "title": "Digital Content Editor (Casual)",
+   "employer": "Newsweek"
+  },
+  {
+   "id": "Greenhouse:4466434009",
+   "grade": 1,
+   "title": "Social Media Manager, Women’s Lifestyle",
+   "employer": "Hearst UK"
+  },
+  {
+   "id": "SmartRecruiters:744000164328326",
+   "grade": 2,
+   "title": "Reporter",
+   "employer": "Reach plc"
+  },
+  {
+   "id": "Greenhouse:8312441",
+   "grade": 1,
+   "title": "Junior Videographer/Editor",
+   "employer": "Associated Newspapers Ltd"
+  },
+  {
+   "id": "Greenhouse:8176753",
+   "grade": 1,
+   "title": "Social Video Producer",
+   "employer": "Associated Newspapers Ltd"
+  },
+  {
+   "id": "Greenhouse:4373180007",
+   "grade": 1,
+   "title": "Senior Account Executive | Healthcare Communications | London",
+   "employer": "Hanover Communications"
+  },
+  {
+   "id": "Workable:45148B2878",
+   "grade": 1,
+   "title": "Content Producer",
+   "employer": "Lighthouse Games Limited"
+  },
+  {
+   "id": "eu:Recruitee:2771110",
+   "grade": 0,
+   "title": "Kanaal & Audience Manager",
+   "employer": "DPG Media"
+  },
+  {
+   "id": "eu:Ashby:47384669-f3f4-49fe-90a1-e9350e0ce492",
+   "grade": 0,
+   "title": "Non-linear Analyses Mechanical Engineer",
+   "employer": "The Exploration Company"
+  },
+  {
+   "id": "University:jobs.aston.ac.uk/2099-26",
+   "grade": 2,
+   "title": "Communications Officer",
+   "employer": "Aston University"
+  },
+  {
+   "id": "Greenhouse:4716407006",
+   "grade": 2,
+   "title": "Business Reporter (Casual)",
+   "employer": "Newsweek"
+  },
+  {
+   "id": "SmartRecruiters:744000165980879",
+   "grade": 2,
+   "title": "Reporter",
+   "employer": "Reach plc"
+  },
+  {
+   "id": "NHS Jobs:5750971",
+   "grade": 0,
+   "title": "Clinical Systems Product Specialist Trainer",
+   "employer": "Northamptonshire Healthcare Foundation Trust"
+  },
+  {
+   "id": "Teamtailor:db6cddaf-2ce8-4a46-924a-859e0f8e94ae",
+   "grade": 0,
+   "title": "Campaign Director - Corporate Communications",
+   "employer": "Lewis Communications Limited"
+  },
+  {
+   "id": "NHS Jobs:5764200",
+   "grade": 1,
+   "title": "Drug & Alcohol Marketing and Communications Officer",
+   "employer": "Inclusion"
+  },
+  {
+   "id": "Greenhouse:8113903",
+   "grade": 1,
+   "title": "Audience and Community Manager",
+   "employer": "Associated Newspapers Ltd"
+  },
+  {
+   "id": "Greenhouse:8042904003",
+   "grade": 0,
+   "title": "Director, Financial Communications - Sports",
+   "employer": "Teneo Strategy Limited"
+  },
+  {
+   "id": "eu:SmartRecruiters:744000157139999",
+   "grade": 0,
+   "title": "Bingo Performance Manager",
+   "employer": "Playtech"
+  },
+  {
+   "id": "Workable:211E332232",
+   "grade": 0,
+   "title": "Senior Level Designer",
+   "employer": "Rebellion Group Ltd"
+  },
+  {
+   "id": "NHS Jobs:5761719",
+   "grade": 1,
+   "title": "Marketing and Communications Officer",
+   "employer": "Greater Manchester Mental Health NHS Foundation Trust"
+  },
+  {
+   "id": "scaleup:Greenhouse:5048393101",
+   "grade": 0,
+   "title": "Associate V&V Engineer – Product Engineering",
+   "employer": "Refeyn Limited"
+  },
+  {
+   "id": "Greenhouse:4711877006",
+   "grade": 2,
+   "title": "Life and Trends Reporter (Casual)",
+   "employer": "Newsweek"
+  },
+  {
+   "id": "Greenhouse:8370848",
+   "grade": 0,
+   "title": "Physics and/or Environment Features Editor",
+   "employer": "Associated Newspapers Ltd"
+  },
+  {
+   "id": "Greenhouse:5437076008",
+   "grade": 1,
+   "title": "Copywriter (FTC) - Monopoly GO!",
+   "employer": "Scopely UK Limited"
+  },
+  {
+   "id": "Greenhouse:8273726",
+   "grade": 1,
+   "title": "Videographer/Editor - Site Video Team (Freelance)",
+   "employer": "Associated Newspapers Ltd"
+  },
+  {
+   "id": "Workable:78EBC62B52",
+   "grade": 1,
+   "title": "News Picture Editor",
+   "employer": "Telegraph Media Group Limited"
+  },
+  {
+   "id": "Greenhouse:4504716009",
+   "grade": 1,
+   "title": "Deputy Chief Sub Editor, Homes & Luxury",
+   "employer": "Hearst UK"
+  },
+  {
+   "id": "Greenhouse:4412968007",
+   "grade": 0,
+   "title": "Account Director/Senior Account Director | Healthcare Communications | London",
+   "employer": "Hanover Communications"
+  },
+  {
+   "id": "Greenhouse:4711902006",
+   "grade": 1,
+   "title": "Digital Video Producer (Casual Worker)",
+   "employer": "Newsweek"
+  },
+  {
+   "id": "NHS Jobs:5749018",
+   "grade": 2,
+   "title": "Communications Officer - Modality Partnership",
+   "employer": "Modality Partnership"
+  },
+  {
+   "id": "eu:Greenhouse:5459985002",
+   "grade": 0,
+   "title": "Senior PR Berater - Healthcare Rx/Pharma (m/w/div)",
+   "employer": "Weber Shandwick"
+  },
+  {
+   "id": "Workable:C3B37EDFE2",
+   "grade": 2,
+   "title": "Video Podcast Producer",
+   "employer": "Telegraph Media Group Limited"
+  },
+  {
+   "id": "Greenhouse:4711247006",
+   "grade": 2,
+   "title": "US News Reporter (Casual)",
+   "employer": "Newsweek"
+  },
+  {
+   "id": "Greenhouse:4480880009",
+   "grade": 1,
+   "title": "Audience Manager",
+   "employer": "Hearst UK"
+  },
+  {
+   "id": "Workable:510668DF1F",
+   "grade": 1,
+   "title": "PR Manager",
+   "employer": "Rebellion Group Ltd"
+  },
+  {
+   "id": "eu:SmartRecruiters:744000140462709",
+   "grade": 0,
+   "title": "Senior Kotlin / Java Software Engineer - Client Technology (m/f/x)",
+   "employer": "Scalable Capital"
+  },
+  {
+   "id": "Greenhouse:4716420006",
+   "grade": 2,
+   "title": "Personal Finance Reporter",
+   "employer": "Newsweek"
+  },
+  {
+   "id": "scaleup:Revolut:af18e150-d121-4a10-9eba-4e42f0f45608",
+   "grade": 0,
+   "title": "Global Head of Social",
+   "employer": "Revolut Ltd"
+  },
+  {
+   "id": "SmartRecruiters:744000164082499",
+   "grade": 1,
+   "title": "Political Editor",
+   "employer": "Reach plc"
+  }
+ ],
+ "cv_hospitality_supervisor": [
+  {
+   "id": "Greenhouse:4998933101",
+   "grade": 0,
+   "title": "Channel Account Manager",
+   "employer": "Cato Networks (UK) Limited"
+  },
+  {
+   "id": "Greenhouse:8323809002",
+   "grade": 1,
+   "title": "Customer Success Manager",
+   "employer": "Bottomline Technologies Limited"
+  },
+  {
+   "id": "Ashby:a06bcd33-b7f2-4556-ab31-0dc40c86d247",
+   "grade": 0,
+   "title": "System Test Engineer",
+   "employer": "Salience Labs Ltd"
+  },
+  {
+   "id": "Lever:aff8c4f3-d405-4a7f-aa30-9663736cc885",
+   "grade": 0,
+   "title": "Key Account Executive - Automotive",
+   "employer": "Alternative Loans Experience Technologies UK Limited, trading as Infinit"
+  },
+  {
+   "id": "Greenhouse:8064022",
+   "grade": 0,
+   "title": "Senior Data Analyst - Customer Insight & Performance",
+   "employer": "Associated Newspapers Ltd"
+  },
+  {
+   "id": "NHS Jobs:5774518",
+   "grade": 2,
+   "title": "Catering Supervisor",
+   "employer": "Northern Care Alliance NHS Foundation Trust"
+  },
+  {
+   "id": "NHS Jobs:5769447",
+   "grade": 2,
+   "title": "Catering Retail Supervisor Retail Services",
+   "employer": "East Lancashire Hospitals NHS Trust"
+  },
+  {
+   "id": "Ashby:e1578ea0-111a-4056-98b8-d748a1ca3c5d",
+   "grade": 1,
+   "title": "Team Administrator",
+   "employer": "Cambridge Aerospace Limited"
+  },
+  {
+   "id": "NHS Jobs:5770847",
+   "grade": 1,
+   "title": "Customer Service Advisor",
+   "employer": "InHealth Group"
+  },
+  {
+   "id": "NHS Jobs:5770703",
+   "grade": 2,
+   "title": "Front of House Supervisor Band 3",
+   "employer": "United Lincolnshire Hospitals NHS Trust"
+  },
+  {
+   "id": "Ashby:349188f0-bdf4-433c-a7a4-b5a9fdb6ed69",
+   "grade": 1,
+   "title": "Customer Success Manager",
+   "employer": "Hyperexponential Ltd"
+  },
+  {
+   "id": "scaleup:Greenhouse:4746141101",
+   "grade": 0,
+   "title": "Enterprise Account Manager",
+   "employer": "Techary Limited"
+  },
+  {
+   "id": "Teamtailor:e9914959-d019-470c-a051-7e98e4b50ef4",
+   "grade": 0,
+   "title": "Senior Account Manager (Policy and Public Affairs), Health",
+   "employer": "MHP Group"
+  },
+  {
+   "id": "scaleup:Teamtailor:06258f58-b34a-4b42-a288-2d14aecbfbbd",
+   "grade": 0,
+   "title": "Partnership Channel Manager",
+   "employer": "Sano Genetics Limited"
+  },
+  {
+   "id": "Greenhouse:8938971002",
+   "grade": 1,
+   "title": "Customer Success Manager",
+   "employer": "Bottomline Technologies Limited"
+  },
+  {
+   "id": "Greenhouse:4988930101",
+   "grade": 0,
+   "title": "Commercial Account Executive UKI",
+   "employer": "Cato Networks (UK) Limited"
+  },
+  {
+   "id": "eu:Greenhouse:8223141003",
+   "grade": 0,
+   "title": "Senior Product Designer - Post Booking Experience",
+   "employer": "Housing Anywhere"
+  },
+  {
+   "id": "NHS Jobs:5773528",
+   "grade": 1,
+   "title": "Administrator",
+   "employer": "Cambridgeshire and Peterborough NHS Foundation Trust"
+  },
+  {
+   "id": "Lever:1bcc9248-a4c8-43c5-b911-f5943e8b1c99",
+   "grade": 0,
+   "title": "Account Manager",
+   "employer": "Right Formula Ltd"
+  },
+  {
+   "id": "SmartRecruiters:744000158504679",
+   "grade": 0,
+   "title": "Client Manager - Client Implementation - Senior Analyst (12 month FTC)",
+   "employer": "Crown Agents Bank Ltd"
+  },
+  {
+   "id": "scaleup:Workday:JR500847",
+   "grade": 0,
+   "title": "Senior Account Manager – UK National Security",
+   "employer": "Garrison Technology Ltd"
+  },
+  {
+   "id": "Greenhouse:8358853",
+   "grade": 0,
+   "title": "National & Regional Account Manager",
+   "employer": "Associated Newspapers Ltd"
+  },
+  {
+   "id": "scaleup:Pinpoint:615159",
+   "grade": 0,
+   "title": "Head of DEI - UK",
+   "employer": "Vivacity Labs Limited"
+  },
+  {
+   "id": "Greenhouse:8810726002",
+   "grade": 0,
+   "title": "Technical Support Engineer",
+   "employer": "Bottomline Technologies Limited"
+  },
+  {
+   "id": "eu:Lever:e79dcd50-2487-4b40-a169-b80dc81ee2e8",
+   "grade": 0,
+   "title": "Senior Data Analyst - Operations (m/f/x)",
+   "employer": "FINN"
+  },
+  {
+   "id": "Lever:58df6738-4cf8-460b-bcd3-1a49ed894064",
+   "grade": 1,
+   "title": "Senior Account Manager, Hospitality",
+   "employer": "Right Formula Ltd"
+  },
+  {
+   "id": "NHS Jobs:5772331",
+   "grade": 1,
+   "title": "Administrator",
+   "employer": "InHealth Group"
+  },
+  {
+   "id": "scaleup:Ashby:f515d9e7-3152-4ae7-b996-48b630114453",
+   "grade": 0,
+   "title": "Senior Account Executive, Strategic Pod",
+   "employer": "Hyperexponential Ltd"
+  },
+  {
+   "id": "NHS Jobs:5775542",
+   "grade": 0,
+   "title": "IT Service Desk Team Leader",
+   "employer": "Milton Keynes University Hospital NHS Foundation Trust"
+  },
+  {
+   "id": "scaleup:Revolut:5de08d56-1c1a-4ff5-ae1e-66130866b0b5",
+   "grade": 0,
+   "title": "Private Banking Desk Head",
+   "employer": "Revolut Ltd"
+  },
+  {
+   "id": "Greenhouse:8216987003",
+   "grade": 0,
+   "title": "Account Executive",
+   "employer": "Wheely Technologies Ltd"
+  },
+  {
+   "id": "NHS Jobs:5698893",
+   "grade": 1,
+   "title": "Customer Support Coordinator",
+   "employer": "Prometheus Safe and Secure"
+  },
+  {
+   "id": "Recruitee:2859360",
+   "grade": 0,
+   "title": "Account Executive - Scale",
+   "employer": "Sign In App Ltd"
+  },
+  {
+   "id": "scaleup:Revolut:b3c752f2-05af-4237-a66a-b13bc8d6019a",
+   "grade": 0,
+   "title": "Quality Control Analyst (Private Banking)",
+   "employer": "Revolut Ltd"
+  },
+  {
+   "id": "scaleup:Revolut:a21f9f58-7a68-485a-a4d3-43d7084e436a",
+   "grade": 1,
+   "title": "Head of Operations (Lounges)",
+   "employer": "Revolut Ltd"
+  },
+  {
+   "id": "scaleup:Workday:JR500850",
+   "grade": 0,
+   "title": "Account Manager - UK MOD",
+   "employer": "Garrison Technology Ltd"
+  },
+  {
+   "id": "Greenhouse:8919418002",
+   "grade": 0,
+   "title": "Senior Product Manager",
+   "employer": "Bottomline Technologies Limited"
+  },
+  {
+   "id": "Greenhouse:8378069",
+   "grade": 0,
+   "title": "Production Coordinator (Commercial & Logistics) - 6-Months freelance",
+   "employer": "Associated Newspapers Ltd"
+  },
+  {
+   "id": "Greenhouse:8217809003",
+   "grade": 0,
+   "title": "Associate Product Manager",
+   "employer": "Wheely Technologies Ltd"
+  },
+  {
+   "id": "Greenhouse:8331987",
+   "grade": 0,
+   "title": "Account Executive, UK",
+   "employer": "Cockroach Labs UK Limited"
+  },
+  {
+   "id": "scaleup:Ashby:349188f0-bdf4-433c-a7a4-b5a9fdb6ed69",
+   "grade": 1,
+   "title": "Customer Success Manager",
+   "employer": "Hyperexponential Ltd"
+  },
+  {
+   "id": "Greenhouse:8228250003",
+   "grade": 1,
+   "title": "Sponsorship Account Manager at Insurtech Insights",
+   "employer": "Insurtech Insights Limited"
+  },
+  {
+   "id": "scaleup:Workday:JR500858",
+   "grade": 0,
+   "title": "Senior Global Solutions Account Executive",
+   "employer": "Garrison Technology Ltd"
+  },
+  {
+   "id": "eu:Greenhouse:5833135004",
+   "grade": 0,
+   "title": "Principal Lighting Artist",
+   "employer": "HouseMarque"
+  },
+  {
+   "id": "Greenhouse:8331471",
+   "grade": 1,
+   "title": "Marketing & Events Manager",
+   "employer": "Associated Newspapers Ltd"
+  },
+  {
+   "id": "Pinpoint:545011",
+   "grade": 0,
+   "title": "Senior Business Analyst",
+   "employer": "Made Tech Ltd"
+  },
+  {
+   "id": "NHS Jobs:5773753",
+   "grade": 0,
+   "title": "Band 4 Renal Data System Administrator & Data Analyst",
+   "employer": "Royal Free London NHS Foundation Trust"
+  },
+  {
+   "id": "NHS Jobs:5757667",
+   "grade": 1,
+   "title": "Administrator",
+   "employer": "Priory Healthcare"
+  },
+  {
+   "id": "Greenhouse:8331507",
+   "grade": 0,
+   "title": "National & Regional Account Manager",
+   "employer": "Associated Newspapers Ltd"
+  }
+ ]
+}

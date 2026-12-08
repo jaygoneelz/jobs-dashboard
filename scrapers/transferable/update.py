@@ -210,7 +210,11 @@ def salary_from_text(text):
     return '', None
 
 
-def row(src, jid, title, employer, loc, url, posted, sal=('', None), board=''):
+def public(r):
+    return {k: v for k, v in r.items() if not k.startswith('_')}
+
+
+def row(src, jid, title, employer, loc, url, posted, sal=('', None), board='', text=''):
     title = re.sub(r'\s+', ' ', html.unescape(title or '')).strip()
     city = uk_city(loc)
     fid = family_of(title)
@@ -218,14 +222,15 @@ def row(src, jid, title, employer, loc, url, posted, sal=('', None), board=''):
         return None
     return {'id': f'{SITE[src]}:{jid}', 'title': title, 'employer': (employer or '').strip(), 'family': fid,
             'seniority': seniority(title), 'city': city, 'salary': sal[0], 'salary_min': sal[1], 'posted': posted,
-            'url': url, 'site': SITE[src], 'board': board}
+            'url': url, 'site': SITE[src], 'board': board, '_text': strip(text)[:1500]}
 
 
 # ---------- employer boards (public ATS endpoints) ----------
 def b_gh(slug, emp):
     for j in fetch(f'https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true').get('jobs', []):
         yield row('gh', j['id'], j['title'], emp, (j.get('location') or {}).get('name', ''), j.get('absolute_url'),
-                  iso(j.get('first_published') or j.get('updated_at')), salary_from_text(strip(j.get('content'))), 'Greenhouse')
+                  iso(j.get('first_published') or j.get('updated_at')), salary_from_text(strip(j.get('content'))), 'Greenhouse',
+                  j.get('content'))
 
 
 def b_lever(slug, emp, host='api.lever.co', key='lever'):
@@ -234,7 +239,9 @@ def b_lever(slug, emp, host='api.lever.co', key='lever'):
         sr = j.get('salaryRange') or {}
         sal = salary_text(sr.get('min'), sr.get('max'), 'hour' if 'hour' in (sr.get('interval') or '') else 'year') \
             if (sr.get('currency') or '').upper() == 'GBP' else ('', None)
-        yield row(key, j['id'], j.get('text'), emp, loc, j.get('hostedUrl'), iso(j.get('createdAt')), sal, 'Lever')
+        lists = ' '.join(f"{x.get('text', '')}: {x.get('content', '')}" for x in j.get('lists') or [])
+        yield row(key, j['id'], j.get('text'), emp, loc, j.get('hostedUrl'), iso(j.get('createdAt')), sal, 'Lever',
+                  f"{j.get('descriptionPlain') or ''} {lists}")
 
 
 def b_levereu(slug, emp):
@@ -249,7 +256,7 @@ def b_ashby(slug, emp):
         comp = (j.get('compensation') or {}).get('compensationTierSummary') or ''
         sal = salary_from_text('salary ' + comp) if '£' in comp else ('', None)
         yield row('ashby', j['id'], j['title'], emp, f"{j.get('location', '')} ({country})" if country else j.get('location', ''),
-                  j.get('jobUrl'), iso(j.get('publishedAt')), sal, 'Ashby')
+                  j.get('jobUrl'), iso(j.get('publishedAt')), sal, 'Ashby', j.get('descriptionPlain') or j.get('descriptionHtml'))
 
 
 def b_sr(slug, emp):
@@ -269,7 +276,8 @@ def b_sr(slug, emp):
 def b_workable(slug, emp):
     for j in fetch(f'https://apply.workable.com/api/v1/widget/accounts/{slug}').get('jobs', []):
         yield row('workable', j.get('shortcode'), j['title'], emp, f"{j.get('city', '')} ({j.get('country', '')})",
-                  j.get('url') or j.get('application_url'), iso(j.get('published_on') or j.get('created_at')), board='Workable')
+                  j.get('url') or j.get('application_url'), iso(j.get('published_on') or j.get('created_at')), board='Workable',
+                  text=j.get('description') or '')
 
 
 def b_tt(ref, emp):
@@ -279,7 +287,7 @@ def b_tt(ref, emp):
         locs = re.findall(r'<tt:city>(.*?)</tt:city>.*?<tt:country>(.*?)</tt:country>', it, re.S)
         link = g('link')
         yield row('tt', g('guid') or link, g('title'), emp, '; '.join(f'{c} ({k})' for c, k in locs) or 'United Kingdom',
-                  link, iso(g('pubDate')), board='Teamtailor')
+                  link, iso(g('pubDate')), board='Teamtailor', text=g('description'))
 
 
 def b_rec(slug, emp):
@@ -288,7 +296,7 @@ def b_rec(slug, emp):
         sal = salary_text(s.get('min'), s.get('max'), 'hour' if 'hour' in (s.get('period') or '') else 'year') \
             if s.get('currency') == 'GBP' else ('', None)
         yield row('rec', j['id'], j['title'], emp, f"{j.get('city', '')} ({j.get('country_code', '')})",
-                  j.get('careers_url'), iso(j.get('published_at')), sal, 'Recruitee')
+                  j.get('careers_url'), iso(j.get('published_at')), sal, 'Recruitee', (j.get('description') or '') + ' ' + (j.get('requirements') or ''))
 
 
 def b_pin(slug, emp):
@@ -296,7 +304,8 @@ def b_pin(slug, emp):
         sal = salary_text(j.get('compensation_minimum'), j.get('compensation_maximum'),
                           'hour' if 'hour' in (j.get('compensation_frequency') or '') else 'year') \
             if j.get('compensation_currency') == 'GBP' else ('', None)
-        yield row('pin', j['id'], j['title'], emp, (j.get('location') or {}).get('name', ''), j.get('url'), '', sal, 'Pinpoint')
+        yield row('pin', j['id'], j['title'], emp, (j.get('location') or {}).get('name', ''), j.get('url'), '', sal, 'Pinpoint',
+                  j.get('description') or '')
 
 
 def b_workday(ref, emp):
@@ -363,7 +372,7 @@ def run_reed(auth):
         for j in fetch(f'https://www.reed.co.uk/api/1.0/search?{qs}', headers=auth).get('results', []):
             sal = salary_text(j.get('minimumSalary'), j.get('maximumSalary'))
             r = row('reed', j.get('jobId'), j.get('jobTitle'), j.get('employerName'), (j.get('locationName') or '') + ' (UK)',
-                    j.get('jobUrl') or f"https://www.reed.co.uk/jobs/{j.get('jobId')}", iso(j.get('date')), sal, 'Reed')
+                    j.get('jobUrl') or f"https://www.reed.co.uk/jobs/{j.get('jobId')}", iso(j.get('date')), sal, 'Reed', j.get('jobDescription') or '')
             if r:
                 r['expires'] = iso(j.get('expirationDate'))
                 jobs.append(r)
@@ -463,7 +472,8 @@ def run_nhs(pages=2):
             for v in root.iter('vacancyDetails'):
                 t = lambda k: (v.findtext(k) or '').strip()
                 loc = next((x.text for x in v.iter('location') if x.text), '')
-                r = row('nhs', t('id'), t('title'), t('employer'), loc + ' (UK)', t('url'), iso(t('postDate')), salary_from_text(f"salary {t('salary')}"), 'NHS Jobs')
+                r = row('nhs', t('id'), t('title'), t('employer'), loc + ' (UK)', t('url'), iso(t('postDate')), salary_from_text(f"salary {t('salary')}"), 'NHS Jobs',
+                        t('description'))
                 if r:
                     r['expires'] = iso(t('closeDate'))
                     jobs.append(r)
@@ -483,7 +493,7 @@ def uni_feed(u):
         if re.search(r'internal (only|applicants|candidates)', title, re.I):
             continue
         desc = re.sub(r'<[^>]+>', ' ', html.unescape(item.findtext('description') or ''))
-        r = row('uni', f'{host}/{ref}', title, u['name'], u['city'] + ' (UK)', link, iso(item.findtext('pubDate')), salary_from_text(desc), 'University')
+        r = row('uni', f'{host}/{ref}', title, u['name'], u['city'] + ' (UK)', link, iso(item.findtext('pubDate')), salary_from_text(desc), 'University', desc)
         if r:
             yield r
 
@@ -586,7 +596,7 @@ def main():
             final.append(j)
     final.sort(key=lambda j: (j['posted'] or j['first_seen']), reverse=True)
 
-    (DATA / 'jobs.json').write_text(json.dumps(final, ensure_ascii=False, separators=(',', ':')))
+    (DATA / 'jobs.json').write_text(json.dumps([public(j) for j in final], ensure_ascii=False, separators=(',', ':')))
     meta = dict(updated=NOW.isoformat(timespec='minutes'), roles=len(final),
                 sponsor_roles=sum(bool(j['sponsor']) for j in final),
                 boards=dict(total=len(BOARDS), ok=sum(s['status'] == 'ok' for s in board_status),
