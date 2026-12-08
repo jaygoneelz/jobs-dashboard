@@ -10,6 +10,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scrub import scrub
+from requirements import requirements
+import fingerprints
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(os.environ.get('JD_DATA_DIR') or ROOT / 'docs' / 'data' / 'transferable')
@@ -220,9 +222,14 @@ def row(src, jid, title, employer, loc, url, posted, sal=('', None), board='', t
     fid = family_of(title)
     if not (city and fid and url and url.startswith('http')) or NOT_ROLE.search(title) or US_STATE.search(title):
         return None
-    return {'id': f'{SITE[src]}:{jid}', 'title': title, 'employer': (employer or '').strip(), 'family': fid,
+    body = strip(text)
+    req = {k: v for k, v in requirements(body).items() if v}
+    r = {'id': f'{SITE[src]}:{jid}', 'title': title, 'employer': (employer or '').strip(), 'family': fid,
             'seniority': seniority(title), 'city': city, 'salary': sal[0], 'salary_min': sal[1], 'posted': posted,
-            'url': url, 'site': SITE[src], 'board': board, '_text': strip(text)[:1500]}
+            'url': url, 'site': SITE[src], 'board': board, '_text': body[:1500]}
+    if req:
+        r['req'] = req
+    return r
 
 
 # ---------- employer boards (public ATS endpoints) ----------
@@ -597,11 +604,18 @@ def main():
     final.sort(key=lambda j: (j['posted'] or j['first_seen']), reverse=True)
 
     (DATA / 'jobs.json').write_text(json.dumps([public(j) for j in final], ensure_ascii=False, separators=(',', ':')))
+    try:
+        n = fingerprints.update(DATA, [(j['id'], fingerprints.job_text(j['title'], j['family'], j.get('_text', ''))) for j in final])
+        fp_status = 'ok'
+        log(f'Fingerprinted {n} new roles')
+    except Exception as e:
+        fp_status = f'failed: {type(e).__name__}'
+        log(f'Fingerprints {fp_status}')
     meta = dict(updated=NOW.isoformat(timespec='minutes'), roles=len(final),
                 sponsor_roles=sum(bool(j['sponsor']) for j in final),
                 boards=dict(total=len(BOARDS), ok=sum(s['status'] == 'ok' for s in board_status),
                             failed=sorted({s['employer'] for s in board_status if s['status'] != 'ok'})),
-                portals=portals, register=register_meta, taxonomy_version=TAX['meta']['version'])
+                portals=portals, register=register_meta, taxonomy_version=TAX['meta']['version'], fingerprints=fp_status)
     (DATA / 'meta.json').write_text(json.dumps(meta, indent=1))
     log(f'Wrote {len(final)} roles ({meta["sponsor_roles"]} at licensed sponsors)')
 

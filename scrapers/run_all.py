@@ -4,6 +4,8 @@ import json, os, subprocess, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+import fingerprints
+
 ROOT = Path(__file__).resolve().parent.parent
 VIEWS = ['scaleup', 'transferable', 'eu']
 TIMEOUT = 40 * 60
@@ -36,6 +38,19 @@ def main(views=VIEWS, root=ROOT):
     return out
 
 
+def fingerprint_views(root=ROOT, views=('scaleup', 'eu')):
+    """The UK sweep fingerprints its own roles while it still has the full advert; these two use the snippet."""
+    errors = {}
+    for v in views:
+        d = root / 'docs' / 'data' / v
+        try:
+            jobs = json.loads((d / 'jobs.json').read_text())
+            fingerprints.update(d, [(j['Job ID'], fingerprints.job_text(j['Title'], j.get('Family', ''), j.get('JD Snippet') or '')) for j in jobs])
+        except Exception as e:
+            errors[v] = f'failed: {type(e).__name__}'
+    return errors
+
+
 NAMES = {'scaleup': 'Scale-up', 'transferable': 'Transferable and UK jobs', 'eu': 'Europe'}
 TOO_MANY = 0.25
 
@@ -60,6 +75,11 @@ def problems(status, root=ROOT):
             out.append(f"{p.get('name')} listings weren't fetched: {p.get('status')}")
     if t and not (t.get('register') or {}).get('url'):
         out.append("The Home Office sponsor register couldn't be downloaded; sponsor flags kept yesterday's values")
+    fp = dict(status.get('fingerprint_errors') or {})
+    if str(t.get('fingerprints', 'ok')) != 'ok':
+        fp['transferable'] = t['fingerprints']
+    for v, err in fp.items():
+        out.append(f"{NAMES.get(v, v)}: CV match fingerprints {err}; matching falls back to skills for new roles")
     counts = {
         'transferable': ((t.get('boards') or {}).get('total', 0), len((t.get('boards') or {}).get('failed', []))),
         'eu': (lambda m: (m.get('boards_ok', 0) + len(m.get('boards_failed', [])), len(m.get('boards_failed', []))))(_meta(root, 'eu')),
@@ -73,6 +93,7 @@ def problems(status, root=ROOT):
 
 if __name__ == '__main__':
     status = main()
+    status['fingerprint_errors'] = fingerprint_views()
     try:
         import feeds
         feeds.write_all(ROOT)

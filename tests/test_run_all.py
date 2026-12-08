@@ -79,3 +79,23 @@ def test_no_problems_on_a_normal_day(tmp_path):
     write_meta(tmp_path, 'scaleup', {'sources_ok': 24, 'sources_failed': ['Revolut Ltd']})
     status = {'views': {v: {'ok': True} for v in run_all.VIEWS}}
     assert run_all.problems(status, tmp_path) == []
+
+
+def test_fingerprints_scaleup_and_eu_from_published_fields(tmp_path, monkeypatch):
+    calls = {}
+    monkeypatch.setattr(run_all.fingerprints, 'update', lambda d, items, e=None: calls.setdefault(Path(d).name, items) and 0)
+    for v in ('scaleup', 'eu'):
+        d = tmp_path / 'docs' / 'data' / v
+        d.mkdir(parents=True)
+        (d / 'jobs.json').write_text(json.dumps([{'Job ID': 'x1', 'Title': 'Game Designer', 'Family': 'Games', 'JD Snippet': 'Unity'}]))
+    errors = run_all.fingerprint_views(tmp_path)
+    assert errors == {}
+    assert calls['eu'] == [('x1', 'Game Designer. Game Designer. Games. Unity')]
+
+
+def test_problems_mentions_failed_fingerprints(tmp_path):
+    write_meta(tmp_path, 'transferable', {'boards': {'total': 10, 'ok': 10, 'failed': []}, 'portals': [], 'register': {'url': 'u'}, 'fingerprints': 'failed: OSError'})
+    status = {'views': {v: {'ok': True} for v in run_all.VIEWS}, 'fingerprint_errors': {'eu': 'failed: ValueError'}}
+    p = run_all.problems(status, tmp_path)
+    assert any('Transferable' in x and 'match' in x.lower() for x in p)
+    assert any('Europe' in x and 'match' in x.lower() for x in p)
