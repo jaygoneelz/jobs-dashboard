@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-12-07T17:52+00:00",
- "roles": 322,
- "out_of_scope_skipped": 350,
- "new_today": 6,
+ "updated_at": "2026-12-08T17:34+00:00",
+ "roles": 321,
+ "out_of_scope_skipped": 349,
+ "new_today": 13,
  "closed_since_last_run": 14,
- "boards_ok": 89,
+ "boards_ok": 90,
  "boards_failed": [
   "Chimera Entertainment",
   "Envision Entertainment",
@@ -13,7 +13,6 @@
   "InnoGames",
   "Meister Cody GmbH",
   "Mondu",
-  "Protolabs",
   "Quin",
   "SAE Institute",
   "Xentral ERP Software B.V.",
@@ -26,9 +25,9 @@
  "dete_register": "https://enterprise.gov.ie/en/publications/publication-files/employment-permits-issued-to-companies-2026.xlsx",
  "register_errors": {},
  "by_country": {
-  "Germany": 216,
-  "Netherlands": 57,
-  "Ireland": 20,
+  "Germany": 211,
+  "Netherlands": 63,
+  "Ireland": 18,
   "Finland": 12,
   "Gibraltar": 17
  }
