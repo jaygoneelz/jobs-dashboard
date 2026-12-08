@@ -46,7 +46,7 @@ if __name__ == '__main__':
               '  '.join(f"{cv.split('_')[1][:5]}: {r['good']}/{r['fit']} ({r['ndcg']})" for cv, r in rows.items()))
 
 
-def combined(S, jobs, cv_years, w_family=0.15, w_gap=0.06):
+def combined(S, jobs, cv_years, w_family=0.1, w_gap=0.06):
     """Meaning similarity, nudged by family fit and docked per missing year of required experience."""
     import sys
     sys.path.insert(0, str(HERE.parents[1] / 'scrapers'))

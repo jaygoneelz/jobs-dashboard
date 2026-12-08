@@ -26,3 +26,18 @@ def test_sponsorship_and_right_to_work():
     assert requirements('We can offer sponsorship under the Skilled Worker route.')['no_sponsor'] is False
     assert requirements('We can offer sponsorship under the Skilled Worker route.')['sponsor_offered'] is True
     assert requirements('')['no_sponsor'] is False
+
+
+def test_more_ways_adverts_say_no_sponsorship():
+    for t in ['This role does not offer visa sponsorship.', 'We are unable to sponsor visas for this position.',
+              'Applicants must already have the right to work in the UK without sponsorship.',
+              'This position is not eligible for visa sponsorship.', 'We will not sponsor work visas.',
+              'Unfortunately we are not able to offer sponsorship.']:
+        assert requirements(t)['no_sponsor'], t
+
+
+def test_adverts_that_offer_sponsorship_are_not_flagged():
+    for t in ['We can sponsor visas for the right candidate.', 'Visa sponsorship is available for this role.',
+              'We do not discriminate; sponsorship is available.']:
+        r = requirements(t)
+        assert not r['no_sponsor'] and r['sponsor_offered'], t
