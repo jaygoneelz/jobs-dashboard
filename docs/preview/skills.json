@@ -1,0 +1,857 @@
+{
+ "families": {
+  "Game Development": [
+   "game developer",
+   "game designer",
+   "game programmer",
+   "gameplay",
+   "level designer",
+   "technical artist",
+   "tech artist",
+   "tools programmer",
+   "unity developer",
+   "unreal developer",
+   "game"
+  ],
+  "Software Engineering": [
+   "software engineer",
+   "software developer",
+   "developer",
+   "programmer",
+   "backend",
+   "back-end",
+   "frontend",
+   "front-end",
+   "full stack",
+   "full-stack",
+   "mobile engineer",
+   "android",
+   "ios",
+   "engineer, platform",
+   "platform engineer",
+   "member of technical staff",
+   "application developer",
+   "integration engineer",
+   "implementation engineer",
+   "product engineer",
+   "delivery engineer",
+   "solutions engineer",
+   "pre-sales engineer",
+   "support engineer",
+   "engineering manager",
+   "director of engineering",
+   "staff engineer",
+   "tech lead",
+   "gtm engineer",
+   "engineer"
+  ],
+  "Data & AI": [
+   "data scientist",
+   "data engineer",
+   "data analyst",
+   "machine learning",
+   "ml engineer",
+   "ai engineer",
+   "applied ai",
+   "analytics",
+   "statistician",
+   "statistical programmer",
+   "biostatistician",
+   "r shiny",
+   "clinical data",
+   "data manager",
+   "data ingestion"
+  ],
+  "Design & UX": [
+   "product designer",
+   "ux",
+   "ui designer",
+   "graphic designer",
+   "visual designer",
+   "designer",
+   "creative",
+   "content designer"
+  ],
+  "Product": [
+   "product manager",
+   "product owner",
+   "product analyst",
+   "product lead"
+  ],
+  "QA & Testing": [
+   "qa",
+   "quality assurance",
+   "test engineer",
+   "tester",
+   "sdet",
+   "test automation",
+   "v&v"
+  ],
+  "DevOps & Infrastructure": [
+   "devops",
+   "site reliability",
+   "sre",
+   "infrastructure",
+   "cloud engineer",
+   "systems engineer",
+   "network engineer",
+   "it support",
+   "field service engineer"
+  ],
+  "Security": [
+   "security engineer",
+   "information security",
+   "appsec",
+   "cyber",
+   "security analyst"
+  ],
+  "Hardware & Science": [
+   "electronics",
+   "hardware",
+   "mechanical",
+   "battery",
+   "scientist",
+   "laboratory",
+   "research engineer",
+   "biology",
+   "chemist",
+   "optical"
+  ],
+  "Sales & Partnerships": [
+   "sales",
+   "account executive",
+   "business development",
+   "partnerships",
+   "account manager",
+   "customer success",
+   "account director",
+   "channel manager",
+   "client services",
+   "revenue",
+   "value consultant",
+   "commercial",
+   "institutional",
+   "private banking",
+   "banking support"
+  ],
+  "Marketing & Content": [
+   "marketing",
+   "brand",
+   "social media",
+   "content",
+   "communications",
+   "seo",
+   "growth",
+   "social"
+  ],
+  "Media & Communications": [
+   "journalist",
+   "journalism",
+   "reporter",
+   "editor",
+   "sub-editor",
+   "sub editor",
+   "newsroom",
+   "news",
+   "press officer",
+   "public relations",
+   "pr",
+   "media relations",
+   "communications officer",
+   "communications manager",
+   "comms",
+   "copywriter",
+   "content writer",
+   "broadcast",
+   "broadcasting",
+   "presenter",
+   "video producer",
+   "podcast",
+   "public affairs",
+   "fact-checker",
+   "fact checker",
+   "fact-checking",
+   "audience",
+   "press",
+   "television",
+   "radio",
+   "pr account executive",
+   "pr account manager",
+   "pr account director",
+   "pr executive",
+   "pr manager",
+   "pr director",
+   "public relations account executive",
+   "communications account executive",
+   "communications account manager",
+   "healthcare communications",
+   "strategic communications",
+   "corporate communications",
+   "news correspondent",
+   "foreign correspondent",
+   "political correspondent",
+   "podcast producer",
+   "news producer",
+   "tv producer",
+   "radio producer",
+   "redacteur",
+   "eindredacteur",
+   "verslaggever",
+   "redactie",
+   "communicatieadviseur",
+   "woordvoerder",
+   "redakteur",
+   "redakteurin",
+   "redaktion",
+   "volontär",
+   "volontariat",
+   "pressesprecher",
+   "pressereferent",
+   "pr-berater",
+   "pr-beraterin",
+   "kommunikationsmanager",
+   "toimittaja",
+   "viestintä"
+  ],
+  "Finance & Credit": [
+   "finance",
+   "accountant",
+   "credit",
+   "underwriter",
+   "trader",
+   "treasury",
+   "financial",
+   "fp&a",
+   "analyst, finance",
+   "accounts assistant",
+   "accounts"
+  ],
+  "Legal, Risk & Compliance": [
+   "counsel",
+   "legal",
+   "compliance",
+   "risk",
+   "regulatory",
+   "fincrime",
+   "aml",
+   "data protection",
+   "audit"
+  ],
+  "Operations & Projects": [
+   "operations",
+   "project manager",
+   "programme manager",
+   "delivery lead",
+   "service delivery",
+   "strategy",
+   "process",
+   "outsourcing",
+   "general manager",
+   "gm,",
+   "supply planning",
+   "production operative",
+   "case officer",
+   "contractor management",
+   "transformation",
+   "quality control"
+  ],
+  "People & Support": [
+   "people",
+   "hr",
+   "recruiter",
+   "talent",
+   "customer support",
+   "customer service",
+   "office",
+   "administrator",
+   "dei",
+   "health, safety"
+  ],
+  "Transport & Field": [
+   "driver",
+   "mechanic",
+   "technician",
+   "warehouse",
+   "coach",
+   "bus",
+   "depot"
+  ]
+ },
+ "skills": {
+  "C#": [
+   "c#",
+   "csharp"
+  ],
+  "C++": [
+   "c++",
+   "cpp"
+  ],
+  "C": [
+   "c programming"
+  ],
+  "Python": [
+   "python"
+  ],
+  "Java": [
+   "java"
+  ],
+  "Kotlin": [
+   "kotlin"
+  ],
+  "Swift": [
+   "swift"
+  ],
+  "JavaScript": [
+   "javascript",
+   "js"
+  ],
+  "TypeScript": [
+   "typescript"
+  ],
+  "Go": [
+   "golang",
+   "go lang"
+  ],
+  "Rust": [
+   "rust"
+  ],
+  "Ruby": [
+   "ruby",
+   "rails"
+  ],
+  "PHP": [
+   "php"
+  ],
+  "Scala": [
+   "scala"
+  ],
+  "R": [
+   "r programming",
+   "rstudio",
+   "tidyverse",
+   "r shiny",
+   "shiny"
+  ],
+  "SAS": [
+   "sas"
+  ],
+  "SQL": [
+   "sql",
+   "postgres",
+   "postgresql",
+   "mysql",
+   "sql server",
+   "t-sql"
+  ],
+  "NoSQL": [
+   "mongodb",
+   "dynamodb",
+   "redis",
+   "cassandra",
+   "nosql"
+  ],
+  "HTML/CSS": [
+   "html",
+   "css",
+   "html5",
+   "css3"
+  ],
+  "React": [
+   "react",
+   "react.js",
+   "reactjs"
+  ],
+  "React Native": [
+   "react native"
+  ],
+  "Vue": [
+   "vue",
+   "vue.js"
+  ],
+  "Angular": [
+   "angular"
+  ],
+  "Node.js": [
+   "node.js",
+   "nodejs"
+  ],
+  "Django": [
+   "django"
+  ],
+  "Flask": [
+   "flask"
+  ],
+  "FastAPI": [
+   "fastapi"
+  ],
+  "Spring": [
+   "spring boot",
+   "spring framework"
+  ],
+  ".NET": [
+   ".net",
+   "dotnet",
+   "asp.net"
+  ],
+  "Flutter": [
+   "flutter",
+   "dart"
+  ],
+  "Android": [
+   "android"
+  ],
+  "iOS": [
+   "ios",
+   "swiftui",
+   "uikit"
+  ],
+  "Unity": [
+   "unity",
+   "unity3d"
+  ],
+  "Unreal Engine": [
+   "unreal",
+   "unreal engine",
+   "ue4",
+   "ue5",
+   "blueprints"
+  ],
+  "Godot": [
+   "godot"
+  ],
+  "Game design": [
+   "game design",
+   "level design",
+   "game mechanics",
+   "gameplay"
+  ],
+  "Shaders": [
+   "shader",
+   "shaders",
+   "hlsl",
+   "glsl",
+   "shader graph"
+  ],
+  "Rendering": [
+   "rendering",
+   "renderer",
+   "graphics programming",
+   "real-time graphics"
+  ],
+  "OpenGL/Vulkan/DirectX": [
+   "opengl",
+   "vulkan",
+   "directx",
+   "webgl",
+   "metal api"
+  ],
+  "3D modelling": [
+   "3d modelling",
+   "3d modeling",
+   "blender",
+   "maya",
+   "3ds max",
+   "zbrush",
+   "substance"
+  ],
+  "Technical art": [
+   "technical art",
+   "tech art",
+   "technical artist"
+  ],
+  "VR/AR/XR": [
+   "virtual reality",
+   "augmented reality",
+   "mixed reality",
+   "xr",
+   "vr",
+   "ar/vr",
+   "openxr",
+   "oculus",
+   "meta quest"
+  ],
+  "Three.js": [
+   "three.js",
+   "threejs"
+  ],
+  "Computer vision": [
+   "computer vision",
+   "opencv",
+   "image processing"
+  ],
+  "Figma": [
+   "figma"
+  ],
+  "UX research": [
+   "user research",
+   "usability testing",
+   "ux research"
+  ],
+  "UI design": [
+   "ui design",
+   "interface design",
+   "design system",
+   "prototyping"
+  ],
+  "Adobe Creative Suite": [
+   "photoshop",
+   "illustrator",
+   "after effects",
+   "indesign",
+   "premiere"
+  ],
+  "Motion design": [
+   "motion design",
+   "animation",
+   "motion graphics"
+  ],
+  "Machine learning": [
+   "machine learning",
+   "ml",
+   "deep learning",
+   "neural network"
+  ],
+  "LLMs/GenAI": [
+   "llm",
+   "llms",
+   "large language model",
+   "generative ai",
+   "genai",
+   "prompt engineering",
+   "rag"
+  ],
+  "PyTorch/TensorFlow": [
+   "pytorch",
+   "tensorflow",
+   "keras",
+   "scikit-learn",
+   "sklearn"
+  ],
+  "Data analysis": [
+   "data analysis",
+   "pandas",
+   "numpy",
+   "statistics",
+   "statistical"
+  ],
+  "Data visualisation": [
+   "tableau",
+   "power bi",
+   "looker",
+   "data visualisation",
+   "data visualization"
+  ],
+  "Data engineering": [
+   "etl",
+   "data pipeline",
+   "airflow",
+   "dbt",
+   "spark",
+   "kafka",
+   "snowflake",
+   "bigquery",
+   "databricks"
+  ],
+  "AWS": [
+   "aws",
+   "amazon web services",
+   "lambda",
+   "ec2",
+   "s3"
+  ],
+  "GCP": [
+   "gcp",
+   "google cloud"
+  ],
+  "Azure": [
+   "azure"
+  ],
+  "Docker": [
+   "docker",
+   "containers"
+  ],
+  "Kubernetes": [
+   "kubernetes",
+   "k8s"
+  ],
+  "Terraform": [
+   "terraform",
+   "infrastructure as code"
+  ],
+  "CI/CD": [
+   "ci/cd",
+   "continuous integration",
+   "github actions",
+   "jenkins",
+   "gitlab ci"
+  ],
+  "Git": [
+   "git",
+   "github",
+   "version control",
+   "perforce"
+  ],
+  "Linux": [
+   "linux",
+   "unix",
+   "bash",
+   "shell scripting"
+  ],
+  "Networking": [
+   "networking",
+   "tcp/ip",
+   "cisco",
+   "fibre network"
+  ],
+  "APIs": [
+   "api",
+   "apis",
+   "rest api",
+   "restful",
+   "graphql",
+   "microservices"
+  ],
+  "Testing/QA": [
+   "unit testing",
+   "test automation",
+   "selenium",
+   "cypress",
+   "playwright",
+   "qa",
+   "testing"
+  ],
+  "Agile": [
+   "agile",
+   "scrum",
+   "kanban",
+   "jira",
+   "sprint"
+  ],
+  "Product management": [
+   "product management",
+   "roadmap",
+   "product discovery",
+   "stakeholder management"
+  ],
+  "Project management": [
+   "project management",
+   "prince2",
+   "pmp",
+   "programme management"
+  ],
+  "Security": [
+   "cybersecurity",
+   "information security",
+   "appsec",
+   "penetration testing",
+   "owasp",
+   "iso 27001"
+  ],
+  "Embedded/Electronics": [
+   "embedded",
+   "firmware",
+   "pcb",
+   "electronics",
+   "microcontroller",
+   "fpga"
+  ],
+  "CAD": [
+   "cad",
+   "solidworks",
+   "autocad"
+  ],
+  "Excel/Modelling": [
+   "excel",
+   "financial modelling",
+   "financial modeling",
+   "vba"
+  ],
+  "Accounting": [
+   "accounting",
+   "ifrs",
+   "acca",
+   "aca",
+   "cima",
+   "bookkeeping",
+   "reconciliation"
+  ],
+  "Credit/Lending": [
+   "credit risk",
+   "underwriting",
+   "lending",
+   "credit"
+  ],
+  "Trading/Markets": [
+   "trading",
+   "fx",
+   "derivatives",
+   "capital markets",
+   "equities"
+  ],
+  "Compliance/AML": [
+   "compliance",
+   "aml",
+   "kyc",
+   "anti-money laundering",
+   "sanctions",
+   "fincrime",
+   "financial crime"
+  ],
+  "Regulatory/Legal": [
+   "regulatory",
+   "fca",
+   "legal",
+   "contract law",
+   "gdpr",
+   "data protection"
+  ],
+  "Sales": [
+   "sales",
+   "b2b",
+   "pipeline",
+   "crm",
+   "salesforce",
+   "hubspot",
+   "quota",
+   "lead generation"
+  ],
+  "Marketing": [
+   "marketing",
+   "seo",
+   "ppc",
+   "campaigns",
+   "social media",
+   "content marketing",
+   "brand"
+  ],
+  "Customer service": [
+   "customer service",
+   "customer support",
+   "customer success",
+   "front of house",
+   "hospitality"
+  ],
+  "Operations": [
+   "operations",
+   "process improvement",
+   "lean",
+   "six sigma",
+   "logistics",
+   "supply chain"
+  ],
+  "Recruitment/HR": [
+   "recruitment",
+   "talent acquisition",
+   "hr",
+   "human resources",
+   "people operations"
+  ],
+  "Clinical/Pharma": [
+   "clinical trials",
+   "cdisc",
+   "sdtm",
+   "pharmaceutical",
+   "biostatistics"
+  ],
+  "Driving licence": [
+   "driving licence",
+   "pcv",
+   "psv",
+   "cpc"
+  ],
+  "Languages": [
+   "german",
+   "french",
+   "spanish",
+   "polish",
+   "greek",
+   "dutch",
+   "italian",
+   "portuguese",
+   "mandarin",
+   "arabic",
+   "hindi",
+   "tamil"
+  ],
+  "Journalism": [
+   "journalism",
+   "journalist",
+   "reporting",
+   "reporter",
+   "news writing",
+   "newsroom",
+   "nctj",
+   "correspondent"
+  ],
+  "Editing": [
+   "editing",
+   "sub-editing",
+   "sub editing",
+   "proofreading",
+   "copy editing",
+   "copyediting",
+   "editorial"
+  ],
+  "Public relations": [
+   "public relations",
+   "press release",
+   "press releases",
+   "media relations",
+   "press office",
+   "press officer",
+   "public affairs"
+  ],
+  "Broadcasting": [
+   "broadcast",
+   "broadcasting",
+   "broadcaster",
+   "television",
+   "radio",
+   "presenter",
+   "live broadcast"
+  ],
+  "Video production": [
+   "video production",
+   "video editing",
+   "premiere pro",
+   "final cut",
+   "filming",
+   "video producer"
+  ],
+  "Copywriting": [
+   "copywriting",
+   "copywriter",
+   "content writing",
+   "storytelling",
+   "feature writing"
+  ],
+  "Social media": [
+   "social media",
+   "instagram",
+   "tiktok",
+   "community management",
+   "audience growth"
+  ],
+  "Fact-checking": [
+   "fact-checking",
+   "fact checking",
+   "fact-check",
+   "fact checker",
+   "verification"
+  ],
+  "Podcasting": [
+   "podcast",
+   "podcasts",
+   "podcasting",
+   "audio editing"
+  ],
+  "Policy/Politics": [
+   "public policy",
+   "policy analysis",
+   "political communication",
+   "politics",
+   "political",
+   "public affairs"
+  ]
+ }
+}

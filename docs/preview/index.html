@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://jaygoneelz.github.io/jobs-dashboard/">
+  <link rel="modulepreload" href="app.js">
+  <link rel="modulepreload" href="lib/cv.js">
+  <link rel="modulepreload" href="lib/extras.js">
+  <link rel="modulepreload" href="lib/matchbox.js">
+  <link rel="modulepreload" href="lib/normalise.js">
+  <link rel="modulepreload" href="lib/places.js">
+  <link rel="modulepreload" href="lib/salary.js">
+  <link rel="modulepreload" href="lib/score.js">
+  <link rel="modulepreload" href="lib/seen.js">
+  <link rel="modulepreload" href="lib/split.js">
+  <link rel="modulepreload" href="lib/smart.js">
+  <link rel="modulepreload" href="lib/sponsors.js">
+  <link rel="modulepreload" href="lib/store.js">
+  <link rel="modulepreload" href="lib/tour.js">
+  <link rel="modulepreload" href="views/eu.js">
+  <link rel="modulepreload" href="views/jobboard.js">
+  <link rel="modulepreload" href="views/scaleup.js">
+  <link rel="modulepreload" href="views/transferable.js">
+  <link rel="modulepreload" href="views/ukjobs.js">
+  <link rel="alternate" type="application/rss+xml" title="New Scale-up sponsor roles" href="feeds/scaleup.xml">
+  <link rel="alternate" type="application/rss+xml" title="New UK roles" href="feeds/uk.xml">
+  <link rel="alternate" type="application/rss+xml" title="New roles in Europe and Gibraltar" href="feeds/europe.xml">
+  <title>Preview: Jobs Dashboard</title>
+  <meta name="description" content="Free job search for people moving to or within the UK and Europe: Scale-up visa sponsors, UK roles your skills transfer to, jobs in Germany, Ireland, Finland, the Netherlands and Gibraltar, and every UK job for people who don't need sponsorship. Refreshed daily, with an application tracker. Your CV never leaves your device.">
+  <meta property="og:title" content="Jobs Dashboard: visa-aware job search, refreshed daily">
+  <meta property="og:description" content="UK visa sponsor roles, transferable-skills matches and European jobs, ranked against your CV in your browser. Free, no account, nothing uploaded.">
+  <meta property="og:url" content="https://jaygoneelz.github.io/jobs-dashboard/">
+  <meta property="og:image" content="https://jaygoneelz.github.io/jobs-dashboard/icons/icon-512.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1418" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
+          <rect x="3" y="4" width="22" height="4" rx="2" fill="var(--r-scaleup)"/>
+          <rect x="3" y="10" width="16" height="4" rx="2" fill="var(--r-transferable)"/>
+          <rect x="3" y="16" width="19" height="4" rx="2" fill="var(--r-eu)"/>
+          <rect x="3" y="22" width="12" height="4" rx="2" fill="var(--r-ukjobs)"/>
+        </svg>
+        <div>
+          <h1>Jobs Dashboard</h1>
+          <p class="sub" id="jd-updated">Loading…</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn ghost small" id="jd-tour-btn">How it works</button>
+        <button class="btn ghost small" id="jd-mylist-btn" aria-pressed="false">★ My list <span class="count" id="jd-mylist-count"></span><span class="due-pill" id="jd-mylist-due" hidden></span></button>
+        <button class="icon-btn" id="jd-refresh" aria-label="Reload latest jobs" title="Reload latest jobs">⟳</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="switch" aria-label="Dashboards">
+    <div class="switch-inner">
+      <button data-view="scaleup"><span class="name">Scale-up</span><span class="desc">Scale-up visa sponsors</span><span class="n"></span><span class="when"></span></button>
+      <button data-view="transferable"><span class="name">Transferable</span><span class="desc">Where your skills fit</span><span class="n"></span><span class="when"></span></button>
+      <button data-view="eu"><span class="name">Europe</span><span class="desc">EU and Gibraltar</span><span class="n"></span><span class="when"></span></button>
+      <button data-view="ukjobs"><span class="name">UK jobs</span><span class="desc">No sponsorship needed</span><span class="n"></span><span class="when"></span></button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="cv-panel" id="jd-cv">
+      <div id="jd-cv-empty">
+        <h2>Match roles to your CV</h2>
+        <p class="hint">Upload once and every dashboard uses it. PDF, Word or text. It's read in your browser and never uploaded anywhere.</p>
+        <div class="cv-actions">
+          <label class="btn file-btn">Upload CV<input type="file" id="jd-cv-file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden></label>
+          <button class="btn ghost" id="jd-cv-paste-toggle" aria-expanded="false">Paste text instead</button>
+        </div>
+        <div class="samples" role="group" aria-labelledby="jd-samples-label">
+          <span class="hint" id="jd-samples-label">No CV to hand? Try a sample:</span>
+          <button class="chip" type="button" data-sample="cv_game_developer">Games developer</button>
+          <button class="chip" type="button" data-sample="cv_journalist">Journalist</button>
+          <button class="chip" type="button" data-sample="cv_hospitality_supervisor">Hospitality supervisor</button>
+        </div>
+        <div id="jd-cv-paste" hidden>
+          <textarea id="jd-cv-text" rows="6" placeholder="Paste your CV text here"></textarea>
+          <button class="btn" id="jd-cv-analyse">Match roles</button>
+        </div>
+      </div>
+      <div id="jd-cv-loaded" hidden>
+        <div class="cv-head">
+          <div>
+            <h2>Matching to <span id="jd-cv-name"></span></h2>
+            <p class="hint" id="jd-cv-summary"></p>
+          </div>
+          <button class="btn ghost small" id="jd-cv-clear">Remove CV</button>
+        </div>
+      </div>
+      <label class="smart-opt"><input type="checkbox" id="jd-smart"> Match by meaning, not just keywords <span class="hint">(downloads about 20 MB the first time)</span></label>
+      <p class="cv-status" id="jd-cv-status" role="status"></p>
+    </section>
+
+
+    <div id="jd-view" class="view"></div>
+
+    <section class="mylist" id="jd-mylist" hidden>
+      <div class="cv-head">
+        <div>
+          <h2>My list</h2>
+          <p class="hint">Track each role from saved to offer. Everything stays on this device; export a CSV to keep a copy.</p>
+        </div>
+        <button class="btn ghost small" id="jd-mylist-export">Export CSV</button>
+      </div>
+      <div class="stage-tabs" id="jd-stage-tabs" role="group" aria-label="Show stage"></div>
+      <ul class="list" id="jd-mylist-rows"></ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Free, with no account, no ads and no tracking. Your CV and your list stay on this device. Jobs come from employers' own careers sites, the official reed.co.uk API, NHS Jobs and UK university job feeds, and every Apply link opens the original advert. Each dashboard's About section lists its sources. Not affiliated with any government agency or employer, and not legal or immigration advice. <a class="feedback" href="https://github.com/jaygoneelz/jobs-dashboard/issues/new/choose" target="_blank" rel="noopener">Report a problem or suggest something</a>. <a href="https://github.com/jaygoneelz/jobs-dashboard" target="_blank" rel="noopener">Open source on GitHub</a>.</p>
+  </footer>
+
+  <script src="match.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+ "updated_at": "2026-12-07T17:52+00:00",
+ "roles": 322,
+ "out_of_scope_skipped": 350,
+ "new_today": 6,
+ "closed_since_last_run": 14,
+ "boards_ok": 89,
+ "boards_failed": [
+  "Chimera Entertainment",
+  "Envision Entertainment",
+  "Fung Payments B.V.",
+  "Hologate",
+  "InnoGames",
+  "Meister Cody GmbH",
+  "Mondu",
+  "Protolabs",
+  "Quin",
+  "SAE Institute",
+  "Xentral ERP Software B.V.",
+  "arculus",
+  "astragon Development (Team17)",
+  "btf (bildundtonfabrik)",
+  "tobspr Games"
+ ],
+ "ind_register": "https://ind.nl/en/public-register-recognised-sponsors/public-register-work",
+ "dete_register": "https://enterprise.gov.ie/en/publications/publication-files/employment-permits-issued-to-companies-2026.xlsx",
+ "register_errors": {},
+ "by_country": {
+  "Germany": 216,
+  "Netherlands": 57,
+  "Ireland": 20,
+  "Finland": 12,
+  "Gibraltar": 17
+ }
+}

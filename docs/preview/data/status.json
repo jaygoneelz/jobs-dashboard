@@ -1,0 +1,21 @@
+{
+ "updated_at": "2026-12-07T17:29+00:00",
+ "views": {
+  "scaleup": {
+   "ok": true,
+   "refreshed_at": "2026-12-07T17:37+00:00",
+   "error": ""
+  },
+  "transferable": {
+   "ok": true,
+   "refreshed_at": "2026-12-07T17:52+00:00",
+   "error": ""
+  },
+  "eu": {
+   "ok": true,
+   "refreshed_at": "2026-12-07T18:05+00:00",
+   "error": ""
+  }
+ },
+ "problems": []
+}

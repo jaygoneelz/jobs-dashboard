@@ -1,0 +1,3418 @@
+{
+ "meta": {
+  "version": "2026-12-03",
+  "sources": [
+   {
+    "name": "ESCO v1.2.1",
+    "by": "European Commission",
+    "url": "https://esco.ec.europa.eu",
+    "terms": "Commission Decision 2011/833/EU (free reuse with attribution)",
+    "credit": "This service uses the ESCO classification of the European Commission."
+   },
+   {
+    "name": "O*NET 30.3 Database",
+    "by": "U.S. Department of Labor, Employment and Training Administration (USDOL/ETA)",
+    "url": "https://www.onetcenter.org/database.html",
+    "terms": "CC BY 4.0",
+    "credit": "Includes information from the O*NET 30.3 Database by USDOL/ETA, used under CC BY 4.0. Adapted: occupation codes only. O*NET® is a trademark of USDOL/ETA."
+   },
+   {
+    "name": "ONS ASHE 2026 provisional, Table 14",
+    "by": "Office for National Statistics",
+    "published": "2026-10-22",
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "terms": "Open Government Licence v3.0"
+   },
+   {
+    "name": "ONS SOC 2020 Volume 2 coding index",
+    "by": "Office for National Statistics",
+    "url": "https://www.ons.gov.uk/methodology/classificationsandstandards/standardoccupationalclassificationsoc/soc2020/soc2020volume2codingrulesandconventions",
+    "terms": "Open Government Licence v3.0"
+   }
+  ]
+ },
+ "clusters": [
+  {
+   "id": "programming",
+   "name": "Programming",
+   "kind": "T",
+   "keywords": [
+    "python",
+    "java",
+    "javascript",
+    "typescript",
+    "c#",
+    "c++",
+    "golang",
+    "rust",
+    "kotlin",
+    "swift",
+    "lua",
+    "programming",
+    "coding",
+    "software development",
+    "object-oriented",
+    "oop",
+    "scripting"
+   ],
+   "esco_skills": [
+    "computer programming",
+    "use software libraries",
+    "use software design patterns",
+    "use scripting programming"
+   ]
+  },
+  {
+   "id": "web",
+   "name": "Web front end",
+   "kind": "T",
+   "keywords": [
+    "html",
+    "css",
+    "react",
+    "vue",
+    "angular",
+    "svelte",
+    "frontend",
+    "front-end",
+    "front end",
+    "web development",
+    "responsive design",
+    "next.js",
+    "tailwind",
+    "jquery",
+    "wordpress",
+    "webgl",
+    "three.js"
+   ],
+   "esco_skills": [
+    "web programming",
+    "use markup languages",
+    "style sheet languages",
+    "implement front-end website design"
+   ]
+  },
+  {
+   "id": "backend",
+   "name": "APIs and back end",
+   "kind": "T",
+   "keywords": [
+    "node.js",
+    "nodejs",
+    "express",
+    "django",
+    "flask",
+    "fastapi",
+    "rest api",
+    "restful",
+    "graphql",
+    "microservices",
+    "backend",
+    "back-end",
+    "spring boot",
+    ".net",
+    "asp.net",
+    "api integration",
+    "webhooks",
+    "firebase"
+   ],
+   "esco_skills": [
+    "design component interfaces",
+    "integrate system components"
+   ]
+  },
+  {
+   "id": "data-sql",
+   "name": "Databases and SQL",
+   "kind": "T",
+   "keywords": [
+    "sql",
+    "mysql",
+    "postgresql",
+    "postgres",
+    "sqlite",
+    "mongodb",
+    "database",
+    "databases",
+    "bigquery",
+    "nosql"
+   ],
+   "esco_skills": [
+    "query languages",
+    "manage data",
+    "data models"
+   ]
+  },
+  {
+   "id": "data-analysis",
+   "name": "Data analysis and KPIs",
+   "kind": "T",
+   "keywords": [
+    "excel",
+    "pivot tables",
+    "google sheets",
+    "data analysis",
+    "analytics",
+    "power bi",
+    "tableau",
+    "looker",
+    "dashboards",
+    "dashboard",
+    "kpi",
+    "kpis",
+    "metrics",
+    "a/b testing",
+    "statistics",
+    "pandas",
+    "rstudio",
+    "spreadsheets",
+    "spreadsheet",
+    "data modelling",
+    "drop rates",
+    "forecasting"
+   ],
+   "esco_skills": [
+    "perform data analysis",
+    "track key performance indicators",
+    "statistics",
+    "use specific data analysis software",
+    "interpret current data"
+   ]
+  },
+  {
+   "id": "testing-qa",
+   "name": "Testing and QA",
+   "kind": "T",
+   "keywords": [
+    "qa",
+    "quality assurance",
+    "testing",
+    "test cases",
+    "bug tracking",
+    "bug reports",
+    "regression testing",
+    "playtesting",
+    "playtest",
+    "playtests",
+    "test plans",
+    "selenium",
+    "cypress",
+    "playwright",
+    "unit tests",
+    "unit testing",
+    "automated testing",
+    "test automation",
+    "debugging",
+    "debug"
+   ],
+   "esco_skills": [
+    "execute software tests",
+    "report test findings",
+    "develop ICT test suite",
+    "debug software",
+    "levels of software testing"
+   ]
+  },
+  {
+   "id": "devtools",
+   "name": "Version control and delivery",
+   "kind": "T",
+   "keywords": [
+    "git",
+    "github",
+    "gitlab",
+    "perforce",
+    "plastic scm",
+    "version control",
+    "ci/cd",
+    "jenkins",
+    "docker",
+    "linux",
+    "command line",
+    "agile",
+    "scrum",
+    "kanban",
+    "jira"
+   ],
+   "esco_skills": [
+    "tools for software configuration management",
+    "integrated development environment software",
+    "systems development life-cycle"
+   ]
+  },
+  {
+   "id": "game-engines",
+   "name": "Game engines",
+   "kind": "T",
+   "keywords": [
+    "unity",
+    "unreal",
+    "unreal engine",
+    "godot",
+    "game engine",
+    "gameplay",
+    "game development",
+    "blueprints",
+    "game jam",
+    "gameplay programming"
+   ],
+   "esco_skills": [
+    "digital game creation systems",
+    "develop software prototype"
+   ]
+  },
+  {
+   "id": "game-design",
+   "name": "Game and systems design",
+   "kind": "D",
+   "keywords": [
+    "game design",
+    "level design",
+    "game designer",
+    "systems design",
+    "economy design",
+    "game economy",
+    "balancing",
+    "monetisation",
+    "monetization",
+    "live ops",
+    "liveops",
+    "player retention",
+    "game mechanics",
+    "narrative design",
+    "game design document",
+    "gdd",
+    "core loop"
+   ],
+   "esco_skills": [
+    "formulate game rules",
+    "create concept of digital game",
+    "specify digital game scenes",
+    "compose digital game story"
+   ]
+  },
+  {
+   "id": "3d-art",
+   "name": "3D art and tech art",
+   "kind": "T",
+   "keywords": [
+    "3d",
+    "blender",
+    "maya",
+    "3ds max",
+    "zbrush",
+    "substance painter",
+    "substance",
+    "texturing",
+    "uv mapping",
+    "3d modelling",
+    "3d modeling",
+    "rigging",
+    "animation",
+    "shaders",
+    "shader",
+    "hlsl",
+    "glsl",
+    "shader graph",
+    "vfx",
+    "lighting",
+    "technical art",
+    "tech art",
+    "technical artist",
+    "asset pipeline",
+    "visualisation",
+    "visualization"
+   ],
+   "esco_skills": [
+    "operate 3D computer graphics software",
+    "render 3D images",
+    "3D texturing",
+    "3D lighting",
+    "use polygonal modelling"
+   ]
+  },
+  {
+   "id": "graphics",
+   "name": "Graphics programming",
+   "kind": "T",
+   "keywords": [
+    "opengl",
+    "directx",
+    "vulkan",
+    "rendering pipeline",
+    "rendering",
+    "graphics programming",
+    "compute shaders",
+    "ray tracing",
+    "linear algebra",
+    "render pipeline",
+    "urp",
+    "hdrp"
+   ],
+   "esco_skills": [
+    "render 3D images",
+    "execute analytical mathematical calculations"
+   ]
+  },
+  {
+   "id": "xr",
+   "name": "VR, AR and XR",
+   "kind": "T",
+   "keywords": [
+    "vr",
+    "ar",
+    "xr",
+    "virtual reality",
+    "augmented reality",
+    "mixed reality",
+    "oculus",
+    "meta quest",
+    "hololens",
+    "openxr"
+   ],
+   "esco_skills": [
+    "multimedia systems"
+   ]
+  },
+  {
+   "id": "ux-design",
+   "name": "UX and UI design",
+   "kind": "D",
+   "keywords": [
+    "ux",
+    "ui",
+    "user experience",
+    "user interface",
+    "figma",
+    "adobe xd",
+    "wireframes",
+    "wireframing",
+    "prototyping",
+    "user research",
+    "usability testing",
+    "user testing",
+    "accessibility",
+    "wcag",
+    "personas",
+    "design system",
+    "interaction design",
+    "hci"
+   ],
+   "esco_skills": [
+    "design user interface",
+    "create website wireframe",
+    "utilise methodologies for user centered design",
+    "assess users' interaction with ICT applications",
+    "ICT accessibility standards"
+   ]
+  },
+  {
+   "id": "visual-design",
+   "name": "Visual and graphic design",
+   "kind": "T",
+   "keywords": [
+    "photoshop",
+    "illustrator",
+    "after effects",
+    "premiere",
+    "graphic design",
+    "adobe creative suite",
+    "canva",
+    "video editing",
+    "motion graphics",
+    "concept art"
+   ],
+   "esco_skills": [
+    "graphics editor software",
+    "design graphics"
+   ]
+  },
+  {
+   "id": "product-thinking",
+   "name": "Product and requirements",
+   "kind": "X",
+   "keywords": [
+    "roadmap",
+    "requirements",
+    "user stories",
+    "feature specs",
+    "specifications",
+    "stakeholders",
+    "prioritisation",
+    "prioritization",
+    "backlog",
+    "mvp",
+    "product owner",
+    "product management",
+    "product manager",
+    "feature design",
+    "player feedback",
+    "user feedback"
+   ],
+   "esco_skills": [
+    "perform product planning",
+    "analyse business requirements",
+    "define technical requirements",
+    "create project specifications"
+   ]
+  },
+  {
+   "id": "tech-support",
+   "name": "Technical support",
+   "kind": "D",
+   "keywords": [
+    "technical support",
+    "it support",
+    "helpdesk",
+    "help desk",
+    "troubleshooting",
+    "troubleshoot",
+    "ticketing",
+    "zendesk",
+    "freshdesk",
+    "servicenow",
+    "hardware",
+    "active directory",
+    "office 365",
+    "microsoft 365",
+    "networking",
+    "service desk"
+   ],
+   "esco_skills": [
+    "provide ICT support",
+    "solve ICT system problems",
+    "use ICT ticketing system",
+    "replicate customer software issues",
+    "support ICT system users"
+   ]
+  },
+  {
+   "id": "documentation",
+   "name": "Writing and documentation",
+   "kind": "X",
+   "keywords": [
+    "documentation",
+    "technical writing",
+    "wiki",
+    "confluence",
+    "report writing",
+    "manuals",
+    "copywriting",
+    "content writing",
+    "editing",
+    "proofreading",
+    "design documents",
+    "dissertation",
+    "thesis"
+   ],
+   "esco_skills": [
+    "provide technical documentation",
+    "write work-related reports",
+    "provide written content"
+   ]
+  },
+  {
+   "id": "customer-service",
+   "name": "Customer and guest service",
+   "kind": "D",
+   "keywords": [
+    "customer service",
+    "customer experience",
+    "guest experience",
+    "guests",
+    "complaints",
+    "complaint handling",
+    "front of house",
+    "customer-facing",
+    "client-facing",
+    "customer satisfaction",
+    "nps",
+    "hospitality",
+    "customers",
+    "customer queries",
+    "guest relations"
+   ],
+   "esco_skills": [
+    "maintain customer service",
+    "handle customer complaints",
+    "guarantee customer satisfaction",
+    "assist customers",
+    "greet guests"
+   ]
+  },
+  {
+   "id": "crm-accounts",
+   "name": "Client relationships and CRM",
+   "kind": "D",
+   "keywords": [
+    "crm",
+    "salesforce",
+    "hubspot",
+    "account management",
+    "client relationships",
+    "relationship building",
+    "customer retention",
+    "renewals",
+    "customer onboarding",
+    "client onboarding",
+    "customer success",
+    "key accounts",
+    "regulars",
+    "repeat customers",
+    "client liaison"
+   ],
+   "esco_skills": [
+    "customer relationship management",
+    "use customer relationship management software",
+    "maintain relationship with customers",
+    "build business relationships"
+   ]
+  },
+  {
+   "id": "sales",
+   "name": "Sales and revenue",
+   "kind": "D",
+   "keywords": [
+    "sales",
+    "selling",
+    "sales targets",
+    "revenue",
+    "upsell",
+    "upselling",
+    "up-selling",
+    "cross-selling",
+    "lead generation",
+    "cold calling",
+    "negotiation",
+    "negotiating",
+    "closing deals",
+    "commission",
+    "quota",
+    "business development",
+    "average spend",
+    "sales pipeline"
+   ],
+   "esco_skills": [
+    "implement sales strategies",
+    "maximise sales revenues",
+    "prospect new customers",
+    "negotiate price",
+    "produce sales reports"
+   ]
+  },
+  {
+   "id": "leadership",
+   "name": "Team leadership",
+   "kind": "X",
+   "keywords": [
+    "team leader",
+    "team lead",
+    "supervisor",
+    "supervised",
+    "supervising",
+    "managed a team",
+    "line management",
+    "line manager",
+    "mentoring",
+    "mentored",
+    "coaching",
+    "coached",
+    "trained staff",
+    "training staff",
+    "trained new",
+    "rota",
+    "rotas",
+    "rostering",
+    "shift scheduling",
+    "delegation",
+    "assistant manager",
+    "duty manager",
+    "shift manager",
+    "shift leader",
+    "led a team",
+    "leading a team",
+    "team of"
+   ],
+   "esco_skills": [
+    "manage staff",
+    "train employees",
+    "coach employees",
+    "schedule shifts",
+    "supervise the work of staff on different shifts"
+   ]
+  },
+  {
+   "id": "operations",
+   "name": "Operations and compliance",
+   "kind": "D",
+   "keywords": [
+    "operations",
+    "stock control",
+    "stock takes",
+    "stocktake",
+    "inventory",
+    "ordering",
+    "suppliers",
+    "procurement",
+    "cash handling",
+    "cashing up",
+    "opening and closing",
+    "health and safety",
+    "food safety",
+    "compliance",
+    "audits",
+    "process improvement",
+    "efficiency",
+    "sops",
+    "standard operating procedures",
+    "supply chain",
+    "warehouse",
+    "logistics"
+   ],
+   "esco_skills": [
+    "manage stock rotation",
+    "execute opening and closing procedures",
+    "manage supplies",
+    "improve business processes",
+    "manage health and safety standards",
+    "maintain relationship with suppliers"
+   ]
+  },
+  {
+   "id": "coordination",
+   "name": "Planning and coordination",
+   "kind": "X",
+   "keywords": [
+    "project management",
+    "project coordination",
+    "coordinated",
+    "coordinating",
+    "planning",
+    "scheduling",
+    "timelines",
+    "deadlines",
+    "milestones",
+    "gantt",
+    "trello",
+    "asana",
+    "monday.com",
+    "budget",
+    "budgets",
+    "prince2",
+    "pmp",
+    "sprint planning",
+    "sprints",
+    "stakeholder management",
+    "production schedule"
+   ],
+   "esco_skills": [
+    "project management",
+    "manage schedule of tasks",
+    "establish daily priorities",
+    "manage budgets",
+    "ICT project management methodologies"
+   ]
+  },
+  {
+   "id": "events",
+   "name": "Events",
+   "kind": "D",
+   "keywords": [
+    "event planning",
+    "events",
+    "functions",
+    "private dining",
+    "weddings",
+    "conferences",
+    "festivals",
+    "bookings",
+    "reservations",
+    "venue",
+    "banqueting",
+    "product launches",
+    "exhibitions"
+   ],
+   "esco_skills": [
+    "plan events",
+    "coordinate events",
+    "arrange event needs",
+    "monitor event activities"
+   ]
+  },
+  {
+   "id": "communication",
+   "name": "Communication and collaboration",
+   "kind": "X",
+   "keywords": [
+    "communication",
+    "presentations",
+    "presenting",
+    "public speaking",
+    "liaising",
+    "liaised",
+    "cross-functional",
+    "collaboration",
+    "collaborated",
+    "teamwork",
+    "multilingual",
+    "bilingual",
+    "stakeholder communication",
+    "interpersonal"
+   ],
+   "esco_skills": [
+    "use communication techniques",
+    "prepare presentation material",
+    "ensure cross-department cooperation",
+    "listen actively",
+    "speak different languages"
+   ]
+  },
+  {
+   "id": "problem-solving",
+   "name": "Problem solving",
+   "kind": "X",
+   "keywords": [
+    "problem solving",
+    "problem-solving",
+    "analytical",
+    "critical thinking",
+    "root cause",
+    "attention to detail",
+    "detail-oriented",
+    "resolved",
+    "resolving",
+    "solved",
+    "optimised",
+    "optimized",
+    "optimising",
+    "optimizing",
+    "calm under pressure",
+    "fixed"
+   ],
+   "esco_skills": [
+    "create solutions to problems",
+    "address problems critically"
+   ]
+  },
+  {
+   "id": "marketing",
+   "name": "Marketing, content and community",
+   "kind": "D",
+   "keywords": [
+    "marketing",
+    "social media",
+    "content creation",
+    "seo",
+    "community management",
+    "community manager",
+    "discord",
+    "instagram",
+    "tiktok",
+    "campaigns",
+    "newsletter",
+    "email marketing",
+    "branding",
+    "google analytics",
+    "influencer",
+    "user acquisition",
+    "app store optimisation",
+    "aso"
+   ],
+   "esco_skills": [
+    "apply social media marketing",
+    "plan marketing campaign",
+    "develop online community plan",
+    "web analytics",
+    "content marketing strategy"
+   ]
+  },
+  {
+   "id": "training",
+   "name": "Training and teaching",
+   "kind": "D",
+   "keywords": [
+    "training",
+    "trainer",
+    "teaching",
+    "taught",
+    "tutoring",
+    "tutor",
+    "workshops",
+    "facilitation",
+    "e-learning",
+    "induction",
+    "inductions",
+    "curriculum",
+    "lessons",
+    "teaching assistant"
+   ],
+   "esco_skills": [
+    "train employees",
+    "teach corporate skills",
+    "prepare lesson content",
+    "adapt teaching to target group"
+   ]
+  },
+  {
+   "id": "hr-recruitment",
+   "name": "Recruitment and HR",
+   "kind": "D",
+   "keywords": [
+    "recruitment",
+    "recruiting",
+    "hiring",
+    "interviewing",
+    "interviewed candidates",
+    "sourcing",
+    "candidates",
+    "human resources",
+    "payroll",
+    "employee relations",
+    "onboarding new starters"
+   ],
+   "esco_skills": [
+    "carry out recruiting services",
+    "recruit employees",
+    "interview people",
+    "human resource management"
+   ]
+  },
+  {
+   "id": "office-admin",
+   "name": "Office and admin tools",
+   "kind": "X",
+   "keywords": [
+    "administration",
+    "administrative",
+    "data entry",
+    "microsoft office",
+    "ms office",
+    "microsoft word",
+    "outlook",
+    "google workspace",
+    "filing",
+    "diary management",
+    "bookkeeping",
+    "invoices",
+    "invoicing",
+    "powerpoint",
+    "record keeping"
+   ],
+   "esco_skills": [
+    "use microsoft office",
+    "perform office routine activities",
+    "file documents",
+    "maintain professional administration"
+   ]
+  },
+  {
+   "id": "business-analysis",
+   "name": "Business analysis",
+   "kind": "D",
+   "keywords": [
+    "business analysis",
+    "requirements gathering",
+    "process mapping",
+    "bpmn",
+    "gap analysis",
+    "use cases",
+    "swot",
+    "cost-benefit",
+    "business case",
+    "market research",
+    "competitor analysis"
+   ],
+   "esco_skills": [
+    "perform business analysis",
+    "analyse business requirements",
+    "interact with users to gather requirements",
+    "create flowchart diagram"
+   ]
+  },
+  {
+   "id": "integration",
+   "name": "Implementation and integration",
+   "kind": "D",
+   "keywords": [
+    "implementation",
+    "integrations",
+    "integration",
+    "apis",
+    "api",
+    "sdk",
+    "sdks",
+    "configuration",
+    "pre-sales",
+    "presales",
+    "deployment",
+    "saas",
+    "third-party plugins",
+    "plugins",
+    "analytics sdk"
+   ],
+   "esco_skills": [
+    "integrate system components",
+    "define integration strategy",
+    "manage ICT system deployment",
+    "interpret technical requirements"
+   ]
+  },
+  {
+   "id": "retail",
+   "name": "Retail",
+   "kind": "D",
+   "keywords": [
+    "retail",
+    "merchandising",
+    "visual merchandising",
+    "till",
+    "tills",
+    "pos",
+    "point of sale",
+    "shop floor",
+    "sales floor",
+    "footfall",
+    "shrinkage",
+    "sales assistant"
+   ],
+   "esco_skills": [
+    "advise on merchandise features",
+    "oversee promotional sales prices",
+    "process payments"
+   ]
+  },
+  {
+   "id": "finance",
+   "name": "Budgets and commercial numbers",
+   "kind": "X",
+   "keywords": [
+    "budgeting",
+    "p&l",
+    "cost control",
+    "margins",
+    "labour cost",
+    "labour costs",
+    "gross profit",
+    "gp",
+    "financial reporting",
+    "cash flow",
+    "variance"
+   ],
+   "esco_skills": [
+    "control of expenses",
+    "manage budgets",
+    "manage profitability"
+   ]
+  },
+  {
+   "id": "food-beverage",
+   "name": "Food and beverage",
+   "kind": "D",
+   "keywords": [
+    "food and beverage",
+    "f&b",
+    "barista",
+    "bartender",
+    "bar staff",
+    "cocktails",
+    "menu",
+    "kitchen",
+    "restaurant",
+    "catering",
+    "allergens",
+    "allergy",
+    "haccp",
+    "food hygiene",
+    "wine",
+    "cafe",
+    "café"
+   ],
+   "esco_skills": [
+    "supervise food quality",
+    "comply with food safety and hygiene",
+    "plan menus"
+   ]
+  },
+  {
+   "id": "journalism",
+   "name": "Journalism and reporting",
+   "kind": "D",
+   "keywords": [
+    "journalism",
+    "journalist",
+    "reporter",
+    "reporting",
+    "news",
+    "breaking news",
+    "hard news",
+    "newsroom",
+    "scoop",
+    "scoops",
+    "investigations",
+    "investigative",
+    "interviewed",
+    "interviewing",
+    "correspondent",
+    "news writing",
+    "nctj",
+    "fact-checking",
+    "fact checking",
+    "fact-check",
+    "fact-checks",
+    "verification",
+    "news agency"
+   ],
+   "esco_skills": [
+    "build contacts to maintain news flow",
+    "follow the news",
+    "consult information sources",
+    "follow ethical code of conduct of journalists"
+   ]
+  },
+  {
+   "id": "editing",
+   "name": "Editing and publishing",
+   "kind": "D",
+   "keywords": [
+    "sub-editing",
+    "sub-editor",
+    "sub editor",
+    "subbing",
+    "copy editing",
+    "copyediting",
+    "headlines",
+    "cms",
+    "editorial",
+    "style guide",
+    "commissioning",
+    "edited copy",
+    "published stories",
+    "publishing",
+    "newsletters"
+   ],
+   "esco_skills": [
+    "ensure consistency of published articles",
+    "adapt to type of media",
+    "use specific writing techniques",
+    "apply organisational techniques"
+   ]
+  },
+  {
+   "id": "media-relations",
+   "name": "PR and media relations",
+   "kind": "D",
+   "keywords": [
+    "public relations",
+    "press release",
+    "press releases",
+    "press office",
+    "press officer",
+    "media relations",
+    "pr campaigns",
+    "pr agency",
+    "communications strategy",
+    "crisis communications",
+    "internal communications",
+    "corporate communications",
+    "reputation management",
+    "spokesperson",
+    "media training",
+    "press conferences",
+    "media coverage"
+   ],
+   "esco_skills": [
+    "draft press releases",
+    "advise on public relations",
+    "perform public relations",
+    "use different communication channels"
+   ]
+  },
+  {
+   "id": "broadcast",
+   "name": "Broadcast, video and audio",
+   "kind": "T",
+   "keywords": [
+    "broadcast",
+    "broadcasts",
+    "broadcasting",
+    "broadcaster",
+    "television",
+    "tv",
+    "radio",
+    "presenter",
+    "presented",
+    "live broadcast",
+    "live broadcasts",
+    "video production",
+    "video editing",
+    "filming",
+    "camera operation",
+    "premiere pro",
+    "final cut",
+    "avid",
+    "audio editing",
+    "podcast",
+    "podcasts",
+    "podcasting",
+    "cinematography",
+    "documentary",
+    "voiceover"
+   ],
+   "esco_skills": [
+    "audiovisual products",
+    "work with motion picture editing team",
+    "consult with production director",
+    "perform project management"
+   ]
+  },
+  {
+   "id": "writing",
+   "name": "Writing and storytelling",
+   "kind": "X",
+   "keywords": [
+    "writing",
+    "writer",
+    "articles",
+    "article",
+    "blog",
+    "blogging",
+    "storytelling",
+    "feature writing",
+    "long-form",
+    "scriptwriting",
+    "script writing",
+    "ghostwriting",
+    "wrote stories",
+    "stories"
+   ],
+   "esco_skills": [
+    "write to a deadline",
+    "apply grammar and spelling rules",
+    "develop creative ideas",
+    "develop digital content"
+   ]
+  },
+  {
+   "id": "research-policy",
+   "name": "Research, politics and policy",
+   "kind": "D",
+   "keywords": [
+    "politics",
+    "political",
+    "policy",
+    "public policy",
+    "public affairs",
+    "government",
+    "elections",
+    "election",
+    "advocacy",
+    "human rights",
+    "parliament",
+    "legislation",
+    "think tank",
+    "political communication",
+    "desk research",
+    "qualitative research",
+    "research reports",
+    "policy analysis"
+   ],
+   "esco_skills": [
+    "policy analysis",
+    "maintain relationships with government agencies",
+    "advise on legislative acts",
+    "government policy implementation"
+   ]
+  }
+ ],
+ "families": [
+  {
+   "id": "software-dev",
+   "name": "Software developer (junior)",
+   "soc": "2134",
+   "onet": "15-1252.00",
+   "esco": {
+    "label": "software developer",
+    "uri": "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1",
+    "isco": "2512.3",
+    "essential_skills": [
+     "project management",
+     "utilise computer-aided software engineering tools",
+     "integrated development environment software",
+     "identify customer requirements",
+     "technical drawings",
+     "provide technical documentation",
+     "develop software prototype",
+     "engineering processes",
+     "analyse software specifications",
+     "computer programming",
+     "use software design patterns",
+     "perform scientific research",
+     "use software libraries",
+     "develop automated migration methods",
+     "ICT debugging tools",
+     "create flowchart diagram",
+     "tools for software configuration management",
+     "manage engineering project",
+     "debug software",
+     "use technical drawing software",
+     "engineering principles",
+     "interpret technical requirements",
+     "define technical requirements"
+    ]
+   },
+   "core": [
+    "programming",
+    "devtools",
+    "problem-solving"
+   ],
+   "support": [
+    "data-sql",
+    "backend",
+    "testing-qa",
+    "web"
+   ],
+   "titles": [
+    "software developer",
+    "software engineer",
+    "junior developer",
+    "graduate developer",
+    "programmer",
+    "application developer",
+    "c# developer",
+    ".net developer"
+   ],
+   "salary": {
+    "soc_title": "Programmers and software development professionals",
+    "p25": 43509,
+    "p10": 33352,
+    "median": 59862,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "web-dev",
+   "name": "Web / front-end developer",
+   "soc": "2134",
+   "onet": "15-1254.00",
+   "esco": {
+    "label": "web developer",
+    "uri": "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+    "isco": "2513.5",
+    "essential_skills": [
+     "translate requirement concepts into visual design",
+     "use software libraries",
+     "analyse software specifications",
+     "web programming",
+     "content development processes",
+     "develop software prototype",
+     "use software design patterns",
+     "computer programming",
+     "World Wide Web Consortium standards",
+     "collect customer feedback on applications",
+     "provide technical documentation",
+     "debug software",
+     "implement front-end website design",
+     "ICT debugging tools",
+     "style sheet languages",
+     "use markup languages",
+     "tools for software configuration management",
+     "interpret technical texts",
+     "integrated development environment software",
+     "create flowchart diagram"
+    ]
+   },
+   "core": [
+    "web",
+    "programming"
+   ],
+   "support": [
+    "ux-design",
+    "devtools",
+    "backend",
+    "testing-qa"
+   ],
+   "titles": [
+    "front end developer",
+    "front-end developer",
+    "frontend developer",
+    "web developer",
+    "react developer",
+    "javascript developer",
+    "full stack developer",
+    "ui developer"
+   ],
+   "salary": {
+    "soc_title": "Programmers and software development professionals",
+    "p25": 43509,
+    "p10": 33352,
+    "median": 59862,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "qa-test",
+   "name": "QA / test analyst",
+   "soc": "2136",
+   "onet": "15-1253.00",
+   "esco": {
+    "label": "ICT test analyst",
+    "uri": "http://data.europa.eu/esco/occupation/0ab5c12c-c1c1-4772-8345-aa287d0e391d",
+    "isco": "2519.5",
+    "essential_skills": [
+     "levels of software testing",
+     "replicate customer software issues",
+     "report test findings",
+     "develop ICT test suite",
+     "set quality assurance objectives",
+     "address problems critically",
+     "execute software tests",
+     "plan software testing",
+     "provide software testing documentation"
+    ]
+   },
+   "core": [
+    "testing-qa",
+    "problem-solving",
+    "documentation"
+   ],
+   "support": [
+    "programming",
+    "devtools",
+    "game-engines"
+   ],
+   "titles": [
+    "qa analyst",
+    "qa engineer",
+    "qa tester",
+    "test analyst",
+    "test engineer",
+    "software tester",
+    "games tester",
+    "game tester",
+    "quality assurance analyst",
+    "sdet",
+    "automation tester"
+   ],
+   "salary": {
+    "soc_title": "IT quality and testing professionals",
+    "p25": null,
+    "p10": null,
+    "median": 45165,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": "ONS does not publish the lower quartile for this group (sample too small); median shown instead."
+   }
+  },
+  {
+   "id": "it-support",
+   "name": "Technical / IT support",
+   "soc": "3132",
+   "onet": "15-1232.00",
+   "esco": {
+    "label": "ICT help desk agent",
+    "uri": "http://data.europa.eu/esco/occupation/aaeec9a7-dc57-4485-890c-86b3eef735f9",
+    "isco": "3512.1",
+    "essential_skills": [
+     "characteristics of products",
+     "create solutions to problems",
+     "product comprehension",
+     "manage schedule of tasks",
+     "prioritise requests",
+     "provide ICT support",
+     "solve ICT system problems",
+     "guarantee customer satisfaction",
+     "keep task records",
+     "provide customer follow-up services",
+     "communicate with customers",
+     "use ICT ticketing system",
+     "support ICT system users",
+     "identify customer's needs",
+     "assist customers",
+     "keep up to date on product knowledge",
+     "characteristics of services",
+     "ICT system user requirements",
+     "use customer relationship management software"
+    ]
+   },
+   "core": [
+    "tech-support",
+    "customer-service",
+    "problem-solving"
+   ],
+   "support": [
+    "communication",
+    "documentation",
+    "devtools"
+   ],
+   "titles": [
+    "it support",
+    "technical support",
+    "support engineer",
+    "service desk",
+    "helpdesk",
+    "help desk",
+    "desktop support",
+    "application support",
+    "support analyst"
+   ],
+   "salary": {
+    "soc_title": "IT user support technicians",
+    "p25": 29908,
+    "p10": 26081,
+    "median": 36320,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "solutions-eng",
+   "name": "Implementation / solutions / integration engineer",
+   "soc": "2133",
+   "onet": "41-9031.00",
+   "esco": {
+    "label": "integration engineer",
+    "uri": "http://data.europa.eu/esco/occupation/07e60525-1aad-4099-aaf3-2c7014c92212",
+    "isco": "2511.16",
+    "essential_skills": [
+     "provide technical documentation",
+     "analyse network bandwidth requirements",
+     "integrate system components",
+     "define integration strategy",
+     "apply company policies",
+     "ICT project management methodologies",
+     "hardware components suppliers",
+     "software components suppliers",
+     "manage ICT system deployment",
+     "use scripting programming",
+     "procurement of ICT network equipment",
+     "ICT communications protocols",
+     "ICT system user requirements",
+     "design component interfaces",
+     "apply ICT system usage policies"
+    ]
+   },
+   "core": [
+    "integration",
+    "programming",
+    "communication"
+   ],
+   "support": [
+    "tech-support",
+    "crm-accounts",
+    "documentation",
+    "backend"
+   ],
+   "titles": [
+    "implementation engineer",
+    "implementation consultant",
+    "implementation specialist",
+    "solutions engineer",
+    "solutions consultant",
+    "integration engineer",
+    "technical account manager",
+    "sales engineer",
+    "onboarding specialist",
+    "customer engineer"
+   ],
+   "salary": {
+    "soc_title": "IT business analysts, architects and systems designers",
+    "p25": 47285,
+    "p10": 36577,
+    "median": 64326,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "data-analyst",
+   "name": "Data / insight analyst",
+   "soc": "3544",
+   "onet": "15-2051.01",
+   "esco": {
+    "label": "data analyst",
+    "uri": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+    "isco": "2511.2",
+    "essential_skills": [
+     "normalise data",
+     "information extraction",
+     "perform data mining",
+     "data quality assessment",
+     "information structure",
+     "visual presentation techniques",
+     "handle data samples",
+     "execute analytical mathematical calculations",
+     "manage data",
+     "information confidentiality",
+     "business intelligence",
+     "analyse big data",
+     "define data quality criteria",
+     "unstructured data",
+     "query languages",
+     "integrate ICT data",
+     "data mining",
+     "documentation types",
+     "implement data quality processes",
+     "information categorisation",
+     "resource description framework query language",
+     "establish data processes",
+     "statistics",
+     "collect ICT data",
+     "apply statistical analysis techniques",
+     "data models",
+     "interpret current data",
+     "perform data cleansing"
+    ]
+   },
+   "core": [
+    "data-analysis",
+    "data-sql",
+    "problem-solving"
+   ],
+   "support": [
+    "programming",
+    "communication",
+    "business-analysis"
+   ],
+   "titles": [
+    "data analyst",
+    "insight analyst",
+    "insights analyst",
+    "reporting analyst",
+    "bi analyst",
+    "business intelligence analyst",
+    "product analyst",
+    "junior analyst",
+    "mi analyst"
+   ],
+   "salary": {
+    "soc_title": "Data analysts",
+    "p25": 34078,
+    "p10": 28498,
+    "median": 41247,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "business-analyst",
+   "name": "Business analyst",
+   "soc": "2431",
+   "onet": "13-1111.00",
+   "esco": {
+    "label": "business analyst",
+    "uri": "http://data.europa.eu/esco/occupation/60082a99-d8ef-4e84-9290-78902681b6ed",
+    "isco": "2421.1",
+    "essential_skills": [
+     "conduct quantitative research",
+     "perform business analysis",
+     "make strategic business decisions",
+     "advise on efficiency improvements",
+     "interpret financial statements",
+     "analyse financial performance of a company",
+     "liaise with managers",
+     "build business relationships",
+     "conduct qualitative research",
+     "identify undetected organisational needs",
+     "analyse internal factors of companies",
+     "analyse business plans",
+     "analyse external factors of companies",
+     "scientific research methodology",
+     "align efforts towards business development",
+     "risk management",
+     "business analysis",
+     "market research"
+    ]
+   },
+   "core": [
+    "business-analysis",
+    "communication",
+    "documentation"
+   ],
+   "support": [
+    "data-analysis",
+    "product-thinking",
+    "coordination"
+   ],
+   "titles": [
+    "business analyst",
+    "junior business analyst",
+    "process analyst",
+    "operations analyst",
+    "systems analyst"
+   ],
+   "salary": {
+    "soc_title": "Management consultants and business analysts",
+    "p25": 42734,
+    "p10": 32628,
+    "median": 56203,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "product",
+   "name": "Associate product manager / product owner",
+   "soc": "2132",
+   "onet": null,
+   "esco": {
+    "label": "ICT product manager",
+    "uri": "http://data.europa.eu/esco/occupation/a79170ad-0b7b-4697-864f-1748359aa10a",
+    "isco": "1330.6",
+    "essential_skills": [
+     "perform risk analysis",
+     "ICT software specifications",
+     "ICT market",
+     "provide cost benefit analysis reports",
+     "plan product management",
+     "ICT infrastructure",
+     "perform market research",
+     "ICT hardware specifications",
+     "perform product planning",
+     "conduct impact evaluation of ICT processes on business",
+     "manage contracts",
+     "product comprehension",
+     "advertising techniques",
+     "monitor technology trends",
+     "manage budgets",
+     "create project specifications",
+     "cost management",
+     "assess ICT knowledge",
+     "ICT system user requirements",
+     "manage schedule of tasks",
+     "systems development life-cycle",
+     "define technical requirements"
+    ]
+   },
+   "core": [
+    "product-thinking",
+    "communication",
+    "data-analysis"
+   ],
+   "support": [
+    "ux-design",
+    "coordination",
+    "game-design",
+    "business-analysis"
+   ],
+   "titles": [
+    "product manager",
+    "associate product manager",
+    "product owner",
+    "product executive",
+    "product specialist",
+    "junior product manager"
+   ],
+   "salary": {
+    "soc_title": "IT managers",
+    "p25": 44526,
+    "p10": 35014,
+    "median": 58086,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "ux-ui",
+   "name": "UX / UI / product designer",
+   "soc": "2141",
+   "onet": "15-1255.00",
+   "esco": {
+    "label": "user interface designer",
+    "uri": "http://data.europa.eu/esco/occupation/96e20037-0a25-4bf6-a25e-808d1605d890",
+    "isco": "2513.3",
+    "essential_skills": [
+     "build business relationships",
+     "software UI design patterns",
+     "design graphics",
+     "define technical requirements",
+     "graphics editor software",
+     "develop creative ideas",
+     "assess users' interaction with ICT applications",
+     "utilise methodologies for user centered design",
+     "software interaction design",
+     "interact with users to gather requirements",
+     "World Wide Web Consortium standards",
+     "ICT security legislation",
+     "use markup languages",
+     "ICT accessibility standards",
+     "translate requirement concepts into visual design",
+     "manage online content",
+     "task algorithmisation",
+     "web programming",
+     "design user interface",
+     "create website wireframe",
+     "test system accessibility for users with special needs",
+     "human-computer interaction",
+     "application usability",
+     "draw design sketches",
+     "design process"
+    ]
+   },
+   "core": [
+    "ux-design",
+    "visual-design"
+   ],
+   "support": [
+    "web",
+    "product-thinking",
+    "communication",
+    "game-design"
+   ],
+   "titles": [
+    "ux designer",
+    "ui designer",
+    "ux/ui designer",
+    "ui/ux designer",
+    "product designer",
+    "interaction designer",
+    "user researcher",
+    "digital designer"
+   ],
+   "salary": {
+    "soc_title": "Web design professionals",
+    "p25": 38634,
+    "p10": null,
+    "median": 50963,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "game-dev",
+   "name": "Game / gameplay programmer",
+   "soc": "2134",
+   "onet": "15-1252.00",
+   "esco": {
+    "label": "digital games developer",
+    "uri": "http://data.europa.eu/esco/occupation/9ebaf3f0-0be0-47b7-b2b1-b3b04130fa81",
+    "isco": "2513.1",
+    "essential_skills": [
+     "integrated development environment software",
+     "use software design patterns",
+     "analyse software specifications",
+     "ICT debugging tools",
+     "interpret technical texts",
+     "3D texturing",
+     "utilise computer-aided software engineering tools",
+     "render 3D images",
+     "tools for software configuration management",
+     "develop software prototype",
+     "3D lighting",
+     "execute analytical mathematical calculations",
+     "apply 3D imaging techniques",
+     "computer programming",
+     "digital game genres",
+     "debug software",
+     "use software libraries"
+    ]
+   },
+   "core": [
+    "game-engines",
+    "programming"
+   ],
+   "support": [
+    "graphics",
+    "xr",
+    "3d-art",
+    "devtools",
+    "testing-qa"
+   ],
+   "titles": [
+    "game developer",
+    "gameplay programmer",
+    "game programmer",
+    "unity developer",
+    "unreal developer",
+    "gameplay engineer",
+    "tools programmer",
+    "graphics programmer",
+    "engine programmer",
+    "xr developer",
+    "vr developer"
+   ],
+   "salary": {
+    "soc_title": "Programmers and software development professionals",
+    "p25": 43509,
+    "p10": 33352,
+    "median": 59862,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "game-design",
+   "name": "Game / level / systems designer",
+   "soc": "2134",
+   "onet": "15-1255.01",
+   "esco": {
+    "label": "digital games designer",
+    "uri": "http://data.europa.eu/esco/occupation/d68ff35f-e34d-4e32-88ab-d6c06a6c25b9",
+    "isco": "2166.7",
+    "essential_skills": [
+     "use markup languages",
+     "design process",
+     "create software design",
+     "manage online content",
+     "web programming",
+     "systems development life-cycle",
+     "digital game creation systems",
+     "digital game genres",
+     "compose digital game story",
+     "task algorithmisation",
+     "specify digital game scenes",
+     "create digital game characters",
+     "design graphics",
+     "formulate game rules",
+     "define technical requirements",
+     "analyse business requirements",
+     "create concept of digital game"
+    ]
+   },
+   "core": [
+    "game-design",
+    "game-engines"
+   ],
+   "support": [
+    "data-analysis",
+    "documentation",
+    "product-thinking",
+    "testing-qa"
+   ],
+   "titles": [
+    "game designer",
+    "level designer",
+    "systems designer",
+    "economy designer",
+    "technical designer",
+    "narrative designer",
+    "live ops designer",
+    "gameplay designer"
+   ],
+   "salary": {
+    "soc_title": "Programmers and software development professionals",
+    "p25": 43509,
+    "p10": 33352,
+    "median": 59862,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "3d-art",
+   "name": "Technical artist / 3D / visualisation",
+   "soc": "2142",
+   "onet": "27-1014.00",
+   "esco": {
+    "label": "3D modeller",
+    "uri": "http://data.europa.eu/esco/occupation/bab5fa79-7f96-4e21-87b6-1eba560b8d9a",
+    "isco": "2166.1",
+    "essential_skills": [
+     "create 3D texture map",
+     "render 3D images",
+     "develop creative ideas",
+     "migrate existing data",
+     "create 3D characters",
+     "build business relationships",
+     "apply 3D imaging techniques",
+     "operate 3D computer graphics software",
+     "confer on artwork",
+     "create 3D environments",
+     "use polygonal modelling",
+     "3D lighting",
+     "3D texturing"
+    ]
+   },
+   "core": [
+    "3d-art",
+    "visual-design"
+   ],
+   "support": [
+    "game-engines",
+    "graphics",
+    "xr",
+    "programming"
+   ],
+   "titles": [
+    "technical artist",
+    "3d artist",
+    "environment artist",
+    "3d modeller",
+    "3d generalist",
+    "visualisation artist",
+    "visualisation specialist",
+    "vfx artist",
+    "real-time artist",
+    "cg artist"
+   ],
+   "salary": {
+    "soc_title": "Graphic and multimedia designers",
+    "p25": 28827,
+    "p10": 25587,
+    "median": 35703,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "tech-writer",
+   "name": "Technical writer / content designer",
+   "soc": "3412",
+   "onet": "27-3042.00",
+   "esco": {
+    "label": "technical communicator",
+    "uri": "http://data.europa.eu/esco/occupation/8cb59bc4-1f39-477e-beea-effed12d186c",
+    "isco": "2641.4.4",
+    "essential_skills": [
+     "interpret technical texts",
+     "visual presentation techniques",
+     "ICT software specifications",
+     "structure information",
+     "publishing strategy",
+     "conduct content quality assurance",
+     "product usage risks analysis",
+     "apply ICT terminology",
+     "cognitive psychology",
+     "compile content",
+     "content development processes",
+     "documentation types",
+     "develop documentation in accordance with legal requirements",
+     "manage content metadata",
+     "apply tools for content development",
+     "develop ICT safety information",
+     "provide technical documentation",
+     "multimedia systems",
+     "integrate content into output media",
+     "gather technical information",
+     "manage information sources",
+     "identify ICT user needs",
+     "provide written content"
+    ]
+   },
+   "core": [
+    "documentation",
+    "communication"
+   ],
+   "support": [
+    "ux-design",
+    "tech-support",
+    "product-thinking"
+   ],
+   "titles": [
+    "technical writer",
+    "technical author",
+    "content designer",
+    "documentation specialist",
+    "ux writer"
+   ],
+   "salary": {
+    "soc_title": "Authors, writers and translators",
+    "p25": 33584,
+    "p10": 27528,
+    "median": 41250,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "customer-success",
+   "name": "Customer success",
+   "soc": "3549",
+   "onet": null,
+   "esco": {
+    "label": "customer experience manager",
+    "uri": "http://data.europa.eu/esco/occupation/9c9752b7-3e3b-4a08-8553-b63a013f8072",
+    "isco": "2431.8",
+    "essential_skills": [
+     "identify stress points of customer interaction",
+     "maintain customer service",
+     "develop strategies for accessibility",
+     "monitor work for special events",
+     "measure customer feedback",
+     "improve business processes",
+     "comply with food safety and hygiene",
+     "plan medium to long term objectives",
+     "analyse data about clients",
+     "manage the customer experience",
+     "provide improvement strategies",
+     "analyse business objectives",
+     "maintain customer records",
+     "design customer experiences",
+     "ensure information privacy",
+     "handle customer complaints",
+     "ensure cross-department cooperation",
+     "monitor customer behaviour"
+    ]
+   },
+   "core": [
+    "crm-accounts",
+    "customer-service",
+    "communication"
+   ],
+   "support": [
+    "tech-support",
+    "data-analysis",
+    "training",
+    "problem-solving"
+   ],
+   "titles": [
+    "customer success",
+    "client success",
+    "customer success manager",
+    "customer success associate",
+    "customer success executive",
+    "onboarding manager",
+    "client experience"
+   ],
+   "salary": {
+    "soc_title": "Business associate professionals n.e.c.",
+    "p25": 31000,
+    "p10": 26417,
+    "median": 39007,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "account-mgmt",
+   "name": "Account management",
+   "soc": "3556",
+   "onet": "41-3091.00",
+   "esco": {
+    "label": "sales account manager",
+    "uri": "http://data.europa.eu/esco/occupation/2eac08c2-a81a-46fc-8d75-eb0e0f3e0f6d",
+    "isco": "1420.3",
+    "essential_skills": [
+     "produce sales reports",
+     "use customer relationship management software",
+     "implement customer follow-up",
+     "characteristics of products",
+     "ensure customer focus",
+     "build business relationships",
+     "characteristics of services",
+     "maintain customer records",
+     "product comprehension",
+     "study sales levels of products",
+     "apply company policies",
+     "prospect new customers",
+     "customer service",
+     "perform data analysis",
+     "forecast account metrics",
+     "maximise sales revenues",
+     "manage contracts",
+     "perform customers’ needs analysis",
+     "keep records on sales",
+     "negotiate price",
+     "company policies"
+    ]
+   },
+   "core": [
+    "crm-accounts",
+    "sales",
+    "communication"
+   ],
+   "support": [
+    "customer-service",
+    "finance",
+    "data-analysis"
+   ],
+   "titles": [
+    "account manager",
+    "account executive",
+    "key account manager",
+    "client manager",
+    "junior account manager",
+    "partnerships executive"
+   ],
+   "salary": {
+    "soc_title": "Sales accounts and business development managers",
+    "p25": 44139,
+    "p10": 33369,
+    "median": 58743,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "customer-service",
+   "name": "Customer service / contact centre",
+   "soc": "7219",
+   "onet": "43-4051.00",
+   "esco": {
+    "label": "call centre agent",
+    "uri": "http://data.europa.eu/esco/occupation/0ededdc2-050a-4ec3-8e70-6295105fcd19",
+    "isco": "5244.1",
+    "essential_skills": [
+     "characteristics of products",
+     "speak different languages",
+     "adapt to changing situations",
+     "characteristics of services",
+     "present reports",
+     "have computer literacy",
+     "use customer relationship management software",
+     "show confidence",
+     "guarantee customer satisfaction",
+     "handle tasks independently",
+     "process data",
+     "keep task records",
+     "perform multiple tasks at the same time",
+     "communicate by telephone",
+     "create solutions to problems",
+     "tolerate stress",
+     "credit card payments",
+     "listen actively"
+    ]
+   },
+   "core": [
+    "customer-service",
+    "communication"
+   ],
+   "support": [
+    "problem-solving",
+    "office-admin",
+    "crm-accounts"
+   ],
+   "titles": [
+    "customer service",
+    "customer support",
+    "customer advisor",
+    "customer adviser",
+    "contact centre",
+    "call centre",
+    "customer care",
+    "player support"
+   ],
+   "salary": {
+    "soc_title": "Customer service occupations n.e.c.",
+    "p25": 25673,
+    "p10": 22998,
+    "median": 28761,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "sales",
+   "name": "Sales / business development (SDR, BDR)",
+   "soc": "3552",
+   "onet": "41-3091.00",
+   "esco": {
+    "label": "commercial sales representative",
+    "uri": "http://data.europa.eu/esco/occupation/14031d4a-6e99-442f-b4fe-18262b6432b2",
+    "isco": "3322.1",
+    "essential_skills": [
+     "answer requests for quotation",
+     "sales promotion techniques",
+     "implement customer follow-up",
+     "contact customers",
+     "communicate with customers",
+     "prospect new customers",
+     "keep records of customer interaction",
+     "ensure customer focus",
+     "have computer literacy",
+     "characteristics of products",
+     "apply technical communication skills",
+     "product comprehension",
+     "guarantee customer satisfaction",
+     "record customers' personal data",
+     "respond to customers' inquiries",
+     "use customer relationship management software",
+     "advise on merchandise features",
+     "ensure compliance with purchasing and contracting regulations",
+     "implement sales strategies",
+     "prospect new regional contracts",
+     "keep records on sales",
+     "characteristics of services",
+     "ensure compliance with legal requirements",
+     "sales strategies",
+     "customer relationship management",
+     "demonstrate products' features",
+     "maintain relationship with suppliers",
+     "produce sales reports",
+     "carry out sales analysis",
+     "demonstrate motivation for sales"
+    ]
+   },
+   "core": [
+    "sales",
+    "communication"
+   ],
+   "support": [
+    "crm-accounts",
+    "customer-service",
+    "data-analysis"
+   ],
+   "titles": [
+    "sales development representative",
+    "business development representative",
+    "sdr",
+    "bdr",
+    "sales executive",
+    "business development executive",
+    "inside sales",
+    "sales representative"
+   ],
+   "salary": {
+    "soc_title": "Business sales executives",
+    "p25": 32359,
+    "p10": 27370,
+    "median": 41694,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "ops-project",
+   "name": "Operations / project coordinator",
+   "soc": "3543",
+   "onet": "13-1082.00",
+   "esco": {
+    "label": "operations manager",
+    "uri": "http://data.europa.eu/esco/occupation/c6bd511a-d966-4df9-a48e-4f800354f268",
+    "isco": "1321.1.3",
+    "essential_skills": [
+     "ensure equipment availability",
+     "manage logistics",
+     "liaise with managers",
+     "plan health and safety procedures",
+     "corporate social responsibility",
+     "follow company standards",
+     "ensure equipment maintenance",
+     "supervise daily information operations",
+     "establish daily priorities",
+     "manage budgets",
+     "strive for company growth",
+     "manage supplies",
+     "manage staff"
+    ]
+   },
+   "core": [
+    "coordination",
+    "operations",
+    "communication"
+   ],
+   "support": [
+    "office-admin",
+    "data-analysis",
+    "leadership",
+    "finance"
+   ],
+   "titles": [
+    "project coordinator",
+    "project support officer",
+    "project administrator",
+    "operations coordinator",
+    "operations executive",
+    "operations assistant",
+    "pmo analyst",
+    "delivery coordinator",
+    "production coordinator",
+    "associate producer"
+   ],
+   "salary": {
+    "soc_title": "Project support officers",
+    "p25": 29880,
+    "p10": 26351,
+    "median": 36740,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "events",
+   "name": "Events coordinator",
+   "soc": "3557",
+   "onet": "13-1121.00",
+   "esco": {
+    "label": "event manager",
+    "uri": "http://data.europa.eu/esco/occupation/1b38a27d-ef98-4d9f-b1b2-8c109bf47e79",
+    "isco": "3332.2",
+    "essential_skills": [
+     "maintain event records",
+     "supervise event staff",
+     "arrange event needs",
+     "develop event topics",
+     "organise event participants' registration",
+     "negotiate contracts with event providers",
+     "direct event administrative details",
+     "review event bills",
+     "confer with event staff",
+     "inspect event facilities",
+     "work with respect for own safety",
+     "coordinate events",
+     "evaluate events",
+     "monitor event activities",
+     "plan events"
+    ]
+   },
+   "core": [
+    "events",
+    "coordination",
+    "customer-service"
+   ],
+   "support": [
+    "finance",
+    "marketing",
+    "food-beverage",
+    "leadership"
+   ],
+   "titles": [
+    "events coordinator",
+    "event coordinator",
+    "events executive",
+    "events assistant",
+    "event planner",
+    "events manager",
+    "conference coordinator"
+   ],
+   "salary": {
+    "soc_title": "Events managers and organisers",
+    "p25": 28303,
+    "p10": 24947,
+    "median": 33987,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "hosp-mgmt",
+   "name": "Restaurant / hospitality manager",
+   "soc": "1222",
+   "onet": "11-9051.00",
+   "esco": {
+    "label": "restaurant manager",
+    "uri": "http://data.europa.eu/esco/occupation/d5eb6150-bbff-4a9c-9d0c-21eab4dbe2b6",
+    "isco": "1412.1",
+    "essential_skills": [
+     "supervise the work of staff on different shifts",
+     "arrange special events",
+     "handle customer complaints",
+     "identify customer's needs",
+     "train employees",
+     "ensure tableware is ready for use",
+     "supervise food quality",
+     "recruit employees",
+     "order supplies",
+     "devise special promotions",
+     "monitor customer service",
+     "control of expenses",
+     "hazard analysis and critical control points",
+     "comply with food safety and hygiene",
+     "ensure portion control",
+     "manage stock rotation",
+     "monitor financial accounts",
+     "maximise sales revenues",
+     "identify suppliers",
+     "plan menus",
+     "manage health and safety standards",
+     "quality assurance methodologies",
+     "maintain customer service",
+     "manage restaurant service",
+     "ensure regular maintenance of kitchen equipment",
+     "manage the customer experience",
+     "set prices of menu items",
+     "manage staff",
+     "monitor work for special events"
+    ]
+   },
+   "core": [
+    "leadership",
+    "food-beverage",
+    "operations"
+   ],
+   "support": [
+    "finance",
+    "customer-service",
+    "hr-recruitment",
+    "sales"
+   ],
+   "titles": [
+    "restaurant manager",
+    "assistant manager",
+    "general manager",
+    "operations manager",
+    "hospitality manager",
+    "venue manager",
+    "cafe manager",
+    "bar manager"
+   ],
+   "salary": {
+    "soc_title": "Restaurant and catering establishment managers and proprietors",
+    "p25": 29602,
+    "p10": 25651,
+    "median": 33972,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "hosp-super",
+   "name": "Hospitality supervisor / team leader",
+   "soc": "9261",
+   "onet": "35-1012.00",
+   "esco": {
+    "label": "head waiter/head waitress",
+    "uri": "http://data.europa.eu/esco/occupation/53ed8787-3423-4843-8c63-7be1877d29e2",
+    "isco": "5131.2.1",
+    "essential_skills": [
+     "manage restaurant service",
+     "manage stock rotation",
+     "advise guests on menus for special events",
+     "quality assurance methodologies",
+     "monitor customer service",
+     "inspect table settings",
+     "ensure tableware is ready for use",
+     "store kitchen supplies",
+     "assist VIP guests",
+     "process payments",
+     "attend to detail regarding food and beverages",
+     "monitor billing procedures",
+     "maintain relationship with customers",
+     "monitor work for special events",
+     "supervise food quality",
+     "check dining room cleanliness",
+     "schedule shifts",
+     "execute opening and closing procedures",
+     "maximise sales revenues",
+     "plan menus",
+     "greet guests",
+     "identify customer's needs",
+     "train employees",
+     "supervise the work of staff on different shifts",
+     "control of expenses",
+     "apply foreign languages in hospitality",
+     "measure customer feedback",
+     "maintain customer service",
+     "manage health and safety standards",
+     "check prices on the menu",
+     "coach employees",
+     "brief staff on daily menu",
+     "assist clients with special needs",
+     "handle customer complaints",
+     "recruit employees"
+    ]
+   },
+   "core": [
+    "customer-service",
+    "food-beverage",
+    "leadership"
+   ],
+   "support": [
+    "operations",
+    "sales",
+    "training"
+   ],
+   "titles": [
+    "supervisor",
+    "team leader",
+    "shift leader",
+    "floor manager",
+    "bar supervisor",
+    "restaurant supervisor",
+    "head waiter",
+    "front of house supervisor"
+   ],
+   "salary": {
+    "soc_title": "Bar and catering supervisors",
+    "p25": 24152,
+    "p10": 20437,
+    "median": 26998,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "retail-super",
+   "name": "Retail supervisor / store team leader",
+   "soc": "7132",
+   "onet": "41-1011.00",
+   "esco": {
+    "label": "shop supervisor",
+    "uri": "http://data.europa.eu/esco/occupation/bdfb48e0-79dc-4b63-8470-db2e03b37326",
+    "isco": "5222.1",
+    "essential_skills": [
+     "apply company policies",
+     "manage staff",
+     "recruit employees",
+     "train employees",
+     "health, safety and hygiene legislation",
+     "monitor customer service",
+     "oversee promotional sales prices",
+     "provide department schedule for staff",
+     "manage budgets",
+     "control of expenses",
+     "ensure compliance with purchasing and contracting regulations"
+    ]
+   },
+   "core": [
+    "retail",
+    "customer-service",
+    "leadership"
+   ],
+   "support": [
+    "operations",
+    "sales",
+    "finance"
+   ],
+   "titles": [
+    "retail supervisor",
+    "store supervisor",
+    "sales supervisor",
+    "assistant store manager",
+    "team leader",
+    "department manager",
+    "store manager"
+   ],
+   "salary": {
+    "soc_title": "Sales supervisors - retail and wholesale",
+    "p25": 27171,
+    "p10": 23669,
+    "median": 31396,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "office-admin",
+   "name": "Office / admin coordinator",
+   "soc": "4159",
+   "onet": "43-6014.00",
+   "esco": {
+    "label": "administrative assistant",
+    "uri": "http://data.europa.eu/esco/occupation/044d78cc-f62f-4532-83a5-8e04f2889652",
+    "isco": "3343.1",
+    "essential_skills": [
+     "maintain statutory books",
+     "organise facilities for office personnel",
+     "file documents",
+     "disseminate internal communications",
+     "company policies",
+     "disseminate general corporate information",
+     "draft corporate emails",
+     "disseminate messages to people",
+     "fill out forms",
+     "ensure proper document management",
+     "perform office routine activities",
+     "keep task records",
+     "handle mail",
+     "organise business documents",
+     "use microsoft office",
+     "use office systems",
+     "perform business research"
+    ]
+   },
+   "core": [
+    "office-admin",
+    "communication",
+    "coordination"
+   ],
+   "support": [
+    "customer-service",
+    "documentation",
+    "data-analysis"
+   ],
+   "titles": [
+    "administrator",
+    "administrative assistant",
+    "office administrator",
+    "office coordinator",
+    "admin assistant",
+    "administration assistant",
+    "team administrator"
+   ],
+   "salary": {
+    "soc_title": "Other administrative occupations n.e.c.",
+    "p25": 25846,
+    "p10": 23014,
+    "median": 29803,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "recruitment-hr",
+   "name": "Recruitment / HR coordinator",
+   "soc": "3571",
+   "onet": "13-1071.00",
+   "esco": {
+    "label": "recruitment consultant",
+    "uri": "http://data.europa.eu/esco/occupation/068370e0-9c27-4814-87d0-44fbb3140815",
+    "isco": "2423.7",
+    "essential_skills": [
+     "company policies",
+     "prepare for job interview",
+     "listen actively",
+     "use communication techniques",
+     "identify customer's needs",
+     "profile people",
+     "employment law",
+     "develop professional network",
+     "job market offers",
+     "human resource management",
+     "recruit employees",
+     "interview people",
+     "maintain relationship with customers",
+     "communicate by telephone",
+     "labour legislation",
+     "maintain privacy of service users",
+     "document interviews",
+     "carry out recruiting services",
+     "observe confidentiality",
+     "fix meetings"
+    ]
+   },
+   "core": [
+    "hr-recruitment",
+    "communication",
+    "office-admin"
+   ],
+   "support": [
+    "sales",
+    "crm-accounts",
+    "coordination"
+   ],
+   "titles": [
+    "recruitment coordinator",
+    "recruitment consultant",
+    "talent acquisition",
+    "recruiter",
+    "hr assistant",
+    "hr coordinator",
+    "people coordinator",
+    "resourcer",
+    "hr advisor"
+   ],
+   "salary": {
+    "soc_title": "Human resources and industrial relations officers",
+    "p25": 30292,
+    "p10": 26576,
+    "median": 36612,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "marketing",
+   "name": "Marketing / community / content executive",
+   "soc": "3554",
+   "onet": "13-1161.00",
+   "esco": {
+    "label": "marketing assistant",
+    "uri": "http://data.europa.eu/esco/occupation/47e81c7f-2d04-4a60-a8ff-9913c36d8344",
+    "isco": "2431.10.3",
+    "essential_skills": [
+     "customer relationship management",
+     "manage personnel agenda",
+     "organise business documents",
+     "prepare presentation material",
+     "marketing management",
+     "follow the statutory obligations",
+     "manage the handling of promotional materials",
+     "revise drafts made by managers",
+     "support managers",
+     "build business relationships",
+     "communicate schedules to the people concerned",
+     "use different communication channels",
+     "assist in the practical actions for developing marketing campaigns",
+     "process commissioned instructions",
+     "draft corporate emails",
+     "perform office routine activities",
+     "perform business research",
+     "update budget",
+     "market research",
+     "marketing department processes"
+    ]
+   },
+   "core": [
+    "marketing",
+    "communication"
+   ],
+   "support": [
+    "visual-design",
+    "data-analysis",
+    "documentation",
+    "events"
+   ],
+   "titles": [
+    "marketing executive",
+    "marketing assistant",
+    "community executive",
+    "content executive",
+    "marketing coordinator",
+    "growth marketing",
+    "user acquisition"
+   ],
+   "salary": {
+    "soc_title": "Marketing associate professionals",
+    "p25": 29000,
+    "p10": 25497,
+    "median": 35000,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "trainer",
+   "name": "Trainer / learning and development",
+   "soc": "3574",
+   "onet": "13-1151.00",
+   "esco": {
+    "label": "corporate trainer",
+    "uri": "http://data.europa.eu/esco/occupation/0ba06640-e0ac-4911-9e43-289a8e41651e",
+    "isco": "2424.2",
+    "essential_skills": [
+     "give constructive feedback",
+     "demonstrate when teaching",
+     "apply teaching strategies",
+     "monitor developments in field of expertise",
+     "use a computer",
+     "prepare lesson content",
+     "apply intercultural teaching strategies",
+     "adapt instruction to labour market",
+     "provide lesson materials",
+     "adapt teaching to target group",
+     "training  subject expertise",
+     "teach corporate skills",
+     "assessment processes",
+     "adult education",
+     "curriculum objectives",
+     "coach employees"
+    ]
+   },
+   "core": [
+    "training",
+    "communication"
+   ],
+   "support": [
+    "documentation",
+    "leadership",
+    "coordination"
+   ],
+   "titles": [
+    "trainer",
+    "training coordinator",
+    "learning and development",
+    "l&d coordinator",
+    "training officer",
+    "learning designer",
+    "instructional designer"
+   ],
+   "salary": {
+    "soc_title": "Other vocational and industrial trainers",
+    "p25": 30342,
+    "p10": 26496,
+    "median": 38380,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "logistics",
+   "name": "Logistics / supply chain coordinator",
+   "soc": "4134",
+   "onet": "13-1081.00",
+   "esco": {
+    "label": "logistics analyst",
+    "uri": "http://data.europa.eu/esco/occupation/51cd3a7a-eae6-4dc6-9f24-179d7ec6d230",
+    "isco": "2141.6",
+    "essential_skills": [
+     "maintain logistics databases",
+     "understand supply chain improvements in relation to profit gains",
+     "manage logistics pricing systems",
+     "analyse transport business networks",
+     "develop efficiency plans for logistics operations",
+     "consider economic criteria in decision making",
+     "support development of annual budget",
+     "enhance production workflow",
+     "maintain freight rate databases",
+     "perform system analysis",
+     "use specific data analysis software",
+     "work in an economically efficient manner",
+     "review distribution management procedures",
+     "green logistics",
+     "use methods of logistical data analysis",
+     "detect bottlenecks",
+     "analyse supply chain trends",
+     "theory of constraints",
+     "supply chain management",
+     "analyse supply chain strategies",
+     "liaise with logistics management teams"
+    ]
+   },
+   "core": [
+    "operations",
+    "coordination",
+    "data-analysis"
+   ],
+   "support": [
+    "office-admin",
+    "communication",
+    "finance"
+   ],
+   "titles": [
+    "logistics coordinator",
+    "logistics administrator",
+    "supply chain coordinator",
+    "supply chain assistant",
+    "planner",
+    "inventory controller",
+    "transport coordinator",
+    "purchasing assistant"
+   ],
+   "salary": {
+    "soc_title": "Transport and distribution clerks and assistants",
+    "p25": 28808,
+    "p10": 25963,
+    "median": 35618,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "journalist",
+   "name": "Journalist / reporter",
+   "soc": "2492",
+   "onet": "27-3023.00",
+   "esco": {
+    "label": "journalist",
+    "uri": "http://data.europa.eu/esco/occupation/a47f82d3-4cf7-4abf-bb36-2c8cbad28234",
+    "isco": "2642.1",
+    "essential_skills": [
+     "build contacts to maintain news flow",
+     "evaluate writings in response to feedback",
+     "writing techniques",
+     "develop professional network",
+     "follow the news",
+     "consult information sources",
+     "follow ethical code of conduct of journalists",
+     "digital journalism",
+     "grammar",
+     "study topics",
+     "interview people",
+     "spelling",
+     "stay up to date with social media",
+     "editorial standards",
+     "apply grammar and spelling rules",
+     "write to a deadline",
+     "interview techniques",
+     "participate in editorial meetings",
+     "use specific writing techniques",
+     "copyright legislation"
+    ]
+   },
+   "core": [
+    "journalism",
+    "writing",
+    "communication"
+   ],
+   "support": [
+    "editing",
+    "broadcast",
+    "research-policy",
+    "marketing"
+   ],
+   "titles": [
+    "journalist",
+    "reporter",
+    "correspondent",
+    "news reporter",
+    "trainee reporter",
+    "news writer",
+    "fact checker",
+    "fact-checker",
+    "multimedia journalist",
+    "trainee journalist"
+   ],
+   "salary": {
+    "soc_title": "Newspaper and periodical journalists and reporters",
+    "p25": 36247,
+    "p10": null,
+    "median": 48153,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "editor",
+   "name": "Editor / sub-editor",
+   "soc": "2491",
+   "onet": "27-3041.00",
+   "esco": {
+    "label": "newspaper editor",
+    "uri": "http://data.europa.eu/esco/occupation/26ce22fe-4018-4387-8e6b-c2555f5fc0ac",
+    "isco": "2642.1.13",
+    "essential_skills": [
+     "apply organisational techniques",
+     "adapt to type of media",
+     "use specific writing techniques",
+     "adapt to changing situations",
+     "consult information sources",
+     "respect cultural preferences",
+     "writing techniques",
+     "ensure consistency of published articles",
+     "meet deadlines",
+     "follow ethical code of conduct of journalists",
+     "create editorial board",
+     "check stories",
+     "follow newspaper house style",
+     "press law",
+     "editorial standards",
+     "develop professional network",
+     "follow the news",
+     "participate in editorial meetings",
+     "build contacts to maintain news flow",
+     "copyright legislation"
+    ]
+   },
+   "core": [
+    "editing",
+    "writing",
+    "journalism"
+   ],
+   "support": [
+    "marketing",
+    "media-relations",
+    "broadcast"
+   ],
+   "titles": [
+    "editor",
+    "sub editor",
+    "sub-editor",
+    "news editor",
+    "assistant editor",
+    "content editor",
+    "digital editor",
+    "picture editor",
+    "newsletter editor",
+    "commissioning editor",
+    "production editor",
+    "copy editor",
+    "deputy editor"
+   ],
+   "salary": {
+    "soc_title": "Newspaper and periodical editors",
+    "p25": 36289,
+    "p10": 31310,
+    "median": 44792,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "pr-comms",
+   "name": "PR / communications officer",
+   "soc": "2493",
+   "onet": "27-3031.00",
+   "esco": {
+    "label": "public relations officer",
+    "uri": "http://data.europa.eu/esco/occupation/c0489e22-6a1b-4e52-974a-eb71bbb42134",
+    "isco": "2432.9",
+    "essential_skills": [
+     "use different communication channels",
+     "draft press releases",
+     "advise on public relations",
+     "corporate sustainability",
+     "communication principles",
+     "perform public relations",
+     "advise on public image",
+     "business communication",
+     "corporate social responsibility",
+     "develop communications strategies",
+     "forming of public opinion",
+     "organise press conferences",
+     "develop digital content",
+     "analyse external factors of companies",
+     "market research",
+     "conduct public presentations",
+     "reputation management",
+     "give interviews to media",
+     "establish relationship with the media",
+     "digital communication and collaboration",
+     "integrate strategic foundation in daily performance",
+     "develop public relations strategies",
+     "protect client interests",
+     "rhetoric",
+     "build trust",
+     "strategic planning",
+     "diplomatic principles",
+     "prepare presentation material"
+    ]
+   },
+   "core": [
+    "media-relations",
+    "communication",
+    "writing"
+   ],
+   "support": [
+    "journalism",
+    "marketing",
+    "events",
+    "research-policy"
+   ],
+   "titles": [
+    "press officer",
+    "pr executive",
+    "pr account executive",
+    "pr manager",
+    "pr assistant",
+    "public relations",
+    "communications officer",
+    "communications executive",
+    "communications manager",
+    "communications assistant",
+    "communications coordinator",
+    "media relations",
+    "healthcare communications",
+    "strategic communications",
+    "corporate communications",
+    "internal communications",
+    "financial communications"
+   ],
+   "salary": {
+    "soc_title": "Public relations professionals",
+    "p25": 32260,
+    "p10": null,
+    "median": 40043,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "content-writer",
+   "name": "Content writer / copywriter",
+   "soc": "3412",
+   "onet": "27-3043.00",
+   "esco": {
+    "label": "advertising copywriter",
+    "uri": "http://data.europa.eu/esco/occupation/b1ab3572-fa2f-4624-8eac-3c3d986d237b",
+    "isco": "2431.1",
+    "essential_skills": [
+     "develop creative ideas",
+     "develop digital content",
+     "advertising techniques",
+     "copyright legislation",
+     "product comprehension",
+     "create advertisements",
+     "write to a deadline",
+     "apply grammar and spelling rules",
+     "identify customer's needs",
+     "follow a brief",
+     "meet expectations of target audience",
+     "brainstorm ideas"
+    ]
+   },
+   "core": [
+    "writing",
+    "documentation",
+    "marketing"
+   ],
+   "support": [
+    "editing",
+    "journalism",
+    "visual-design"
+   ],
+   "titles": [
+    "copywriter",
+    "content writer",
+    "writer",
+    "senior copywriter",
+    "junior copywriter",
+    "content creator",
+    "blog writer",
+    "scriptwriter",
+    "ghostwriter"
+   ],
+   "salary": {
+    "soc_title": "Authors, writers and translators",
+    "p25": 33584,
+    "p10": 27528,
+    "median": 41250,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "social-media",
+   "name": "Social media / audience / community",
+   "soc": "3554",
+   "onet": "13-1161.00",
+   "esco": {
+    "label": "online community manager",
+    "uri": "http://data.europa.eu/esco/occupation/137b1d11-c4bc-4016-89ba-45345d4c71f0",
+    "isco": "2432.5",
+    "essential_skills": [
+     "evaluate marketing content",
+     "develop online community plan",
+     "manage content development projects",
+     "collaborate in the development of marketing strategies",
+     "align efforts towards business development",
+     "brand marketing techniques",
+     "keywords in digital content",
+     "carry out forum moderation",
+     "digital media",
+     "develop professional network",
+     "web analytics",
+     "follow up online user requests",
+     "analyse external factors of companies",
+     "identify potential markets for companies",
+     "use content management system software",
+     "apply social media marketing",
+     "develop digital content",
+     "perform online data analysis",
+     "analyse internal factors of companies",
+     "marketing mix",
+     "create content title",
+     "integrate strategic foundation in daily performance",
+     "research website users",
+     "corporate social responsibility",
+     "translate requirement concepts into content",
+     "coordinate marketing plan actions",
+     "manage feedback",
+     "use e-services",
+     "analyse work-related written reports",
+     "impart business plans to collaborators",
+     "track key performance indicators",
+     "analyse customer service surveys",
+     "study sales levels of products",
+     "provide written content",
+     "online moderation techniques",
+     "plan marketing campaigns",
+     "authoring software",
+     "pricing strategies",
+     "create annual marketing budget",
+     "market pricing",
+     "manage profitability",
+     "marketing principles",
+     "build trust",
+     "plan marketing strategy",
+     "define measurable marketing objectives",
+     "use different communication channels",
+     "corporate sustainability",
+     "integrate marketing strategies with the global strategy",
+     "market research",
+     "analyse consumer buying trends",
+     "digital communication and collaboration",
+     "perform market research",
+     "content marketing strategy"
+    ]
+   },
+   "core": [
+    "marketing",
+    "writing",
+    "communication"
+   ],
+   "support": [
+    "data-analysis",
+    "broadcast",
+    "visual-design",
+    "journalism"
+   ],
+   "titles": [
+    "social media executive",
+    "social media manager",
+    "social media coordinator",
+    "social media assistant",
+    "social media editor",
+    "community manager",
+    "audience manager",
+    "audience and community manager",
+    "audience editor",
+    "engagement editor",
+    "social video producer"
+   ],
+   "salary": {
+    "soc_title": "Marketing associate professionals",
+    "p25": 29000,
+    "p10": 25497,
+    "median": 35000,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "broadcast",
+   "name": "Broadcast / video / audio producer",
+   "soc": "3416",
+   "onet": "27-2012.00",
+   "esco": {
+    "label": "video and motion picture producer",
+    "uri": "http://data.europa.eu/esco/occupation/3b6bea7d-36f4-44fb-ac73-d1cc8a198dcb",
+    "isco": "2654.3.2",
+    "essential_skills": [
+     "accounting techniques",
+     "consult with production director",
+     "audiovisual products",
+     "perform project management",
+     "liaise with financiers",
+     "project management principles",
+     "work with motion picture editing team",
+     "implement strategic planning",
+     "select scripts",
+     "manage budgets",
+     "perform market research",
+     "take artistic vision into account",
+     "work with playwrights",
+     "work with video and motion picture production team",
+     "develop professional network",
+     "film production process",
+     "copyright legislation",
+     "assess financial viability"
+    ]
+   },
+   "core": [
+    "broadcast",
+    "coordination",
+    "writing"
+   ],
+   "support": [
+    "journalism",
+    "editing",
+    "marketing",
+    "events"
+   ],
+   "titles": [
+    "video producer",
+    "video editor",
+    "producer",
+    "assistant producer",
+    "broadcast journalist",
+    "presenter",
+    "podcast producer",
+    "audio producer",
+    "videographer",
+    "camera operator",
+    "production assistant",
+    "video journalist"
+   ],
+   "salary": {
+    "soc_title": "Arts officers, producers and directors",
+    "p25": 35076,
+    "p10": 29714,
+    "median": 41984,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  },
+  {
+   "id": "research-policy",
+   "name": "Research / policy / public affairs",
+   "soc": "2434",
+   "onet": "19-3094.00",
+   "esco": {
+    "label": "policy officer",
+    "uri": "http://data.europa.eu/esco/occupation/caf7b8fb-b2d6-46b7-bffa-bea7f8e4aed8",
+    "isco": "2422.12",
+    "essential_skills": [
+     "maintain relations with local representatives",
+     "advise on legislative acts",
+     "liaise with local authorities",
+     "maintain relationships with government agencies",
+     "create solutions to problems",
+     "manage government policy implementation",
+     "government policy implementation",
+     "policy analysis"
+    ]
+   },
+   "core": [
+    "research-policy",
+    "writing",
+    "communication"
+   ],
+   "support": [
+    "data-analysis",
+    "media-relations",
+    "journalism",
+    "business-analysis"
+   ],
+   "titles": [
+    "policy officer",
+    "policy adviser",
+    "policy advisor",
+    "policy analyst",
+    "public affairs",
+    "public affairs manager",
+    "public affairs executive",
+    "research officer",
+    "researcher",
+    "parliamentary assistant",
+    "campaigns officer"
+   ],
+   "salary": {
+    "soc_title": "Business and related research professionals",
+    "p25": 35747,
+    "p10": 29332,
+    "median": 42561,
+    "basis": "Full-time gross annual pay, ONS ASHE 2026 provisional, Table 14.7a (SOC 2020 unit group)",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "published": "2026-10-22",
+    "note": null
+   }
+  }
+ ]
+}

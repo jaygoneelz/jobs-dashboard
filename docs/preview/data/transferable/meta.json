@@ -1,0 +1,38 @@
+{
+ "updated": "2026-12-07T17:37+00:00",
+ "roles": 1742,
+ "sponsor_roles": 558,
+ "boards": {
+  "total": 357,
+  "ok": 356,
+  "failed": [
+   "Garrison Technology Ltd"
+  ]
+ },
+ "portals": [
+  {
+   "name": "Reed",
+   "status": "ok",
+   "roles": 3024,
+   "calls": 68
+  },
+  {
+   "name": "NHS Jobs",
+   "status": "ok",
+   "roles": 217,
+   "calls": 133
+  },
+  {
+   "name": "Universities",
+   "status": "ok",
+   "roles": 22,
+   "feeds": 26,
+   "failed": []
+  }
+ ],
+ "register": {
+  "url": "https://assets.publishing.service.gov.uk/media/6b1674cafa2e7c5afc3d19d3/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-07.csv",
+  "date": "2026-12-07"
+ },
+ "taxonomy_version": "2026-12-03"
+}
