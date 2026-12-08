@@ -16,13 +16,13 @@ def csp():
 def test_csp_is_strict():
     p = csp()
     assert p['default-src'] == ["'self'"]
-    assert p['script-src'] == ["'self'"]
+    assert p['script-src'] == ["'self'", "'wasm-unsafe-eval'"]
     assert p['object-src'] == ["'none'"]
     assert p['base-uri'] == ["'self'"]
     assert p['form-action'] == ["'none'"]
     assert 'upgrade-insecure-requests' in p
     flat = ' '.join(sum(p.values(), []))
-    assert 'unsafe-inline' not in flat and 'unsafe-eval' not in flat and '*' not in flat.split()
+    assert 'unsafe-inline' not in flat and "'unsafe-eval'" not in flat.split() and '*' not in flat.split()
 
 
 def test_referrer_policy():
@@ -83,7 +83,10 @@ def test_data_commit_survives_pushes_made_during_the_run():
     assert 'pull --rebase' in step and step.index('pull --rebase') < step.rindex('git push')
 
 
-def test_every_module_is_preloaded():
+LAZY = {'lib/meaning.js', 'lib/wordpiece.js'}
+
+
+def test_every_module_is_preloaded_except_the_opt_in_model():
     pre = set(re.findall(r'<link rel="modulepreload" href="([^"]+)">', INDEX))
     mods = {'app.js'} | {str(p.relative_to(DOCS)) for p in list((DOCS / 'lib').glob('*.js')) + list((DOCS / 'views').glob('*.js'))}
-    assert pre == mods, mods ^ pre
+    assert pre == mods - LAZY, (mods - LAZY) ^ pre
