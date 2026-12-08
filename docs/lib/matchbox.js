@@ -30,3 +30,35 @@ export function matchBox(r, clusterName) {
   }
   return box;
 }
+
+const FIT = { Strong: 'Close match', Good: 'Related work', Some: 'Some overlap', Low: 'Distant' };
+
+// How this particular role fits, from the meaning ranking. Null when the CV has no meaning fingerprint.
+export function roleFit(r) {
+  if (!r) return null;
+  const box = node('div', 'match-box');
+  box.append(node('p', null, `${FIT[r.tier]}: fit score ${r.score} out of 100, judged on what the work involves as well as skills`));
+  const meter = node('div', `meter ${r.tier.toLowerCase()}`);
+  const fill = node('span');
+  fill.style.width = `${Math.max(0, Math.min(100, r.score))}%`;
+  meter.append(fill);
+  box.append(meter);
+  return box;
+}
+
+export function reqBadges(j, r, cvYears = 0, { sponsor = true } = {}) {
+  const out = [];
+  if (r && (r.tier === 'Strong' || r.tier === 'Good')) out.push(node('span', `badge ${r.tier === 'Strong' ? 'strong' : 'good'}`, FIT[r.tier]));
+  const years = j.req?.years;
+  if (years && years > cvYears) {
+    const b = node('span', 'badge warn', `Asks for ${years}+ years`);
+    b.title = `The advert asks for ${years} or more years of experience; your CV shows about ${Math.round(cvYears)}.`;
+    out.push(b);
+  }
+  if (sponsor && j.req?.no_sponsor) {
+    const b = node('span', 'badge nospons', 'Says no visa sponsorship');
+    b.title = 'The advert says the employer can’t sponsor a visa for this role.';
+    out.push(b);
+  }
+  return out;
+}

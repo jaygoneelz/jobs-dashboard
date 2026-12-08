@@ -1,5 +1,6 @@
 import { makeSplit } from '../lib/split.js';
-import { matchBox } from '../lib/matchbox.js';
+import { matchBox, roleFit, reqBadges } from '../lib/matchbox.js';
+import { blend, rank } from '../lib/smart.js';
 import { makeExtras, makeShared } from '../lib/extras.js';
 import { inCity, cityLabel, urlFor, cityCounts, placesList } from '../lib/places.js';
 
@@ -75,6 +76,15 @@ function rescore() {
   if (tr && window.Matcher) window.Matcher.score(tr, S.tax).forEach((r) => { S.scores[r.id] = r; });
 }
 
+async function refreshMeaning() {
+  const tr = ctx.profile()?.tr;
+  const sims = tr ? await ctx.meaning() : null;
+  if (!live()) return;
+  S.ranked = sims && rank(S.jobs.filter((j) => sims.has(j.id)).map((j) => [j.id, blend({
+    sim: sims.get(j.id), fit: scoreOf(j.family), needYears: j.req?.years || 0, cvYears: tr.years || 0,
+  })]));
+}
+
 const bandOf = (fid) => S.scores[fid]?.band || null;
 const scoreOf = (fid) => S.scores[fid]?.score || 0;
 
@@ -117,7 +127,9 @@ function matches(j, f) {
 function list() {
   const f = read();
   const ranked = !!ctx.profile()?.tr;
-  return S.jobs.filter((j) => xf.pass(j) && matches(j, f)).sort((a, b) => (ranked ? scoreOf(b.family) - scoreOf(a.family) : 0)
+  const fit = (j) => S.ranked?.get(j.id)?.raw ?? -1;
+  return S.jobs.filter((j) => xf.pass(j) && matches(j, f)).sort((a, b) => (S.ranked ? fit(b) - fit(a) : 0)
+    || (ranked ? scoreOf(b.family) - scoreOf(a.family) : 0)
     || String(b.posted || b.first_seen || '').localeCompare(String(a.posted || a.first_seen || '')));
 }
 
@@ -137,8 +149,10 @@ function card(j, full = false) {
         band ? el('span', { class: `badge match ${band.toLowerCase()}` }, `${band} match`) : null,
         fam ? el('span', { class: 'badge' }, fam.name) : null,
         j.seniority ? el('span', { class: 'badge' }, j.seniority) : null,
+        ...reqBadges(j, S.ranked?.get(j.id), ctx.profile()?.tr?.years, { sponsor: false }),
         ...xf.badges(j)),
       full ? placesList(j, safeUrl) : null,
+      full ? roleFit(S.ranked?.get(j.id)) : null,
       full ? matchBox(S.scores[j.family], (c) => S.cl[c]?.name) : null),
     el('div', { class: 'job-actions' },
       url ? el('a', { class: 'btn primary', href: url, target: '_blank', rel: 'noopener', 'aria-label': `Apply on ${j.site}: ${j.title} at ${j.employer} (opens the original advert)` }, `Apply on ${j.site} ↗`) : null,
@@ -163,7 +177,9 @@ function render() {
   if (!rows.length) ul.append(el('li', { class: 'empty muted' }, 'No openings match these filters.'));
   split.sync([...shown.keys()]);
   const total = S.jobs.length.toLocaleString('en-GB');
-  const fit = has ? S.jobs.filter((j) => (BAND_RANK[bandOf(j.family)] || 0) >= 2).length : 0;
+  const fit = !has ? 0 : S.ranked
+    ? [...S.ranked.values()].filter((r) => r.tier === 'Strong' || r.tier === 'Good').length
+    : S.jobs.filter((j) => (BAND_RANK[bandOf(j.family)] || 0) >= 2).length;
   $('#headline').textContent = has
     ? `${fit.toLocaleString('en-GB')} ${fit === 1 ? 'opening fits' : 'openings fit'} your CV, from ${total} across the UK`
     : `${total} UK openings for people who don't need a sponsored visa`;
@@ -191,13 +207,22 @@ async function load() {
   S.newest = S.jobs.reduce((m, j) => (j.first_seen > m ? j.first_seen : m), '');
   tax.families.forEach((f) => { S.fam[f.id] = f; });
   tax.clusters.forEach((c) => { S.cl[c.id] = c; });
-  rescore(); fill(); restore();
+  rescore();
+  await refreshMeaning();
+  if (!live()) return;
+  fill(); restore();
   for (const id of FILTERS) $('#' + id).addEventListener(id === 'uk-q' ? 'input' : 'change', onFilter);
   $('#uk-reset').addEventListener('click', () => { for (const id of FILTERS) $('#' + id).value = ''; onFilter(); });
   $('#uk-export').addEventListener('click', exportCsv);
   $('#uk-more').addEventListener('click', () => { S.shown += PAGE; render(); });
   ctx.onTracker(render);
-  ctx.onProfile(() => { rescore(); $('#uk-family').value = ''; $('#uk-match').value = ''; onFilter(); });
+  ctx.onProfile(async (info) => {
+    rescore();
+    await refreshMeaning();
+    if (!live()) return;
+    if (!info?.meaningOnly) { $('#uk-family').value = ''; $('#uk-match').value = ''; }
+    onFilter();
+  });
   render();
 }
 
@@ -206,7 +231,7 @@ export default {
   label: 'UK jobs',
   mount(el_, c) {
     root = el_; ctx = c;
-    S = { tax: null, fam: {}, cl: {}, jobs: [], scores: {}, shown: PAGE, newest: '' };
+    S = { tax: null, fam: {}, cl: {}, jobs: [], scores: {}, shown: PAGE, newest: '', ranked: null };
     root.innerHTML = TEMPLATE;
     split = makeSplit({
       list: $('#uk-jobs'), pane: $('#detail'),

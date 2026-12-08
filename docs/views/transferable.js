@@ -1,6 +1,7 @@
 import { searchRegister, openingsFor } from '../lib/sponsors.js';
 import { makeSplit } from '../lib/split.js';
-import { matchBox } from '../lib/matchbox.js';
+import { matchBox, roleFit, reqBadges } from '../lib/matchbox.js';
+import { blend, rank } from '../lib/smart.js';
 import { makeExtras, makeShared } from '../lib/extras.js';
 import { inCity, cityLabel, urlFor, cityCounts, placesList } from '../lib/places.js';
 
@@ -31,7 +32,7 @@ const TEMPLATE = `
   <h2 class="headline" id="headline"></h2>
   <section class="shared" id="shared" aria-label="Role shared with you" hidden></section>
   <p class="intro">See which UK role families your experience carries over to, including ones outside your job title. For each one you get the skills that transfer, what your CV doesn't show yet, typical pay, and live openings.</p>
-  <p class="note small">A guide, not a verdict: matching uses keywords and an open skills taxonomy, so it can miss things a person would spot.</p>
+  <p class="note small">A guide, not a verdict: matching uses an open skills taxonomy and, when matching by meaning is on, a small language model that runs in your browser to compare what the work involves. It can still miss things a person would spot.</p>
 
   <section id="sponsors-section" class="card">
     <h2>Visa sponsors</h2>
@@ -111,7 +112,7 @@ const TEMPLATE = `
     </details>
     <details>
       <summary>Privacy</summary>
-      <p>Your CV is read with pdf.js or mammoth inside this page. Its text is never sent anywhere and is discarded after analysis. Only the matched skill groups, the words that matched, your experience band, and your saved or applied roles are kept, in this browser's local storage. <em>Remove CV</em> deletes the profile; clearing site data deletes everything. The page loads no analytics or third-party scripts.</p>
+      <p>Your CV is read with pdf.js or mammoth inside this page. Its text is never sent anywhere and is discarded after analysis. When matching by meaning is on, a small language model downloaded from this site reads the CV in your browser and keeps a list of numbers summarising it, alongside the skills below; the text itself still isn’t kept. Only the matched skill groups, the words that matched, your experience band, and your saved or applied roles are kept, in this browser's local storage. <em>Remove CV</em> deletes the profile; clearing site data deletes everything. The page loads no analytics or third-party scripts.</p>
     </details>
     <details>
       <summary>Credits and licences</summary>
@@ -154,6 +155,14 @@ function rescore() {
   S.profile = ctx.profile()?.tr || null;
   S.scores = {};
   if (S.profile && S.tax && window.Matcher) window.Matcher.score(S.profile, S.tax).forEach((r) => { S.scores[r.id] = r; });
+}
+
+async function refreshMeaning() {
+  const sims = S.profile ? await ctx.meaning() : null;
+  if (!live()) return;
+  S.ranked = sims && rank(S.jobs.filter((j) => sims.has(j.id)).map((j) => [j.id, blend({
+    sim: sims.get(j.id), fit: S.scores[j.family]?.score || 0, needYears: j.req?.years || 0, cvYears: S.profile.years || 0,
+  })]));
 }
 
 function renderProfile() {
@@ -291,7 +300,9 @@ function matches(j, f) {
 
 function filtered() {
   const f = readFilters();
-  return S.jobs.filter((j) => xf.pass(j) && matches(j, f)).sort((a, b) => (BAND_RANK[strengthOf(b.family)] || 0) - (BAND_RANK[strengthOf(a.family)] || 0)
+  const fit = (j) => S.ranked?.get(j.id)?.raw ?? -1;
+  return S.jobs.filter((j) => xf.pass(j) && matches(j, f)).sort((a, b) => fit(b) - fit(a)
+    || (BAND_RANK[strengthOf(b.family)] || 0) - (BAND_RANK[strengthOf(a.family)] || 0)
     || String(b.posted || b.first_seen || '').localeCompare(String(a.posted || a.first_seen || '')));
 }
 
@@ -328,7 +339,9 @@ function renderJobs() {
 function renderHeadline() {
   const n = S.jobs.length.toLocaleString('en-GB');
   if (!S.profile) { $('#headline').textContent = `${n} UK openings, at employers who can sponsor a visa and employers who can't`; return; }
-  const fit = S.jobs.filter((j) => (BAND_RANK[strengthOf(j.family)] || 0) >= 2).length;
+  const fit = S.ranked
+    ? [...S.ranked.values()].filter((r) => r.tier === 'Strong' || r.tier === 'Good').length
+    : S.jobs.filter((j) => (BAND_RANK[strengthOf(j.family)] || 0) >= 2).length;
   $('#headline').textContent = `${fit.toLocaleString('en-GB')} ${fit === 1 ? 'opening fits' : 'openings fit'} your CV, from ${n} across the UK`;
 }
 
@@ -341,6 +354,8 @@ function jobCard(j, full = false) {
   if (pick) $('.job-title', li).append(pick); else $('.job-title', li).textContent = j.title;
   if (full) {
     li.classList.add('full');
+    const rf = roleFit(S.ranked?.get(j.id));
+    if (rf) $('.job-main', li).append(rf);
     const box = matchBox(S.scores[j.family], (c) => S.cl[c]?.name);
     if (box) $('.job-main', li).append(box);
   } else li.dataset.jid = id;
@@ -348,6 +363,7 @@ function jobCard(j, full = false) {
   const b = $('.badges', li);
   if (fam) b.append(el('span', { class: 'badge' }, fam.name));
   if (band) b.append(el('span', { class: `badge ${band.toLowerCase()}` }, `${band} transfer`));
+  b.append(...reqBadges(j, S.ranked?.get(j.id), S.profile?.years));
   if (j.seniority) b.append(el('span', { class: 'badge' }, j.seniority));
   if (j.sponsor) b.append(el('span', { class: 'badge sponsor', title: 'Employer name matches the Home Office register of licensed sponsors' }, `Licensed sponsor (${j.sponsor})`));
   else b.append(el('span', { class: 'badge nosponsor', title: 'Not on the Home Office register, so it can’t sponsor a work visa. Open to you if you don’t need sponsorship, for example on a Graduate visa.' }, 'Not on sponsor register'));
@@ -428,11 +444,15 @@ function bind() {
   $('#export').addEventListener('click', exportCsv);
   $('#more').addEventListener('click', () => { S.shown += PAGE; renderJobs(); });
   ctx.onTracker(renderJobs);
-  ctx.onProfile(() => {
+  ctx.onProfile(async (info) => {
     rescore();
+    await refreshMeaning();
+    if (!live()) return;
     // Family and strength come from the previous CV's results, so they don't carry over to a new one.
-    $('#f-family').value = '';
-    $('#f-strength').value = '';
+    if (!info?.meaningOnly) {
+      $('#f-family').value = '';
+      $('#f-strength').value = '';
+    }
     renderProfile(); renderFamilies(); onFilter();
   });
 }
@@ -445,6 +465,8 @@ async function load() {
   tax.families.forEach((f) => { S.fam[f.id] = f; });
   tax.clusters.forEach((c) => { S.cl[c.id] = c; });
   rescore();
+  await refreshMeaning();
+  if (!live()) return;
   fillFilters();
   restoreFilters();
   bind();
@@ -456,7 +478,7 @@ export default {
   label: 'Transferable UK',
   mount(el_, c) {
     root = el_; ctx = c;
-    S = { tax: null, fam: {}, cl: {}, jobs: [], meta: {}, profile: null, scores: {}, shown: PAGE, employer: null };
+    S = { tax: null, fam: {}, cl: {}, jobs: [], meta: {}, profile: null, scores: {}, shown: PAGE, employer: null, ranked: null };
     register = null;
     root.innerHTML = TEMPLATE;
     split = makeSplit({

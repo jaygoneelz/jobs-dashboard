@@ -174,6 +174,8 @@ button.chip { cursor: pointer; }
 .cv-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 #jd-cv-empty .btn:not(.ghost) { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 #jd-cv-paste { margin-top: 10px; display: grid; gap: 8px; }
+.smart-opt { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-top: 12px; font-size: 14px; cursor: pointer; }
+.smart-opt input { margin: 0; accent-color: var(--accent, currentColor); }
 .cv-status { font-size: 14px; color: var(--muted); margin: 0; }
 .cv-status:not(:empty) { margin-top: 8px; }
 .cv-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }

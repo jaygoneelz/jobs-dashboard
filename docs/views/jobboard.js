@@ -1,4 +1,5 @@
 import { suScore, EARLY } from '../lib/score.js';
+import { blend, rank } from '../lib/smart.js';
 import { makeSplit } from '../lib/split.js';
 import { makeExtras, makeShared } from '../lib/extras.js';
 
@@ -146,6 +147,7 @@ export function makeJobBoard(cfg) {
   let jobs = [], orgs = [], meta = {}, vocab = null, extra = null;
   let filters = { ...cfg.defaults };
   let profile = null;
+  let ranked = null;
   let qt, split = null, xf = null, showShared = () => {};
   const shown = new Map();
 
@@ -157,7 +159,20 @@ export function makeJobBoard(cfg) {
     profile = ctx.profile()?.su || null;
   }
 
-  function score(j) { return suScore(j, profile); }
+  function score(j) {
+    const base = suScore(j, profile);
+    const r = base && ranked?.get(j['Job ID']);
+    return r ? { ...base, score: r.score, tier: r.tier, meaning: true } : base;
+  }
+
+  // Meaning similarity for every role with a fingerprint; roles added since the last sweep keep the skills score.
+  async function refreshMeaning() {
+    const sims = profile ? await ctx.meaning() : null;
+    if (!live()) return;
+    const years = ctx.profile()?.tr?.years || 0;
+    ranked = sims && rank(jobs.filter((j) => sims.has(j['Job ID'])).map((j) => [j['Job ID'],
+      blend({ sim: sims.get(j['Job ID']), fit: suScore(j, profile).score / 100, cvYears: years })]));
+  }
 
   function setProfile(su) {
     const cv = ctx.profile();
@@ -252,7 +267,7 @@ export function makeJobBoard(cfg) {
     $('.org', li).textContent = cfg.orgLine(j);
     const badges = $('.badges', li);
     if (isNew(j)) badges.append(badge('New', 'new'));
-    if (sc) badges.append(badge(`${sc.tier} match · ${sc.score}%`, sc.tier === 'Strong' ? 'strong' : sc.tier === 'Good' ? 'good' : ''));
+    if (sc) badges.append(badge(`${sc.tier} match · ${sc.score}${sc.meaning ? '/100' : '%'}`, sc.tier === 'Strong' ? 'strong' : sc.tier === 'Good' ? 'good' : ''));
     if (j.Family) badges.append(badge(j.Family));
     if (j.Seniority) badges.append(badge(j.Seniority));
     cfg.badges(j).forEach((b) => badges.append(b));
@@ -263,7 +278,7 @@ export function makeJobBoard(cfg) {
       const box = document.createElement('div');
       box.className = 'match-box';
       const p = document.createElement('p');
-      p.textContent = `${sc.tier} match: ${sc.score}%`;
+      p.textContent = sc.meaning ? `${sc.tier} match: fit score ${sc.score} out of 100, judged on what the work involves as well as skills` : `${sc.tier} match: ${sc.score}%`;
       const m = document.createElement('div');
       m.className = `meter ${sc.tier.toLowerCase()}`;
       const fill = document.createElement('span');
@@ -414,11 +429,15 @@ export function makeJobBoard(cfg) {
     }));
     $('#cv-level').onchange = (e) => { setProfile({ level: e.target.value }); render(); };
     ctx.onTracker(render);
-    ctx.onProfile(() => {
+    ctx.onProfile(async (info) => {
       readProfile();
+      await refreshMeaning();
+      if (!live()) return;
       // Role type and match level were picked for the previous CV, so a new CV starts from the defaults.
-      filters = { ...filters, family: '', match: cfg.defaults.match };
-      ctx.filters.set(filters);
+      if (!info?.meaningOnly) {
+        filters = { ...filters, family: '', match: cfg.defaults.match };
+        ctx.filters.set(filters);
+      }
       syncControls();
       renderProfile();
       render();
@@ -436,6 +455,8 @@ export function makeJobBoard(cfg) {
     if (cfg.afterLoad) cfg.afterLoad(root, extra);
     renderProfile();
     fillOptions();
+    await refreshMeaning();
+    if (!live()) return;
     render();
     renderOrgs();
   }

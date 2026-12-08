@@ -10,6 +10,7 @@ import { visit } from './lib/seen.js';
 import { startTour } from './lib/tour.js';
 import { normalise } from './lib/normalise.js';
 import { buildProfile, readCvFile } from './lib/cv.js';
+import { meaningFor, fingerprintCv } from './lib/smart.js';
 import scaleup from './views/scaleup.js';
 import transferable from './views/transferable.js';
 import eu from './views/eu.js';
@@ -167,6 +168,7 @@ function makeCtx(view, shared = null) {
     status: S.status.views?.[dataOf(view)] || null,
     normalise: (r) => normalise(view, r),
     profile: () => S.cv,
+    meaning: () => meaningFor(dataOf(view), S.cv),
     onProfile: (cb) => subs.profile.push(cb),
     updateProfile(patch) {
       S.cv = { ...S.cv, ...patch };
@@ -196,9 +198,10 @@ function makeCtx(view, shared = null) {
   return ctx;
 }
 
-function notify(kind) {
+// info.meaningOnly: same CV, only its meaning fingerprint changed, so views keep the filters the user picked.
+function notify(kind, info = {}) {
   if (!S.ctx || S.ctx._dead) return;
-  for (const cb of S.ctx.subs[kind]) { try { cb(); } catch (e) { console.error(e); } }
+  for (const cb of S.ctx.subs[kind]) { try { cb(info); } catch (e) { console.error(e); } }
 }
 
 // Tracker
@@ -327,7 +330,25 @@ function renderCv() {
   $('#jd-cv-name').textContent = S.cv.label || 'your CV';
   const skills = S.cv.su?.skills?.length || 0;
   const groups = Object.keys(S.cv.tr?.clusters || {}).length;
-  $('#jd-cv-summary').textContent = `${skills} skills and ${groups} skill groups found. Only these are kept on this device, not your CV.`;
+  const how = S.cv.fp ? ' Roles are ranked by what the work involves as well as by skills.' : '';
+  $('#jd-cv-summary').textContent = `${skills} skills and ${groups} skill groups found.${how} Only these are kept on this device, not your CV.`;
+}
+
+// Builds the CV's meaning fingerprint after the skills ranking is already showing, so the download never blocks it.
+async function addFingerprint(text, p) {
+  cvStatus('Reading your CV for meaning…' + (store.get('model.ready') ? '' : ' The first time downloads about 20 MB.'));
+  try {
+    const fp = await fingerprintCv(text);
+    if (S.cv !== p) return;
+    store.set('model.ready', 1);
+    S.cv = { ...p, fp };
+    store.set('cv', S.cv);
+    cvStatus('');
+    renderCv();
+    notify('profile', { meaningOnly: true });
+  } catch {
+    if (S.cv === p) cvStatus('Matching by meaning couldn’t start here, so roles are ranked by skills only.');
+  }
 }
 
 async function useText(text, label) {
@@ -346,6 +367,7 @@ async function useText(text, label) {
   cvStatus('');
   renderCv();
   notify('profile');
+  if (store.get('smart', true)) addFingerprint(text, p);
 }
 
 function bind() {
@@ -362,6 +384,23 @@ function bind() {
     e.currentTarget.setAttribute('aria-expanded', String(!box.hidden));
   };
   $('#jd-cv-analyse').onclick = () => useText($('#jd-cv-text').value, 'pasted CV');
+  const smart = $('#jd-smart');
+  smart.checked = store.get('smart', !navigator.connection?.saveData);
+  store.set('smart', smart.checked);
+  smart.onchange = () => {
+    store.set('smart', smart.checked);
+    if (!S.cv) return;
+    if (!smart.checked && S.cv.fp) {
+      const { fp, ...rest } = S.cv;
+      S.cv = rest;
+      store.set('cv', S.cv);
+      cvStatus('Ranking by skills only.');
+      renderCv();
+      notify('profile', { meaningOnly: true });
+    } else if (smart.checked && !S.cv.fp) {
+      cvStatus('Matching by meaning starts with your next CV. Remove this one and add it again, or pick a sample.');
+    }
+  };
   $('#jd-cv-clear').onclick = () => {
     S.cv = null;
     store.del('cv');

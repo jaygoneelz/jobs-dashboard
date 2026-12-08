@@ -45,6 +45,12 @@ def wait_until(pg, expr, timeout=30000):
     raise TimeoutError(f'timed out waiting for: {expr[:80]}')
 
 
+def wait_meaning(pg):
+    """Matching by meaning re-ranks once the CV fingerprint is built; wait so checks see the final list."""
+    wait_until(pg, "(JSON.parse(localStorage.getItem('jd.cv')) || {}).fp?.length > 0 || /couldn/.test(document.querySelector('#jd-cv-status').textContent)", timeout=90000)
+    pg.wait_for_timeout(300)
+
+
 def view_of(pg):
     return pg.get_attribute('#jd-view', 'data-view')
 
@@ -142,6 +148,7 @@ def board_checks(browser, base):
         check(pg.evaluate('location.hash') == '#' + view, f'{view}: inner tabs leave the hash alone')
         pg.set_input_files('#jd-cv-file', str(CV))
         pg.wait_for_selector('#jd-view #cv-families .chip')
+        wait_meaning(pg)
         first = pg.locator('#jd-view #cards .card').first
         check(first.locator('.badge.strong, .badge.good').count() == 1, f'{view}: with the sample CV the top role is a Strong or Good match')
         title = first.locator('.title').inner_text()
@@ -358,6 +365,7 @@ def ukjobs_checks(browser, base):
     check('licensed sponsor' not in text and 'sponsor register' not in text, 'UK jobs has no visa wording')
     pg.set_input_files('#jd-cv-file', str(CV))
     pg.wait_for_selector('#jd-view .uk-job .badge.match')
+    wait_meaning(pg)
     first = pg.locator('#jd-view .uk-job').first
     check('Strong' in first.locator('.badge.match').inner_text(), 'with a CV the best matches come first')
     pg.select_option('#jd-view #uk-match', 'Strong')
@@ -598,6 +606,7 @@ def onboarding_checks(browser, base):
     check(samples.count() == 3, f'three sample CVs are offered ({samples.count()})')
     pg.locator('#jd-cv-empty [data-sample="cv_journalist"]').click()
     wait_until(pg, "document.querySelector('#jd-cv-name').textContent.length > 0")
+    wait_meaning(pg)
     check('Sample' in pg.inner_text('#jd-cv-name'), f'a sample CV is labelled as a sample ({pg.inner_text("#jd-cv-name")})')
     check('fit your CV' in pg.inner_text('#jd-view .headline'), 'the sample CV ranks roles straight away')
     empty = pg.locator('#jd-view #cards .empty')
@@ -671,6 +680,55 @@ def offline_checks(browser, base):
 
 
 EXTRA.append(offline_checks)
+
+
+def meaning_checks(browser, base):
+    errors, models = [], []
+    watch = "window.__csp = []; document.addEventListener('securitypolicyviolation', (e) => window.__csp.push(e.violatedDirective + ' ' + e.blockedURI));"
+    pg = page_for(browser, errors, width=1280, init=watch)
+    pg.on('console', lambda m: errors.append(m.text) if 'Content Security Policy' in m.text else None)
+    pg.on('request', lambda r: models.append(r.url) if '/models/' in r.url else None)
+    pg.goto(base + '#eu', wait_until='networkidle')
+    check(pg.is_checked('#jd-smart'), 'matching by meaning is on by default')
+    check(not models, 'the model is not downloaded until a CV is added')
+    pg.set_input_files('#jd-cv-file', str(CV))
+    wait_meaning(pg)
+    cv = pg.evaluate("JSON.parse(localStorage.getItem('jd.cv'))")
+    check(bool(cv.get('fp')), f'the CV gets a meaning fingerprint ({pg.inner_text("#jd-cv-status")[:80]})')
+    sentence = max(CV.read_text().splitlines(), key=len)[:60]
+    stored = pg.evaluate("JSON.stringify(Object.assign({}, localStorage))")
+    check(sentence not in stored, 'the CV text itself is not stored, only the fingerprint and skills')
+    check('what the work involves' in pg.inner_text('#jd-cv-summary'), 'the CV summary says roles are ranked by meaning')
+    pg.wait_for_selector('#jd-view #cards .card')
+    first = pg.locator('#jd-view #cards .card').first
+    title = first.locator('.title').inner_text()
+    check(any(w in title.lower() for w in ('game', 'design', 'artist', 'unity', 'gameplay', 'level', 'technical')), f'the games CV puts games work first on Europe ({title})')
+    first.locator('.title button, .title a').first.click()
+    pg.wait_for_selector('#jd-view #detail .match-box')
+    check('what the work involves' in pg.inner_text('#jd-view #detail .match-box'), 'the detail pane explains the meaning-based score')
+    viol = pg.evaluate('window.__csp')
+    check(viol == [] and not errors, f'the model runs under the security policy ({viol[:2]} {errors[:2]})')
+    pg.click('#jd-smart')
+    check(not (pg.evaluate("JSON.parse(localStorage.getItem('jd.cv'))") or {}).get('fp'), 'turning matching by meaning off deletes the fingerprint')
+    off = []
+    pg2 = page_for(browser, off, width=1280, init="localStorage.setItem('jd.smart', 'false')")
+    req = []
+    pg2.on('request', lambda r: req.append(r.url) if '/models/' in r.url or '/vendor/ort/' in r.url else None)
+    pg2.goto(base + '#scaleup', wait_until='networkidle')
+    pg2.set_input_files('#jd-cv-file', str(CV))
+    pg2.wait_for_selector('#jd-view #cv-families .chip')
+    pg2.wait_for_timeout(800)
+    check(not req and not pg2.is_checked('#jd-smart'), f'with it off, nothing is downloaded ({req[:1]})')
+    pg3 = page_for(browser, [], width=1280)
+    pg3.goto(base + '#ukjobs', wait_until='networkidle')
+    pg3.set_input_files('#jd-cv-file', str(CV))
+    pg3.wait_for_selector('#jd-view .uk-job .badge.match')
+    pg3.select_option('#jd-view #uk-match', 'Strong')
+    wait_meaning(pg3)
+    check(pg3.input_value('#jd-view #uk-match') == 'Strong', 'a filter picked while the fingerprint builds is kept when it arrives')
+
+
+EXTRA.append(meaning_checks)
 
 
 def main():
