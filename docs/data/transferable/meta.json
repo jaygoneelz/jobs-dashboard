@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-09T10:42+00:00",
- "roles": 1553,
- "sponsor_roles": 535,
+ "updated": "2026-12-09T19:31+00:00",
+ "roles": 1575,
+ "sponsor_roles": 543,
  "boards": {
   "total": 357,
   "ok": 356,
@@ -13,21 +13,23 @@
   {
    "name": "Reed",
    "status": "ok",
-   "roles": 3193,
+   "roles": 3199,
    "calls": 68
   },
   {
    "name": "NHS Jobs",
    "status": "ok",
-   "roles": 210,
+   "roles": 214,
    "calls": 133
   },
   {
    "name": "Universities",
    "status": "ok",
-   "roles": 23,
+   "roles": 19,
    "feeds": 26,
-   "failed": []
+   "failed": [
+    "University of Nottingham"
+   ]
   }
  ],
  "register": {

@@ -40,7 +40,7 @@
 "Country": "Finland",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/sggcareers",
-"Roles": 3,
+"Roles": 2,
 "Status": "ok",
 "Register": ""
 },
@@ -175,7 +175,7 @@
 "Country": "Germany",
 "ATS": "Lever",
 "Board": "https://jobs.lever.co/crytek",
-"Roles": 7,
+"Roles": 6,
 "Status": "ok",
 "Register": ""
 },
@@ -238,7 +238,7 @@
 "Country": "Germany",
 "ATS": "Lever",
 "Board": "https://jobs.lever.co/finn",
-"Roles": 27,
+"Roles": 28,
 "Status": "ok",
 "Register": ""
 },
@@ -337,7 +337,7 @@
 "Country": "Germany",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/n26",
-"Roles": 22,
+"Roles": 21,
 "Status": "ok",
 "Register": ""
 },
@@ -373,7 +373,7 @@
 "Country": "Germany",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/flexport",
-"Roles": 27,
+"Roles": 28,
 "Status": "ok",
 "Register": ""
 },
@@ -535,7 +535,7 @@
 "Country": "Ireland",
 "ATS": "Personio",
 "Board": "https://keelvar.jobs.personio.de",
-"Roles": 0,
+"Roles": 1,
 "Status": "ok",
 "Register": "4 Irish permits in 2026"
 },
@@ -643,7 +643,7 @@
 "Country": "Netherlands",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/grafanalabs",
-"Roles": 59,
+"Roles": 63,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -751,7 +751,7 @@
 "Country": "Netherlands",
 "ATS": "Lever",
 "Board": "https://jobs.lever.co/Coda",
-"Roles": 4,
+"Roles": 5,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -877,7 +877,7 @@
 "Country": "Netherlands",
 "ATS": "Recruitee",
 "Board": "https://rtl.recruitee.com",
-"Roles": 5,
+"Roles": 4,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
