@@ -15,7 +15,7 @@ NO_SPONSOR = re.compile(
     r"|\b(?:not\s+|in)eligible\s+for\s+(?:visa\s+)?sponsorship"
     r"|\bno\s+(?:visa\s+)?sponsorship"
     r"|right\s+to\s+work\s+in\s+the\s+uk\s+without\s+(?:the\s+need\s+for\s+)?(?:visa\s+)?sponsorship", re.I)
-RTW = re.compile(r"\b(must|need to|required to|should)\s+(?:already\s+)?(?:have|hold|possess)\s+(?:the\s+|a\s+|full\s+|existing\s+|an?\s+existing\s+)*"
+RTW = re.compile(r"\b(must|need to|required to|should)\s+(?:already\s+)?(?:have|hold|possess)\s+(?:(?:the|an?|full|existing)\s+)*"
                  r"(?:unrestricted\s+)?right\s+to\s+work\s+in\s+the\s+uk", re.I)
 SPONSOR_OK = re.compile(r"\b(?:can|will|able to|happy to|we)\s+(?:offer|provide|consider)\s+(?:visa\s+)?sponsorship"
                         r"|\b(?:can|will|able to|happy to)\s+sponsor\b|sponsorship\s+(?:is\s+)?available", re.I)

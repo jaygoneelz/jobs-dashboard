@@ -41,3 +41,16 @@ def test_adverts_that_offer_sponsorship_are_not_flagged():
               'We do not discriminate; sponsorship is available.']:
         r = requirements(t)
         assert not r['no_sponsor'] and r['sponsor_offered'], t
+
+
+def test_right_to_work_wordings():
+    assert requirements('You must have an existing right to work in the UK.')['rtw'] is True
+    assert requirements('Candidates must hold a full right to work in the UK')['rtw'] is True
+
+
+def test_right_to_work_regex_is_fast_on_repeated_words():
+    import time
+    text = 'You must have ' + 'a existing ' * 40 + 'visa.'
+    start = time.perf_counter()
+    requirements(text)
+    assert time.perf_counter() - start < 0.5
