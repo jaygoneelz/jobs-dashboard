@@ -10,7 +10,7 @@ test('scaleup record', () => {
     id: 'Ashby:00f66eae-bcd6-45b9-8ad9-e3a2b3ad8b84', view: 'scaleup', title: 'Associate Delivery Engineer',
     employer: 'Hyperexponential Ltd', city: 'London (hybrid)', country: 'UK',
     url: 'https://jobs.ashbyhq.com/hyperexponential/00f66eae-bcd6-45b9-8ad9-e3a2b3ad8b84', site: 'Ashby',
-    posted: '2026-09-11', firstSeen: '', salaryText: '', family: 'Software Engineering',
+    posted: '2026-09-11', firstSeen: '', salaryText: '', family: 'Software Engineering', level: 'early',
   });
 });
 
@@ -27,7 +27,7 @@ test('transferable record', () => {
     id: 'Pinpoint:302243', view: 'transferable', title: 'Lead Software Engineer', employer: 'Made Tech Ltd',
     city: 'Remote / UK-wide', country: 'UK',
     url: 'https://made-tech.pinpointhq.com/en/postings/64530251-9d49-4174-8b63-cb3558e28252', site: 'Pinpoint',
-    posted: '', firstSeen: '2026-12-05', salaryText: '£70,000–£90,000', family: 'software-dev',
+    posted: '', firstSeen: '2026-12-05', salaryText: '£70,000–£90,000', family: 'software-dev', level: 'senior',
   });
 });
 

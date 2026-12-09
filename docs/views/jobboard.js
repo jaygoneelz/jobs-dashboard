@@ -1,5 +1,6 @@
 import { suScore, EARLY } from '../lib/score.js';
 import { blend, rank } from '../lib/smart.js';
+import { penalty } from '../lib/feedback.js';
 import { makeSplit } from '../lib/split.js';
 import { makeExtras, makeShared } from '../lib/extras.js';
 
@@ -170,8 +171,9 @@ export function makeJobBoard(cfg) {
     const sims = profile ? await ctx.meaning() : null;
     if (!live()) return;
     const years = ctx.profile()?.tr?.years || 0;
+    const notes = ctx.notes();
     ranked = sims && rank(jobs.filter((j) => sims.has(j['Job ID'])).map((j) => [j['Job ID'],
-      blend({ sim: sims.get(j['Job ID']), fit: suScore(j, profile).score / 100, cvYears: years })]));
+      blend({ sim: sims.get(j['Job ID']), fit: suScore(j, profile).score / 100, cvYears: years }) - penalty(ctx.normalise(j), notes)]));
   }
 
   function setProfile(su) {
@@ -428,7 +430,7 @@ export function makeJobBoard(cfg) {
       $$('.panel').forEach((p) => { p.hidden = p.id !== `tab-${t.dataset.tab}`; });
     }));
     $('#cv-level').onchange = (e) => { setProfile({ level: e.target.value }); render(); };
-    ctx.onTracker(render);
+    ctx.onTracker(async () => { await refreshMeaning(); render(); });
     ctx.onProfile(async (info) => {
       readProfile();
       await refreshMeaning();

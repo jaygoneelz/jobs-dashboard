@@ -44,7 +44,9 @@ def test_no_inline_script_or_style():
     assert t.inline == []
     assert ' style="' not in INDEX and '<style' not in INDEX
     for f in list((DOCS / 'views').glob('*.js')) + list((DOCS / 'lib').glob('*.js')) + [DOCS / 'app.js']:
-        assert ' style="' not in f.read_text(), f.name
+        src = f.read_text()
+        assert ' style="' not in src, f.name
+        assert not re.search(r"[{,]\s*style:\s*[`'\"]", src), f'{f.name} sets a style attribute, which the CSP blocks; set element.style instead'
 
 
 def test_pdfjs_has_the_font_injection_fix():

@@ -660,6 +660,58 @@ def onboarding_checks(browser, base):
 EXTRA.append(onboarding_checks)
 
 
+def notfor_checks(browser, base):
+    errors = []
+    pg = page_for(browser, errors, width=1280, init="localStorage.setItem('jd.tour.done', '1'); window.__csp = []; document.addEventListener('securitypolicyviolation', (e) => window.__csp.push(e.violatedDirective));")
+    pg.goto(base + '#transferable', wait_until='networkidle')
+    pg.wait_for_selector('#jd-view #jobs .job')
+    pg.set_input_files('#jd-cv-file', str(CV))
+    wait_meaning(pg)
+    check(pg.evaluate('window.__csp') == [], f"transferable with a CV: no security-policy violations ({pg.evaluate('window.__csp')[:2]})")
+    order = lambda: pg.evaluate("[...document.querySelectorAll('#jd-view #jobs > [data-jid]')].map(li => [li.dataset.jid, li.querySelector('.job-meta').textContent.split(',')[0].trim()])")
+    before = order()
+    employers = [e for _, e in before]
+    emp = next(e for e in employers if employers.count(e) >= 2)
+    first = next(i for i, (_, e) in enumerate(before) if e == emp)
+    second_id = next(j for j, e in before[first + 1:] if e == emp)
+    before_title = pg.locator('#jd-view #jobs > [data-jid]').nth(first).locator('.job-title').inner_text()
+    pg.locator('#jd-view #jobs > [data-jid]').nth(first).locator('.pick').click()
+    menu = pg.locator('#jd-view .detail details.notfor')
+    menu.locator('summary').click()
+    check(menu.get_by_role('button', name='Not this employer').is_visible(), 'Not for me offers reasons')
+    menu.get_by_role('button', name='Not this employer').click()
+    pg.wait_for_timeout(600)
+    after = order()
+    check(before[first][0] not in [j for j, _ in after], 'the dismissed role leaves the list')
+    old = [j for j, _ in before].index(second_id)
+    new = [j for j, _ in after].index(second_id) if second_id in [j for j, _ in after] else len(after)
+    check(new > old, f'other roles from {emp} move down ({old} -> {new})')
+    gone_title = pg.evaluate("t => t", before_title)
+    pg.locator('#extras label', has_text='Show roles you hid').locator('input').check()
+    pg.fill('#jd-view #f-q', gone_title)
+    pg.wait_for_timeout(500)
+    check('Not for me: not this employer' in pg.inner_text('#jd-view #jobs'), 'dismissed roles are labelled with the reason')
+    pg.locator('#jd-view #jobs > [data-jid]', has=pg.locator('.hidden-badge')).first.locator('.pick').click()
+    pg.locator('#jd-view .detail .hide').click()
+    pg.fill('#jd-view #f-q', '')
+    pg.wait_for_timeout(400)
+    for _ in range(5):
+        toggle = pg.locator('#extras label', has_text='Show roles you hid')
+        if not toggle.count() or not toggle.locator('input').is_checked():
+            break
+        try:
+            toggle.locator('input').uncheck(timeout=2000)
+        except Exception:
+            pg.wait_for_timeout(300)
+    pg.wait_for_timeout(600)
+    restored = [j for j, _ in order()]
+    check(restored.index(second_id) <= old + 1, 'Unhide removes the feedback and restores the ranking')
+    check(not errors, f'not for me: no page errors ({errors[:2]})')
+
+
+EXTRA.append(notfor_checks)
+
+
 def offline_checks(browser, base):
     errors = []
     ctx = browser.new_context(viewport={'width': 400, 'height': 900}, service_workers='allow')

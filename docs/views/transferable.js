@@ -2,6 +2,7 @@ import { searchRegister, openingsFor } from '../lib/sponsors.js';
 import { makeSplit } from '../lib/split.js';
 import { matchBox, roleFit, reqBadges } from '../lib/matchbox.js';
 import { blend, rank } from '../lib/smart.js';
+import { penalty } from '../lib/feedback.js';
 import { makeExtras, makeShared } from '../lib/extras.js';
 import { inCity, cityLabel, urlFor, cityCounts, placesList } from '../lib/places.js';
 
@@ -160,9 +161,10 @@ function rescore() {
 async function refreshMeaning() {
   const sims = S.profile ? await ctx.meaning() : null;
   if (!live()) return;
+  const notes = ctx.notes();
   S.ranked = sims && rank(S.jobs.filter((j) => sims.has(j.id)).map((j) => [j.id, blend({
     sim: sims.get(j.id), fit: S.scores[j.family]?.score || 0, needYears: j.req?.years || 0, cvYears: S.profile.years || 0,
-  })]));
+  }) - penalty(ctx.normalise(j), notes)]));
 }
 
 function renderProfile() {
@@ -218,7 +220,9 @@ function familyCard(f, r) {
     r && r.field ? el('span', { class: 'tag' }, 'Your field') : null);
   const kids = [head];
   if (r) {
-    kids.push(el('div', { class: 'meter', title: `Score ${r.score.toFixed(2)}` }, el('span', { style: `width:${Math.round(r.score * 100)}%` })));
+    const fill = el('span');
+    fill.style.width = `${Math.round(r.score * 100)}%`;
+    kids.push(el('div', { class: 'meter', title: `Score ${r.score.toFixed(2)}` }, fill));
     if (r.matched.length) {
       kids.push(el('p', {}, el('strong', {}, 'Why it transfers: '),
         r.matched.map((c, i) => [i ? '; ' : '', el('span', { class: f.core.includes(c) ? 'core' : '' }, S.cl[c].name), ` (${(S.profile.clusters[c] || []).slice(0, 3).join(', ')})`])));
@@ -443,7 +447,7 @@ function bind() {
   $('#reset').addEventListener('click', () => { S.employer = null; for (const id of FILTER_IDS) { const e = $('#' + id); if (e.type === 'checkbox') e.checked = false; else e.value = ''; } onFilter(); });
   $('#export').addEventListener('click', exportCsv);
   $('#more').addEventListener('click', () => { S.shown += PAGE; renderJobs(); });
-  ctx.onTracker(renderJobs);
+  ctx.onTracker(async () => { await refreshMeaning(); renderJobs(); });
   ctx.onProfile(async (info) => {
     rescore();
     await refreshMeaning();

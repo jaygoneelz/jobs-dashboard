@@ -1,6 +1,7 @@
 import { makeSplit } from '../lib/split.js';
 import { matchBox, roleFit, reqBadges } from '../lib/matchbox.js';
 import { blend, rank } from '../lib/smart.js';
+import { penalty } from '../lib/feedback.js';
 import { makeExtras, makeShared } from '../lib/extras.js';
 import { inCity, cityLabel, urlFor, cityCounts, placesList } from '../lib/places.js';
 
@@ -80,9 +81,10 @@ async function refreshMeaning() {
   const tr = ctx.profile()?.tr;
   const sims = tr ? await ctx.meaning() : null;
   if (!live()) return;
+  const notes = ctx.notes();
   S.ranked = sims && rank(S.jobs.filter((j) => sims.has(j.id)).map((j) => [j.id, blend({
     sim: sims.get(j.id), fit: scoreOf(j.family), needYears: j.req?.years || 0, cvYears: tr.years || 0,
-  })]));
+  }) - penalty(ctx.normalise(j), notes)]));
 }
 
 const bandOf = (fid) => S.scores[fid]?.band || null;
@@ -215,7 +217,7 @@ async function load() {
   $('#uk-reset').addEventListener('click', () => { for (const id of FILTERS) $('#' + id).value = ''; onFilter(); });
   $('#uk-export').addEventListener('click', exportCsv);
   $('#uk-more').addEventListener('click', () => { S.shown += PAGE; render(); });
-  ctx.onTracker(render);
+  ctx.onTracker(async () => { await refreshMeaning(); render(); });
   ctx.onProfile(async (info) => {
     rescore();
     await refreshMeaning();
