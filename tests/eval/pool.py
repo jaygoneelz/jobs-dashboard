@@ -22,8 +22,10 @@ for cv in S['old']:
     picked |= set(random.sample(ids, 8))
     pool[cv] = sorted(picked, key=lambda x: random.random())
 (HERE / 'cache' / 'pool.json').write_text(json.dumps(pool))
+lines = []
 for cv, p in pool.items():
-    print(f'\n##### {cv} ({len(p)} roles)')
+    lines.append(f'\n##### {cv} ({len(p)} roles)')
     for k, i in enumerate(p):
         j = jobs[i]
-        print(f"[{k}] {j['title']} | {j['employer']} | {j['city']} | {j['site']} :: {j['text'][:220]}")
+        lines.append(f"[{k}] {j['title']} | {j['employer']} | {j['city']} | {j['site']} :: {j['text'][:220]}")
+(HERE / 'cache' / 'pool.txt').write_text('\n'.join(lines))
