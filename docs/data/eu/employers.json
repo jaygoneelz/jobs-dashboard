@@ -139,7 +139,7 @@
 "Country": "Germany",
 "ATS": "Recruitee",
 "Board": "https://bonial.recruitee.com",
-"Roles": 8,
+"Roles": 6,
 "Status": "ok",
 "Register": ""
 },
@@ -472,7 +472,7 @@
 "Country": "Germany",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/the-exploration-company",
-"Roles": 74,
+"Roles": 72,
 "Status": "ok",
 "Register": ""
 },
@@ -643,7 +643,7 @@
 "Country": "Netherlands",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/grafanalabs",
-"Roles": 58,
+"Roles": 59,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -823,7 +823,7 @@
 "Country": "Netherlands",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/vio",
-"Roles": 12,
+"Roles": 11,
 "Status": "ok",
 "Register": "Not on IND register"
 },
@@ -868,7 +868,7 @@
 "Country": "Netherlands",
 "ATS": "Recruitee",
 "Board": "https://dpgmedia.recruitee.com",
-"Roles": 44,
+"Roles": 45,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -904,7 +904,7 @@
 "Country": "Gibraltar",
 "ATS": "SmartRecruiters",
 "Board": "https://jobs.smartrecruiters.com/Entain",
-"Roles": 13,
+"Roles": 12,
 "Status": "ok",
 "Register": ""
 },
