@@ -95,6 +95,7 @@ export function trackerSet(tracker, job, patch, today) {
   }
   if (!next.note) delete next.note;
   if (!next.hidden) delete next.hidden;
+  if (!next.notFor) delete next.notFor;
   if (!keep(next)) delete t[job.id];
   else t[job.id] = { ...next, at: new Date().toISOString(), job };
   return t;

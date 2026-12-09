@@ -2,6 +2,7 @@
 // pay below the visa minimum, hide and share.
 import { visaPay, visaPayNote } from './salary.js';
 import { asList } from './split.js';
+import { REASONS, noteFor } from './feedback.js';
 
 const ISSUES = 'https://github.com/jaygoneelz/jobs-dashboard/issues/new';
 
@@ -61,7 +62,7 @@ export function makeExtras(ctx, { route = () => null, salary = () => '', id, onC
     return [
       ctx.fresh.isNew(k) ? el('span', { class: 'badge fresh' }, 'New since last visit') : null,
       v ? el('span', { class: 'badge warn', title: visaPayNote(v) }, 'Below visa salary') : null,
-      ctx.isHidden(k) ? el('span', { class: 'badge' }, 'Hidden') : null,
+      ctx.isHidden(k) ? el('span', { class: 'badge hidden-badge' }, ctx.notFor(k) ? `Not for me: ${REASONS.find((r) => r.id === ctx.notFor(k).reason)?.label.toLowerCase() || 'hidden'}` : 'Hidden') : null,
     ].filter(Boolean);
   }
 
@@ -73,10 +74,15 @@ export function makeExtras(ctx, { route = () => null, salary = () => '', id, onC
   function actions(job) {
     const hidden = ctx.isHidden(job.id);
     const share = el('button', { type: 'button', class: 'btn ghost small share', onclick: (e) => ctx.share(job, e.currentTarget) }, 'Share');
-    const hide = el('button', { type: 'button', class: 'btn ghost small hide', 'aria-pressed': String(hidden), onclick: () => ctx.setTrack(job, { hidden: !hidden }) }, hidden ? 'Unhide' : 'Hide');
+    const hide = el('button', { type: 'button', class: 'btn ghost small hide', 'aria-pressed': String(hidden), onclick: () => ctx.setTrack(job, hidden ? { hidden: false, notFor: null } : { hidden: true }) }, hidden ? 'Unhide' : 'Hide');
+    const notFor = hidden ? null : el('details', { class: 'notfor' },
+      el('summary', { class: 'btn ghost small' }, 'Not for me'),
+      el('div', { class: 'notfor-menu', role: 'group', 'aria-label': 'Why is this role not for you?' },
+        el('p', { class: 'small muted' }, 'Why? Similar roles move down your list.'),
+        ...REASONS.map((r) => el('button', { type: 'button', class: 'chip', onclick: () => ctx.setTrack(job, { hidden: true, notFor: noteFor(job, r.id) }) }, r.label))));
     const q = new URLSearchParams({ template: 'listing.yml', title: `Listing: ${job.title || 'role'} at ${job.employer || 'employer'}`, listing: job.url || '', dashboard: ctx.label || '' });
     const report = el('a', { class: 'btn ghost small report', href: `${ISSUES}?${q}`, target: '_blank', rel: 'noopener', 'aria-label': `Report a problem with ${job.title || 'this listing'}` }, 'Report');
-    return [hide, share, report];
+    return [notFor, hide, share, report].filter(Boolean);
   }
 
   return { mount, update, pass, badges, note, actions, state: st };

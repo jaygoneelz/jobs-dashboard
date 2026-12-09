@@ -366,6 +366,11 @@ button.chip { cursor: pointer; }
 .places summary { cursor: pointer; color: var(--accent); width: fit-content; }
 .places ul { columns: 3 160px; margin: 8px 0 0; padding-left: 18px; }
 ul.solo { list-style: none; margin: 0; padding: 0; }
+.notfor { position: relative; display: inline-block; }
+.notfor > summary { list-style: none; cursor: pointer; }
+.notfor > summary::-webkit-details-marker { display: none; }
+.notfor-menu { position: absolute; z-index: 5; bottom: calc(100% + 6px); left: 0; width: max-content; max-width: 280px; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 24px rgb(0 0 0 / 0.15); }
+.notfor-menu p { width: 100%; margin: 0 0 2px; }
 .empty-actions { margin: 10px 0 0; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 .stage-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
 .stage-tabs:empty { display: none; }
@@ -395,7 +400,7 @@ ul.solo { list-style: none; margin: 0; padding: 0; }
   .split [data-jid] .title, .split [data-jid] .job-title { font-size: 16.5px; }
   .split [data-jid] .snippet, .split [data-jid] .skills-line, .split [data-jid] .actions, .split [data-jid] .job-actions { display: none; }
   .split [data-jid] .badges { margin: 8px 0 0; }
-  .split [data-jid] .badges .badge:not(.strong):not(.good):not(.new):not(.moderate):not(.stretch):not(.sponsor) { display: none; }
+  .split [data-jid] .badges .badge:not(.strong):not(.good):not(.new):not(.moderate):not(.stretch):not(.sponsor):not(.hidden-badge):not(.fresh):not(.warn) { display: none; }
   .split [data-jid] .card-foot { margin-top: 6px; }
   .split [data-jid] .job-meta { margin: 3px 0 0; }
   .split [data-jid] .badges:empty { display: none; }

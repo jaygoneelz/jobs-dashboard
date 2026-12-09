@@ -178,6 +178,8 @@ function makeCtx(view, shared = null) {
     toggle: (job, kind) => toggleTrack(job, kind),
     setTrack: (job, patch) => setTrack(job, patch),
     isHidden: (id) => !!S.tracker[id]?.hidden,
+    notFor: (id) => S.tracker[id]?.notFor || null,
+    notes: () => Object.values(S.tracker).map((t) => t.notFor).filter(Boolean),
     hiddenCount: () => Object.entries(S.tracker).filter(([id, t]) => t.hidden && S.byId[dataOf(view)]?.has(id)).length,
     fresh: freshFor(view),
     shared,
