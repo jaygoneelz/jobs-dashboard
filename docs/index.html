@@ -20,6 +20,7 @@
   <link rel="modulepreload" href="lib/smart.js">
   <link rel="modulepreload" href="lib/sponsors.js">
   <link rel="modulepreload" href="lib/store.js">
+  <link rel="modulepreload" href="lib/tailor.js">
   <link rel="modulepreload" href="lib/tour.js">
   <link rel="modulepreload" href="views/eu.js">
   <link rel="modulepreload" href="views/jobboard.js">
@@ -49,19 +50,13 @@
   <header class="top">
     <div class="top-inner">
       <div class="brand">
-        <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
-          <rect x="3" y="4" width="22" height="4" rx="2" fill="var(--r-scaleup)"/>
-          <rect x="3" y="10" width="16" height="4" rx="2" fill="var(--r-transferable)"/>
-          <rect x="3" y="16" width="19" height="4" rx="2" fill="var(--r-eu)"/>
-          <rect x="3" y="22" width="12" height="4" rx="2" fill="var(--r-ukjobs)"/>
-        </svg>
         <div>
           <h1>Jobs Dashboard</h1>
           <p class="sub" id="jd-updated">Loading…</p>
         </div>
       </div>
       <div class="top-actions">
-        <button class="btn ghost small" id="jd-tour-btn">How it works</button>
+        <button class="btn ghost small" id="jd-tour-btn"><span class="long">How it works</span><span class="short">Guide</span></button>
         <button class="btn ghost small" id="jd-mylist-btn" aria-pressed="false">★ My list <span class="count" id="jd-mylist-count"></span><span class="due-pill" id="jd-mylist-due" hidden></span></button>
         <button class="icon-btn" id="jd-refresh" aria-label="Reload latest jobs" title="Reload latest jobs">⟳</button>
       </div>
@@ -71,9 +66,9 @@
   <nav class="switch" aria-label="Dashboards">
     <div class="switch-inner">
       <button data-view="scaleup"><span class="name">Scale-up</span><span class="desc">Scale-up visa sponsors</span><span class="n"></span><span class="when"></span></button>
-      <button data-view="transferable"><span class="name">Transferable</span><span class="desc">Where your skills fit</span><span class="n"></span><span class="when"></span></button>
+      <button data-view="transferable"><span class="name">Transferable</span><span class="desc">Role types your skills fit</span><span class="n"></span><span class="when"></span></button>
       <button data-view="eu"><span class="name">Europe</span><span class="desc">EU and Gibraltar</span><span class="n"></span><span class="when"></span></button>
-      <button data-view="ukjobs"><span class="name">UK jobs</span><span class="desc">No sponsorship needed</span><span class="n"></span><span class="when"></span></button>
+      <button data-view="ukjobs"><span class="name">UK jobs</span><span class="desc">Every UK role, no visa needed</span><span class="n"></span><span class="when"></span></button>
     </div>
   </nav>
 
@@ -106,7 +101,7 @@
           <button class="btn ghost small" id="jd-cv-clear">Remove CV</button>
         </div>
       </div>
-      <label class="smart-opt"><input type="checkbox" id="jd-smart"> Match by meaning, not just keywords <span class="hint">(downloads about 20 MB the first time)</span></label>
+      <label class="smart-opt"><input type="checkbox" id="jd-smart"> Match by meaning, not just keywords <span class="hint" id="jd-smart-hint">(downloads about 20 MB the first time)</span></label>
       <p class="cv-status" id="jd-cv-status" role="status"></p>
     </section>
 

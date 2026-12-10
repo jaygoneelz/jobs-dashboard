@@ -82,9 +82,10 @@ a { color: var(--accent); text-underline-offset: 2px; }
 }
 .top-inner, .switch-inner { max-width: var(--col); margin: 0 auto; padding: 0 16px; }
 .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; padding-bottom: 8px; }
-.brand { display: flex; gap: 10px; align-items: center; min-width: 0; }
-.mark { width: 30px; height: 30px; flex: none; }
-h1 { font-size: 21px; margin: 0; font-weight: 700; letter-spacing: -0.02em; }
+.brand { min-width: 0; }
+h1 { font-size: 21px; margin: 0; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
+.sub { white-space: nowrap; }
+.top-actions .short { display: none; }
 .sub { margin: 0; font-size: 13px; color: var(--muted); }
 .top-actions { display: flex; gap: 8px; align-items: center; }
 .icon-btn {
@@ -112,10 +113,9 @@ h1 { font-size: 21px; margin: 0; font-weight: 700; letter-spacing: -0.02em; }
 .switch button[data-view=transferable] { --route: var(--r-transferable); }
 .switch button[data-view=eu] { --route: var(--r-eu); }
 .switch button[data-view=ukjobs] { --route: var(--r-ukjobs); }
-.switch button[aria-current=true] { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
-.switch .name { display: flex; align-items: center; gap: 7px; font-weight: 750; font-size: 16px; white-space: nowrap; }
-.switch .name::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--route); flex: none; }
-.switch button[aria-current=true] .name { color: var(--accent); }
+.switch button[aria-current=true] { background: var(--surface); border-color: var(--line); box-shadow: inset 0 3px 0 var(--route); }
+.switch .name { font-weight: 750; font-size: 16px; white-space: nowrap; }
+.switch button[aria-current=true] .name { color: var(--route); }
 .switch .desc { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .switch .n { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .switch .when { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
@@ -168,7 +168,7 @@ button.chip { cursor: pointer; }
 .chips.small .chip { font-size: 13px; padding: 2px 9px; }
 
 /* CV panel */
-.cv-panel { padding: 16px 18px; margin-bottom: 16px; }
+.cv-panel { padding: 16px 18px; margin-bottom: 16px; background: var(--sunk); border-color: transparent; }
 .cv-panel h2 { font-size: 19px; margin: 0 0 4px; }
 .cv-panel .hint { margin: 0; }
 .cv-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
@@ -208,20 +208,16 @@ button.chip { cursor: pointer; }
 .tab.active { color: var(--ink); border-bottom-color: var(--accent); }
 .intro { margin: 0 2px 14px; color: var(--muted); max-width: 68ch; }
 .intro b { color: var(--ink); }
-#cv-loaded { padding: 14px 16px; }
+#cv-loaded { padding: 2px 0 2px 14px; margin: 0 2px 14px; background: none; border: 0; border-left: 3px solid var(--accent); border-radius: 0; }
 #cv-loaded .hint { margin: 0; }
+#cv-loaded .chips { margin: 8px 0; }
 .level { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
 .level select { flex: 0 1 230px; padding: 6px 10px; }
 .skills-box { margin-top: 10px; font-size: 14px; }
 .skills-box summary { cursor: pointer; color: var(--muted); }
 
-.stats {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 14px; overflow: hidden;
-}
-.stat { padding: 12px 16px; border-left: 1px solid var(--line); margin-left: -1px; }
-.stat b { display: block; font-family: var(--display); font-size: 24px; font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.1; }
-.stat span { font-size: 13px; color: var(--muted); }
+.tally { margin: 0 2px 14px; color: var(--muted); font-size: 15px; max-width: 68ch; }
+.tally b { color: var(--ink); font-weight: 750; font-variant-numeric: tabular-nums; }
 
 .search-row { display: flex; gap: 8px; margin-bottom: 8px; }
 .search-row .btn { flex: none; }
@@ -257,7 +253,8 @@ button.chip { cursor: pointer; }
 /* Transferable and UK jobs */
 .v-tr { --strong: var(--ok); --moderate: var(--warn); --stretch: var(--new); }
 .v-tr .intro { margin-bottom: 6px; }
-.v-tr .note { margin: 0 2px 14px; font-size: 13px; color: var(--muted); }
+.v-tr > .note { margin: 0 2px 14px; font-size: 14px; color: var(--muted); max-width: 72ch; }
+.v-tr > .note p { margin: 6px 0 0; }
 .v-tr .muted { color: var(--muted); }
 .v-tr .small { font-size: 14px; }
 .v-tr .card { padding: 18px 20px; margin-bottom: 14px; }
@@ -434,8 +431,6 @@ ul.solo { list-style: none; margin: 0; padding: 0; }
   .card, .sponsors > .sponsor { padding: 14px; }
   .v-tr .card { padding: 14px; }
   .title { font-size: 17px; }
-  .stat { padding: 10px 12px; }
-  .stat b { font-size: 22px; }
   .list-row { flex-wrap: wrap; }
   .tr-actions { margin-left: auto; }
   .v-tr .families { grid-template-columns: 1fr; }
@@ -443,9 +438,26 @@ ul.solo { list-style: none; margin: 0; padding: 0; }
 
 .top-actions .btn { white-space: nowrap; }
 @media (max-width: 520px) {
+  .top-actions .long { display: none; }
+  .top-actions .short { display: inline; }
+  #jd-cv-summary { display: none; }
+  .has-cv > .intro { display: none; }
+  #cv-loaded .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+  #cv-loaded .chip { flex: none; }
   .top h1 { font-size: 18px; }
   .top .sub { font-size: 12px; }
   .top-actions { gap: 6px; }
   .top-actions .btn.small { padding: 6px 9px; font-size: 13.5px; }
   .top-actions .icon-btn { width: 34px; height: 34px; }
 }
+#jd-cv-clear { white-space: nowrap; flex: none; }
+
+.tailor { margin: 14px 0; padding: 12px 14px; border-radius: 10px; background: var(--sunk); font-size: 14.5px; }
+.tailor > summary { cursor: pointer; font-weight: 750; font-size: 15.5px; }
+.tailor p { margin: 10px 0 0; max-width: 70ch; }
+.tailor ul { margin: 10px 0 0; padding-left: 18px; max-width: 70ch; }
+.tailor li { margin: 4px 0; }
+.tailor .tailor-actions { display: flex; align-items: center; gap: 10px; }
+.tailor .pill { background: var(--surface); border: 1px solid var(--line); }
+.tailor .pill.ok { border-color: transparent; }
+.tailored .skills-line { display: none; }

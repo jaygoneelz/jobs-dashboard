@@ -1,7 +1,8 @@
 import { suScore, EARLY } from '../lib/score.js';
 import { blend, rank } from '../lib/smart.js';
 import { penalty } from '../lib/feedback.js';
-import { makeSplit } from '../lib/split.js';
+import { tailorNotes, tailorBox } from '../lib/tailor.js';
+import { makeSplit, WIDE } from '../lib/split.js';
 import { makeExtras, makeShared } from '../lib/extras.js';
 
 const TIER_RANK = { Strong: 0, Good: 1, Some: 2, Low: 3 };
@@ -27,13 +28,17 @@ function chip(text, on, onClick) {
   return b;
 }
 
-function stat(n, label) {
-  const d = document.createElement('div');
-  d.className = 'stat';
-  const b = document.createElement('b'); b.textContent = n;
-  const s = document.createElement('span'); s.textContent = label;
-  d.append(b, s);
-  return d;
+// "23 sponsors hiring, 24 for graduates and 22 new this week." with each number in bold.
+function tally(parts) {
+  const out = [];
+  parts.forEach(([n, text], i) => {
+    if (i) out.push(i === parts.length - 1 ? ' and ' : ', ');
+    const b = document.createElement('b');
+    b.textContent = n.toLocaleString('en-GB');
+    out.push(b, ` ${text}`);
+  });
+  if (out.length) out.push('.');
+  return out;
 }
 
 function template(cfg) {
@@ -64,7 +69,7 @@ function template(cfg) {
         <div class="chips small" id="cv-skills"></div>
       </details>
     </div>
-    <div class="stats" id="stats"></div>
+    <p class="tally" id="stats"></p>
     <div class="search-row">
       <input type="search" id="q" placeholder="${cfg.searchPlaceholder || 'Search role, company, skill'}" aria-label="Search">
       <button class="btn ghost" id="toggle-filters" aria-expanded="false">Filters</button>
@@ -168,8 +173,10 @@ export function makeJobBoard(cfg) {
 
   // Meaning similarity for every role with a fingerprint; roles added since the last sweep keep the skills score.
   async function refreshMeaning() {
-    const sims = profile ? await ctx.meaning() : null;
+    const p = profile;
+    const sims = p ? await ctx.meaning() : null;
     if (!live()) return;
+    if (profile !== p) return;
     const years = ctx.profile()?.tr?.years || 0;
     const notes = ctx.notes();
     ranked = sims && rank(jobs.filter((j) => sims.has(j['Job ID'])).map((j) => [j['Job ID'],
@@ -199,6 +206,7 @@ export function makeJobBoard(cfg) {
 
   function renderProfile() {
     $('#cv-loaded').hidden = !profile;
+    $('#tab-jobs').classList.toggle('has-cv', !!profile);
     $('#match-filter').hidden = !profile;
     if (!profile || !vocab) return;
     $('#cv-families').replaceChildren(...Object.keys(vocab.families).map((f) => chip(f, profile.families.includes(f), () => {
@@ -289,6 +297,10 @@ export function makeJobBoard(cfg) {
       box.append(p, m);
       badges.after(box);
     }
+    if (profile && (full || !matchMedia(WIDE).matches)) {
+      const tb = tailorBox(tailorNotes({ title: j.Title, employer: j.Employer, advertSkills: j.Skills || [], cvSkills: profile.skills, cvYears: ctx.profile()?.tr?.years || 0 }), { open: full });
+      if (tb) { $('.card-foot', li).before(tb); li.classList.add('tailored'); }
+    }
     const skills = j.Skills || [];
     const sl = $('.skills-line', li);
     if (sc && sc.matched.length) sl.textContent = `Your skills: ${sc.matched.join(', ')}` + (skills.length > sc.matched.length ? ` · Also asks for: ${skills.filter((s) => !sc.matched.includes(s)).slice(0, 5).join(', ')}` : '');
@@ -317,12 +329,35 @@ export function makeJobBoard(cfg) {
     return li;
   }
 
-  // When a CV matches nothing here, say so and offer a way forward instead of an empty list.
+  function emptyButton(text, onClick) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn small';
+    b.textContent = text;
+    b.onclick = onClick;
+    return b;
+  }
+
+  // Name what actually emptied the list: the search, the filters, or the CV match.
   function emptyState() {
     const li = document.createElement('li');
     li.className = 'empty';
+    const row = document.createElement('p');
+    row.className = 'empty-actions';
     const sel = $('#filters [data-f="match"]');
-    if (!(ctx.profile() && sel && sel.value)) { li.textContent = 'No roles match these filters.'; return li; }
+    if (filters.q) {
+      li.append(`No roles match “${filters.q}”. Try fewer or different words.`);
+      row.append(emptyButton('Clear search', () => { $('#q').value = ''; setFilter('q', ''); $('#q').focus(); }));
+      li.append(row);
+      return li;
+    }
+    const cvOnly = ctx.profile() && sel && sel.value && scored().some(({ j, sc }) => matches(j, { ...sc, tier: 'Strong' }));
+    if (!cvOnly) {
+      li.append('No roles match these filters.');
+      row.append(emptyButton('Reset filters', () => $('#reset').click()));
+      li.append(row);
+      return li;
+    }
     const p = document.createElement('p');
     p.textContent = `None of these roles is a good match for your CV yet. This dashboard is mostly ${cfg.emptyHint || 'one kind of work'}. You can see every role here, or try Transferable, which covers many more kinds of work, including media, hospitality and admin.`;
     const all = document.createElement('button');
@@ -334,8 +369,6 @@ export function makeJobBoard(cfg) {
     tr.className = 'btn ghost small';
     tr.href = '#transferable';
     tr.textContent = 'Open Transferable';
-    const row = document.createElement('p');
-    row.className = 'empty-actions';
     row.append(all, ' ', tr);
     li.append(p, row);
     return li;
@@ -361,13 +394,12 @@ export function makeJobBoard(cfg) {
     $('#headline').textContent = profile
       ? `${good.toLocaleString('en-GB')} ${good === 1 ? 'role fits' : 'roles fit'} your CV, from ${total} ${cfg.where}`
       : `${total} ${jobs.length === 1 ? 'role' : 'roles'} ${cfg.where}`;
-    $('#stats').replaceChildren(
-      stat(jobs.length, cfg.rolesLabel),
-      profile ? stat(good, 'Good or strong match') : stat(new Set(jobs.map((j) => j.Employer)).size, cfg.hiringLabel),
-      stat(early, 'Grad / junior / intern'),
-      ...cfg.extraStats(jobs).map(([n, l]) => stat(n, l)),
-      stat(fresh, 'New this week'),
-    );
+    $('#stats').replaceChildren(...tally([
+      profile ? [good, good === 1 ? 'strong or good match' : 'strong or good matches'] : [new Set(jobs.map((j) => j.Employer)).size, cfg.hiringLabel],
+      [early, 'for graduates, juniors or interns'],
+      ...cfg.extraStats(jobs),
+      [fresh, 'new this week'],
+    ]));
   }
 
   function renderOrgs() {

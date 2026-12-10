@@ -85,9 +85,8 @@ export default makeJobBoard({
       <p>When you add your CV, your browser reads it and picks out role types and skills from a fixed list. Each role is scored on whether it's a role type you chose and how many of its listed skills appear in your CV, adjusted for your level. Your CV isn't uploaded or sent anywhere. Only the role types, skills and level are remembered on this device, and "Remove CV" clears them.</p>
       <h2>Good to know</h2>
       <p>This site isn't affiliated with any government agency or employer listed, and nothing here is immigration or legal advice. Roles from boards that fail a check stay listed with a "not re-checked since" date and drop off after 14 days.</p>`,
-  rolesLabel: 'Roles',
-  hiringLabel: 'Hiring employers',
-  extraStats: (jobs) => [[jobs.filter((j) => j.Threshold === 'Meets threshold').length, 'Salary meets threshold']],
+  hiringLabel: 'employers hiring',
+  extraStats: (jobs) => [[jobs.filter((j) => j.Threshold === 'Meets threshold').length, 'paying enough for a work permit']],
   matchExtra(j, f) {
     if (f.country && j.Country !== f.country) return false;
     if (f.visa === 'sponsor' && !SPONSOR_RE.test(j.Visa || '')) return false;
@@ -114,11 +113,10 @@ export default makeJobBoard({
     return out;
   },
   metaText(meta) {
-    const when = meta.updated_at ? new Date(meta.updated_at) : null;
     const failed = (meta.boards_failed || []).length;
     const regs = Object.entries(meta.register_errors || {}).map(([k, v]) => `${k} register not reachable (${v}).`).join(' ');
     return {
-      updated: when ? `Updated ${when.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}` : '',
+      updated: '',
       detail: `Last update: ${meta.boards_ok ?? '?'} employer job boards checked${failed ? `, ${failed} not reachable (${meta.boards_failed.join(', ')})` : ''}. ${meta.closed_since_last_run ?? 0} roles closed since the previous update. ${regs}`,
     };
   },

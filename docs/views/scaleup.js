@@ -46,8 +46,7 @@ export default makeJobBoard({
       <p>Every employer here holds a Scale-up licence, but each role must still meet the route's skill and salary rules, and an employer can choose not to sponsor a particular role. The "permit signal" only reflects what the ad says. Always confirm with the employer.</p>
       <h2>Good to know</h2>
       <p>This site isn't affiliated with the Home Office, GOV.UK or any employer listed, and nothing here is immigration or legal advice. Some careers sites can't be checked automatically. Roles from those stay listed with a "not re-checked since" date and drop off after 14 days.</p>`,
-  rolesLabel: 'UK roles',
-  hiringLabel: 'Hiring sponsors',
+  hiringLabel: 'sponsors hiring',
   extraStats: () => [],
   matchExtra: (j, f) => !f.permit || j['Permit Signal'] === f.permit,
   hayExtra: () => [],
@@ -59,11 +58,10 @@ export default makeJobBoard({
     return [badge(p === 'Licensed sponsor (not stated in ad)' ? 'Licensed sponsor' : p, p === 'Sponsorship mentioned' ? 'spons' : p === 'No sponsorship stated' ? 'nospons' : '')];
   },
   metaText(meta) {
-    const when = meta.updated_at ? new Date(meta.updated_at) : null;
     const failed = (meta.sources_failed || []).length;
     const portals = (meta.portals || []).length ? ` Job boards searched: ${meta.portals.join(', ')} (${meta.portal_roles} roles).` : '';
     return {
-      updated: when ? `Updated ${when.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} · register ${fmtDate(meta.register_date)}` : '',
+      updated: meta.register_date ? `Sponsor register dated ${fmtDate(meta.register_date)}` : '',
       detail: `Last update: ${meta.sources_ok ?? '?'} company careers sites checked${failed ? `, ${failed} not reachable (${meta.sources_failed.join(', ')})` : ''}.${portals} ${meta.closed_since_last_run ?? 0} roles closed since the previous update.`,
     };
   },

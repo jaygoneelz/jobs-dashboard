@@ -88,7 +88,7 @@ async function loadMatchers() {
 function renderHeader() {
   const when = S.status.updated_at ? new Date(S.status.updated_at) : null;
   $('#jd-updated').textContent = when
-    ? `Jobs updated ${when.toLocaleString('en-GB', { day: 'numeric', month: 'short' })} at ${when.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`
+    ? `Updated ${when.toLocaleString('en-GB', { day: 'numeric', month: 'short' })}, ${when.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`
     : 'First daily update not run yet';
   for (const view of Object.keys(VIEWS)) {
     const v = dataOf(view);
@@ -328,12 +328,13 @@ function cvStatus(t) { $('#jd-cv-status').textContent = t; }
 function renderCv() {
   $('#jd-cv-empty').hidden = !!S.cv;
   $('#jd-cv-loaded').hidden = !S.cv;
+  $('#jd-smart-hint').hidden = !!store.get('model.ready');
   if (!S.cv) return;
   $('#jd-cv-name').textContent = S.cv.label || 'your CV';
   const skills = S.cv.su?.skills?.length || 0;
   const groups = Object.keys(S.cv.tr?.clusters || {}).length;
-  const how = S.cv.fp ? ' Roles are ranked by what the work involves as well as by skills.' : '';
-  $('#jd-cv-summary').textContent = `${skills} skills and ${groups} skill groups found.${how} Only these are kept on this device, not your CV.`;
+  const how = S.cv.fp ? ', ranked by what the work involves' : '';
+  $('#jd-cv-summary').textContent = `${skills} skills and ${groups} skill groups found${how}. Only these stay on this device, not your CV.`;
 }
 
 // Builds the CV's meaning fingerprint after the skills ranking is already showing, so the download never blocks it.
