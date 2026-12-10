@@ -1,10 +1,10 @@
-const SHELL = 'jd-shell-v15';
+const SHELL = 'jd-shell-v16';
 const DATA = 'jd-data-v1';
 // The model and its runtime are large and versioned by path, so they're kept across app updates and served from cache.
 const MODEL = 'jd-model-v1';
 const SHELL_FILES = [
   './', 'index.html', 'style.css', 'app.js', 'match.js', 'manifest.webmanifest', 'skills.json', 'taxonomy/taxonomy.json',
-  'lib/cv.js', 'lib/normalise.js', 'lib/score.js', 'lib/sponsors.js', 'lib/store.js', 'lib/split.js', 'lib/matchbox.js', 'lib/salary.js', 'lib/seen.js', 'lib/extras.js', 'lib/places.js', 'lib/tour.js', 'lib/feedback.js',
+  'lib/cv.js', 'lib/normalise.js', 'lib/score.js', 'lib/sponsors.js', 'lib/store.js', 'lib/split.js', 'lib/matchbox.js', 'lib/salary.js', 'lib/seen.js', 'lib/extras.js', 'lib/places.js', 'lib/tour.js', 'lib/feedback.js', 'lib/tailor.js',
   'lib/smart.js', 'lib/meaning.js', 'lib/wordpiece.js',
   'views/jobboard.js', 'views/scaleup.js', 'views/eu.js', 'views/transferable.js', 'views/ukjobs.js',
   'icons/icon-192.png', 'icons/icon-512.png',

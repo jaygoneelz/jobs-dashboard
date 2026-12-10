@@ -1,7 +1,8 @@
-import { makeSplit } from '../lib/split.js';
+import { makeSplit, WIDE } from '../lib/split.js';
 import { matchBox, roleFit, reqBadges } from '../lib/matchbox.js';
 import { blend, rank } from '../lib/smart.js';
 import { penalty } from '../lib/feedback.js';
+import { tailorNotes, tailorBox } from '../lib/tailor.js';
 import { makeExtras, makeShared } from '../lib/extras.js';
 import { inCity, cityLabel, urlFor, cityCounts, placesList } from '../lib/places.js';
 
@@ -81,6 +82,7 @@ async function refreshMeaning() {
   const tr = ctx.profile()?.tr;
   const sims = tr ? await ctx.meaning() : null;
   if (!live()) return;
+  if (ctx.profile()?.tr !== tr) return;
   const notes = ctx.notes();
   S.ranked = sims && rank(S.jobs.filter((j) => sims.has(j.id)).map((j) => [j.id, blend({
     sim: sims.get(j.id), fit: scoreOf(j.family), needYears: j.req?.years || 0, cvYears: tr.years || 0,
@@ -155,7 +157,8 @@ function card(j, full = false) {
         ...xf.badges(j)),
       full ? placesList(j, safeUrl) : null,
       full ? roleFit(S.ranked?.get(j.id)) : null,
-      full ? matchBox(S.scores[j.family], (c) => S.cl[c]?.name) : null),
+      full ? matchBox(S.scores[j.family], (c) => S.cl[c]?.name) : null,
+      ctx.profile() && (full || !matchMedia(WIDE).matches) ? tailorBox(tailorNotes({ title: j.title, employer: j.employer, has: (S.scores[j.family]?.matched || []).map((c) => S.cl[c]?.name).filter(Boolean), missing: (S.scores[j.family]?.missingCore || []).map((c) => S.cl[c]?.name).filter(Boolean), needYears: j.req?.years || 0, cvYears: ctx.profile()?.tr?.years || 0 }), { open: full }) : null),
     el('div', { class: 'job-actions' },
       url ? el('a', { class: 'btn primary', href: url, target: '_blank', rel: 'noopener', 'aria-label': `Apply on ${j.site}: ${j.title} at ${j.employer} (opens the original advert)` }, `Apply on ${j.site} ↗`) : null,
       el('button', { class: 'btn save', type: 'button', onclick: () => ctx.toggle(n, 'saved') }, t?.saved ? 'Saved ✓' : 'Save'),

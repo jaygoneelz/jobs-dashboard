@@ -1,8 +1,9 @@
 import { searchRegister, openingsFor } from '../lib/sponsors.js';
-import { makeSplit } from '../lib/split.js';
+import { makeSplit, WIDE } from '../lib/split.js';
 import { matchBox, roleFit, reqBadges } from '../lib/matchbox.js';
 import { blend, rank } from '../lib/smart.js';
 import { penalty } from '../lib/feedback.js';
+import { tailorNotes, tailorBox } from '../lib/tailor.js';
 import { makeExtras, makeShared } from '../lib/extras.js';
 import { inCity, cityLabel, urlFor, cityCounts, placesList } from '../lib/places.js';
 
@@ -33,16 +34,7 @@ const TEMPLATE = `
   <h2 class="headline" id="headline"></h2>
   <section class="shared" id="shared" aria-label="Role shared with you" hidden></section>
   <p class="intro">See which UK role families your experience carries over to, including ones outside your job title. For each one you get the skills that transfer, what your CV doesn't show yet, typical pay, and live openings.</p>
-  <p class="note small">A guide, not a verdict: matching uses an open skills taxonomy and, when matching by meaning is on, a small language model that runs in your browser to compare what the work involves. It can still miss things a person would spot.</p>
-
-  <section id="sponsors-section" class="card">
-    <h2>Visa sponsors</h2>
-    <p class="muted">Openings below come from employers on the Home Office register of licensed sponsors <em>and</em> from employers who aren't on it. If you need a work visa, filter to licensed sponsors. If you don't (for example on a Graduate visa or with settled status), every role is open to you. Search the full register to check any employer and see its open roles here.</p>
-    <label class="sp-search"><span class="small muted">Employer name</span><input id="sp-q" type="search" placeholder="e.g. Reach, Guardian, NHS, Deloitte" autocomplete="off"></label>
-    <p class="muted small" id="sp-status" role="status"></p>
-    <ul id="sp-results" class="sp-results"></ul>
-    <p class="muted small">Being on the register means the employer can sponsor, not that every role will be. Check the advert and the rules on <a href="https://www.gov.uk/skilled-worker-visa" target="_blank" rel="noopener">gov.uk</a>.</p>
-  </section>
+  <details class="note small"><summary>How matching works</summary><p>A guide, not a verdict. Matching uses an open skills taxonomy and, when matching by meaning is on, a small language model that runs in your browser to compare what the work involves. It can still miss things a person would spot.</p></details>
 
   <section id="profile-section" class="card" hidden>
     <h2>From your CV</h2>
@@ -97,6 +89,15 @@ const TEMPLATE = `
     <p class="muted small" id="sponsor-note" hidden>On a Graduate visa you can take any role, but if you plan to switch to a Skilled Worker visa later, the employer will need to be on the register. “Licensed sponsor” means the employer's name matches the Home Office register of licensed sponsors (Skilled Worker or Scale-up route). It doesn't mean this role will be sponsored: check the advert and confirm visa details on <a href="https://www.gov.uk/skilled-worker-visa" target="_blank" rel="noopener">gov.uk</a>.</p>
     <div class="split"><ul id="jobs" class="jobs"></ul><aside class="detail" id="detail" tabindex="-1" aria-label="Role details" hidden></aside></div>
     <button class="btn wide" id="more" type="button" hidden>Show more</button>
+  </section>
+
+  <section id="sponsors-section" class="card">
+    <h2>Visa sponsors</h2>
+    <p class="muted">Openings below come from employers on the Home Office register of licensed sponsors <em>and</em> from employers who aren't on it. If you need a work visa, filter to licensed sponsors. If you don't (for example on a Graduate visa or with settled status), every role is open to you. Search the full register to check any employer and see its open roles here.</p>
+    <label class="sp-search"><span class="small muted">Employer name</span><input id="sp-q" type="search" placeholder="e.g. Reach, Guardian, NHS, Deloitte" autocomplete="off"></label>
+    <p class="muted small" id="sp-status" role="status"></p>
+    <ul id="sp-results" class="sp-results"></ul>
+    <p class="muted small">Being on the register means the employer can sponsor, not that every role will be. Check the advert and the rules on <a href="https://www.gov.uk/skilled-worker-visa" target="_blank" rel="noopener">gov.uk</a>.</p>
   </section>
 
   <section class="card" id="about">
@@ -159,8 +160,10 @@ function rescore() {
 }
 
 async function refreshMeaning() {
-  const sims = S.profile ? await ctx.meaning() : null;
+  const p = S.profile;
+  const sims = p ? await ctx.meaning() : null;
   if (!live()) return;
+  if (S.profile !== p) return;
   const notes = ctx.notes();
   S.ranked = sims && rank(S.jobs.filter((j) => sims.has(j.id)).map((j) => [j.id, blend({
     sim: sims.get(j.id), fit: S.scores[j.family]?.score || 0, needYears: j.req?.years || 0, cvYears: S.profile.years || 0,
@@ -342,7 +345,7 @@ function renderJobs() {
 
 function renderHeadline() {
   const n = S.jobs.length.toLocaleString('en-GB');
-  if (!S.profile) { $('#headline').textContent = `${n} UK openings, at employers who can sponsor a visa and employers who can't`; return; }
+  if (!S.profile) { $('#headline').textContent = `${n} UK openings, grouped by the kinds of work your skills carry over to`; return; }
   const fit = S.ranked
     ? [...S.ranked.values()].filter((r) => r.tier === 'Strong' || r.tier === 'Good').length
     : S.jobs.filter((j) => (BAND_RANK[strengthOf(j.family)] || 0) >= 2).length;
@@ -363,6 +366,10 @@ function jobCard(j, full = false) {
     const box = matchBox(S.scores[j.family], (c) => S.cl[c]?.name);
     if (box) $('.job-main', li).append(box);
   } else li.dataset.jid = id;
+  if (S.profile && (full || !matchMedia(WIDE).matches)) {
+    const tb = tailorBox(tailorNotes({ title: j.title, employer: j.employer, has: (S.scores[j.family]?.matched || []).map((c) => S.cl[c]?.name).filter(Boolean), missing: (S.scores[j.family]?.missingCore || []).map((c) => S.cl[c]?.name).filter(Boolean), needYears: j.req?.years || 0, cvYears: S.profile.years || 0, noSponsor: !!j.req?.no_sponsor }), { open: full });
+    if (tb) $('.job-main', li).append(tb);
+  }
   $('.job-meta', li).textContent = [j.employer, cityLabel(j, $('#f-city').value), j.salary, j.posted ? `posted ${fmtDate(j.posted)}` : j.first_seen ? `first seen ${fmtDate(j.first_seen)}` : ''].filter(Boolean).join(' · ');
   const b = $('.badges', li);
   if (fam) b.append(el('span', { class: 'badge' }, fam.name));

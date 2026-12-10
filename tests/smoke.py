@@ -1,5 +1,5 @@
 """Browser smoke test: python -I tests/smoke.py [base_url]. Serves docs/ locally unless a URL is given."""
-import functools, http.server, json, shutil, sys, tempfile, threading
+import functools, http.server, json, os, shutil, sys, tempfile, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -30,7 +30,7 @@ def page_for(browser, errors, width=400, init=None):
     if init:
         ctx.add_init_script(init)
     pg = ctx.new_page()
-    pg.on('pageerror', lambda e: errors.append(str(e)))
+    pg.on('pageerror', lambda e: errors.append(str(e) + (os.environ.get('SMOKE_STACK') and str(e.stack) or '')))
     return pg
 
 
@@ -716,7 +716,7 @@ def offline_checks(browser, base):
     errors = []
     ctx = browser.new_context(viewport={'width': 400, 'height': 900}, service_workers='allow')
     pg = ctx.new_page()
-    pg.on('pageerror', lambda e: errors.append(str(e)))
+    pg.on('pageerror', lambda e: errors.append(str(e) + (os.environ.get('SMOKE_STACK') and str(e.stack) or '')))
     pg.goto(base + '#scaleup', wait_until='networkidle')
     pg.evaluate('navigator.serviceWorker.ready.then(() => true)')
     pg.reload(wait_until='networkidle')
@@ -783,6 +783,76 @@ def meaning_checks(browser, base):
 EXTRA.append(meaning_checks)
 
 
+def polish_checks(browser, base):
+    errors = []
+    pg = page_for(browser, errors, width=375, init="localStorage.setItem('jd.tour.done', '1')")
+    for v in ('scaleup', 'transferable', 'eu', 'ukjobs'):
+        pg.goto(base + '#' + v, wait_until='networkidle')
+        pg.wait_for_selector('#jd-view [data-jid]')
+        gap = pg.evaluate("(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('.brand')); return document.querySelector('.top-actions').getBoundingClientRect().left - Math.max(...[...r.getClientRects()].map(x => x.right)); })()")
+        check(gap >= 0, f'{v} on a phone: the title does not run under the header buttons ({gap:.0f}px)')
+        check(no_hscroll(pg), f'{v} on a phone: no sideways scrolling')
+        check(pg.locator('#jd-view .stat').count() == 0, f'{v}: counts read as a sentence, not a row of stat tiles')
+    pg.goto(base + '#scaleup', wait_until='networkidle')
+    check(not pg.locator('#jd-view .view-meta').inner_text().startswith('Updated'), 'the update time is shown once, in the header')
+    pg.set_input_files('#jd-cv-file', str(CV))
+    wait_meaning(pg)
+    first = pg.evaluate("document.querySelector('#jd-view [data-jid]').getBoundingClientRect().top + scrollY")
+    check(first < 900, f'on a phone with a CV, the first role starts within about a screen ({first:.0f}px)')
+    check(not pg.locator('.smart-opt .hint').is_visible(), 'the download note hides once the model is saved')
+    pg.fill('#jd-view #q', 'zzqqxx')
+    pg.wait_for_timeout(400)
+    empty = pg.locator('#jd-view #cards .empty')
+    check('zzqqxx' in empty.inner_text() and 'your CV' not in empty.inner_text(), 'an empty search names the search, not the CV')
+    empty.get_by_role('button', name='Clear search').click()
+    pg.wait_for_timeout(300)
+    check(pg.input_value('#jd-view #q') == '' and pg.locator('#jd-view #cards [data-jid]').count() > 0, 'Clear search brings the roles back')
+    pg.goto(base + '#transferable', wait_until='networkidle')
+    pg.wait_for_selector('#jd-view #jobs .job')
+    order = pg.evaluate("[...document.querySelectorAll('#jd-view .v-tr > *')].map(e => e.id || e.className)")
+    check(order.index('sponsors-section') > order.index('jobs-section'), f'Transferable with a CV: role matches come before the register search ({order})')
+    check(not errors, f'polish: no page errors {errors[:2]}')
+
+
+EXTRA.append(polish_checks)
+
+
+def tailor_checks(browser, base):
+    errors = []
+    pg = page_for(browser, errors, width=1280, init="localStorage.setItem('jd.tour.done', '1')")
+    pg.context.grant_permissions(['clipboard-read', 'clipboard-write'])
+    pg.goto(base + '#scaleup', wait_until='networkidle')
+    pg.wait_for_selector('#jd-view [data-jid]')
+    check(pg.locator('#jd-view .detail .tailor').count() == 0, 'no tailoring notes before a CV is added')
+    pg.set_input_files('#jd-cv-file', str(CV))
+    wait_meaning(pg)
+    for v in ('scaleup', 'eu', 'transferable', 'ukjobs'):
+        pg.goto(base + '#' + v, wait_until='networkidle')
+        pg.wait_for_selector('#jd-view [data-jid] .pick')
+        pg.locator('#jd-view [data-jid] .pick').first.click()
+        box = pg.locator('#jd-view .detail .tailor')
+        box.first.wait_for(timeout=5000)
+        check(box.count() == 1 and 'Tailor your CV for this role' in box.inner_text(), f'{v}: the open role has tailoring notes')
+    box.get_by_role('button', name='Copy notes').click()
+    pg.wait_for_timeout(300)
+    clip = pg.evaluate('navigator.clipboard.readText()')
+    check(clip.startswith('Tailoring notes: '), f'Copy notes puts plain text on the clipboard ({clip[:40]!r})')
+    phone = page_for(browser, errors, width=375, init="localStorage.setItem('jd.tour.done', '1')")
+    phone.goto(base + '#scaleup', wait_until='networkidle')
+    phone.set_input_files('#jd-cv-file', str(CV))
+    wait_meaning(phone)
+    for v in ('scaleup', 'transferable', 'ukjobs'):
+        phone.goto(base + '#' + v, wait_until='networkidle')
+        phone.wait_for_selector('#jd-view [data-jid]')
+        notes = phone.locator('#jd-view [data-jid] details.tailor').first
+        folded = notes.get_attribute('open') is None
+        notes.locator('summary').click()
+        check(folded and 'Copy notes' in notes.inner_text(), f'{v} on a phone: each role has folded tailoring notes that open')
+    check(not errors, f'tailoring: no page errors {errors[:2]}')
+
+
+EXTRA.append(tailor_checks)
+
 def main():
     base = sys.argv[1] if len(sys.argv) > 1 else None
     srv = None
@@ -794,8 +864,10 @@ def main():
         carry_over_checks(browser, base)
         if srv:
             missing_data_checks(browser)
+        only = os.environ.get('SMOKE_ONLY')
         for fn in EXTRA:
-            fn(browser, base)
+            if not only or fn.__name__ in only.split(','):
+                fn(browser, base)
         browser.close()
     if srv:
         srv.shutdown()

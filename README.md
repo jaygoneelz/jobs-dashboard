@@ -13,6 +13,10 @@ On Android, open it in Chrome → ⋮ → **Install app**. Link straight to a da
 ## Features
 
 - One CV upload ranks roles on every dashboard. The CV is read in your browser (pdf.js, mammoth) and never uploaded. Only the extracted skills, skill groups and level are kept, and **Remove CV** clears them.
+- **Matching by meaning:** a small language model (all-MiniLM-L6-v2, hosted here, about 20 MB to download once) compares what each role involves with your CV, in your browser. The daily run builds each advert's fingerprint. It can be switched off, and then roles are ranked by skills only. On the judged test set in `tests/eval`, it puts about 4.3 good fits in the top 10, against 1 to 2.7 for keyword matching.
+- **Requirement checks:** adverts are read for minimum years of experience and "no sponsorship" statements. Roles asking for more years than your CV shows move down and carry a warning.
+- **Tailored CV notes:** every role says which of your skills to lead with, what the advert mentions that your CV doesn't show, and any years or sponsorship catch. Copy them as plain text.
+- **Not for me:** hide a role with a reason (wrong kind of work, too senior or junior, wrong place, not this employer) and similar roles move down.
 - **Split view** on wide screens: the list on the left, the picked role's details on the right. Up/Down arrows (or j/k) move through roles.
 - **Visa salary check:** roles whose advertised pay is below the Skilled Worker (£41,700, or £33,400 for new entrants) or Scale-up (£39,100) minimum are flagged and can be filtered out. The occupation's going rate can be higher.
 - **Application tracker (My list):** move each role through Saved, Applied, Interview, Offer and Rejected, add notes, and get a nudge to follow up 10 days after applying. CSV export.
@@ -53,10 +57,11 @@ python scrapers/run_all.py                  # refresh all three datasets
 ## Tests
 
 ```bash
-node --test 'tests/*.test.mjs'              # shared logic: job format, storage carry-over, CV profile, scoring, sponsor search
+node --test 'tests/*.test.mjs'              # shared logic: job format, storage, CV profile, scoring, feedback, tailoring notes
 node tests/test_match.cjs samples/cv_game_developer.txt
-python -m pytest tests/test_run_all.py      # daily runner isolation
+python -m pytest tests                      # daily runner, scrapers, requirement extraction, security rules
 python tests/smoke.py                       # browser checks (needs Playwright and Chrome)
+python tests/eval/evaluate.py               # matching quality against the judged test set
 ```
 
 ## Good to know
