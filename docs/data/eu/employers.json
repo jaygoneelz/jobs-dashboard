@@ -139,7 +139,7 @@
 "Country": "Germany",
 "ATS": "Recruitee",
 "Board": "https://bonial.recruitee.com",
-"Roles": 6,
+"Roles": 5,
 "Status": "ok",
 "Register": ""
 },
@@ -157,7 +157,7 @@
 "Country": "Germany",
 "ATS": "Personio",
 "Board": "https://capmo.jobs.personio.de",
-"Roles": 9,
+"Roles": 8,
 "Status": "ok",
 "Register": ""
 },
@@ -211,7 +211,7 @@
 "Country": "Germany",
 "ATS": "Recruitee",
 "Board": "https://epilot.recruitee.com",
-"Roles": 8,
+"Roles": 9,
 "Status": "ok",
 "Register": ""
 },
@@ -337,7 +337,7 @@
 "Country": "Germany",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/n26",
-"Roles": 21,
+"Roles": 20,
 "Status": "ok",
 "Register": ""
 },
@@ -346,7 +346,7 @@
 "Country": "Germany",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/navvis",
-"Roles": 19,
+"Roles": 21,
 "Status": "ok",
 "Register": ""
 },
@@ -364,7 +364,7 @@
 "Country": "Germany",
 "ATS": "Personio",
 "Board": "https://pair.jobs.personio.de",
-"Roles": 12,
+"Roles": 13,
 "Status": "ok",
 "Register": ""
 },
@@ -445,7 +445,7 @@
 "Country": "Germany",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/statista",
-"Roles": 18,
+"Roles": 17,
 "Status": "ok",
 "Register": ""
 },
@@ -715,7 +715,7 @@
 "Country": "Netherlands",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/openup",
-"Roles": 11,
+"Roles": 12,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -760,7 +760,7 @@
 "Country": "Netherlands",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/redwoodsoftware",
-"Roles": 8,
+"Roles": 9,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -868,7 +868,7 @@
 "Country": "Netherlands",
 "ATS": "Recruitee",
 "Board": "https://dpgmedia.recruitee.com",
-"Roles": 45,
+"Roles": 49,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -877,7 +877,7 @@
 "Country": "Netherlands",
 "ATS": "Recruitee",
 "Board": "https://rtl.recruitee.com",
-"Roles": 4,
+"Roles": 5,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
