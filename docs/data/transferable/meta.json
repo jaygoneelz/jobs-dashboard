@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-10T21:27+00:00",
- "roles": 1572,
- "sponsor_roles": 531,
+ "updated": "2026-12-11T22:29+00:00",
+ "roles": 1563,
+ "sponsor_roles": 529,
  "boards": {
   "total": 357,
   "ok": 356,
@@ -13,26 +13,26 @@
   {
    "name": "Reed",
    "status": "ok",
-   "roles": 3178,
+   "roles": 3183,
    "calls": 68
   },
   {
    "name": "NHS Jobs",
    "status": "ok",
-   "roles": 222,
+   "roles": 216,
    "calls": 133
   },
   {
    "name": "Universities",
    "status": "ok",
-   "roles": 23,
+   "roles": 20,
    "feeds": 26,
    "failed": []
   }
  ],
  "register": {
-  "url": "https://assets.publishing.service.gov.uk/media/6b1a9b1c03ce23c9c0f8b36d/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-10.csv",
-  "date": "2026-12-10"
+  "url": "https://assets.publishing.service.gov.uk/media/6b1bbe9432c9f5eec411ede7/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-11.csv",
+  "date": "2026-12-11"
  },
  "taxonomy_version": "2026-12-03",
  "fingerprints": "ok"

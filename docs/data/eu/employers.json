@@ -238,7 +238,7 @@
 "Country": "Germany",
 "ATS": "Lever",
 "Board": "https://jobs.lever.co/finn",
-"Roles": 28,
+"Roles": 31,
 "Status": "ok",
 "Register": ""
 },
@@ -346,7 +346,7 @@
 "Country": "Germany",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/navvis",
-"Roles": 21,
+"Roles": 22,
 "Status": "ok",
 "Register": ""
 },
@@ -445,7 +445,7 @@
 "Country": "Germany",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/statista",
-"Roles": 17,
+"Roles": 15,
 "Status": "ok",
 "Register": ""
 },
@@ -472,7 +472,7 @@
 "Country": "Germany",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/the-exploration-company",
-"Roles": 72,
+"Roles": 70,
 "Status": "ok",
 "Register": ""
 },
