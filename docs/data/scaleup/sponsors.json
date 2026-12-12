@@ -56,8 +56,8 @@
 "In scope": "No (non-tech)",
 "ATS": "Not checked",
 "Careers URL": "https://www.amicuslaw.co.uk/",
-"Notes": "Roles found on job portals: 8 on Reed",
-"UK jobs": 8
+"Notes": "Roles found on job portals: 7 on Reed",
+"UK jobs": 7
 },
 {
 "Sponsor": "ARL Services (UK) Limited",
@@ -368,8 +368,8 @@
 "In scope": "Yes",
 "ATS": "Workday (Everfox)",
 "Careers URL": "https://www.everfox.com/about/careers/",
-"Notes": "Last run failed (error: HTTP Error 429: Too Many Requests); showing last known roles",
-"UK jobs": 0
+"Notes": "Scraped",
+"UK jobs": 13
 },
 {
 "Sponsor": "Goaco Group Ltd",
@@ -429,7 +429,7 @@
 "ATS": "Greenhouse",
 "Careers URL": "https://www.gymshark.com/pages/careers",
 "Notes": "Scraped",
-"UK jobs": 2
+"UK jobs": 1
 },
 {
 "Sponsor": "H & S CONSTRUCTION (SOT) LIMITED",

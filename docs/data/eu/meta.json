@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-11T22:43+00:00",
+ "updated_at": "2026-12-12T21:22+00:00",
  "roles": 325,
  "out_of_scope_skipped": 352,
- "new_today": 3,
- "closed_since_last_run": 4,
+ "new_today": 2,
+ "closed_since_last_run": 2,
  "boards_ok": 90,
  "boards_failed": [
   "Chimera Entertainment",
@@ -25,9 +25,9 @@
  "dete_register": "https://enterprise.gov.ie/en/publications/publication-files/employment-permits-issued-to-companies-2026.xlsx",
  "register_errors": {},
  "by_country": {
-  "Germany": 210,
+  "Germany": 211,
   "Netherlands": 68,
-  "Ireland": 20,
+  "Ireland": 19,
   "Finland": 11,
   "Gibraltar": 16
  }

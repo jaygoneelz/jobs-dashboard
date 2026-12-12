@@ -67,7 +67,7 @@
 "Country": "Germany",
 "ATS": "Personio",
 "Board": "https://aesir.jobs.personio.de",
-"Roles": 9,
+"Roles": 10,
 "Status": "ok",
 "Register": ""
 },
@@ -472,7 +472,7 @@
 "Country": "Germany",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/the-exploration-company",
-"Roles": 70,
+"Roles": 71,
 "Status": "ok",
 "Register": ""
 },
@@ -643,7 +643,7 @@
 "Country": "Netherlands",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/grafanalabs",
-"Roles": 63,
+"Roles": 61,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },

@@ -1,31 +1,29 @@
 {
- "updated": "2026-12-11T22:29+00:00",
- "roles": 1563,
- "sponsor_roles": 529,
+ "updated": "2026-12-12T21:07+00:00",
+ "roles": 1559,
+ "sponsor_roles": 526,
  "boards": {
   "total": 357,
-  "ok": 356,
-  "failed": [
-   "Garrison Technology Ltd"
-  ]
+  "ok": 357,
+  "failed": []
  },
  "portals": [
   {
    "name": "Reed",
    "status": "ok",
-   "roles": 3183,
+   "roles": 3189,
    "calls": 68
   },
   {
    "name": "NHS Jobs",
    "status": "ok",
-   "roles": 216,
+   "roles": 209,
    "calls": 133
   },
   {
    "name": "Universities",
    "status": "ok",
-   "roles": 20,
+   "roles": 22,
    "feeds": 26,
    "failed": []
   }
