@@ -1,17 +1,19 @@
 {
- "updated": "2026-12-12T21:07+00:00",
- "roles": 1559,
- "sponsor_roles": 526,
+ "updated": "2026-12-13T20:26+00:00",
+ "roles": 1557,
+ "sponsor_roles": 523,
  "boards": {
   "total": 357,
-  "ok": 357,
-  "failed": []
+  "ok": 356,
+  "failed": [
+   "Garrison Technology Ltd"
+  ]
  },
  "portals": [
   {
    "name": "Reed",
    "status": "ok",
-   "roles": 3189,
+   "roles": 3214,
    "calls": 68
   },
   {
