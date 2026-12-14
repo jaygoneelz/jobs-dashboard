@@ -56,8 +56,8 @@
 "In scope": "No (non-tech)",
 "ATS": "Not checked",
 "Careers URL": "https://www.amicuslaw.co.uk/",
-"Notes": "Roles found on job portals: 7 on Reed",
-"UK jobs": 7
+"Notes": "Roles found on job portals: 9 on Reed",
+"UK jobs": 9
 },
 {
 "Sponsor": "ARL Services (UK) Limited",
@@ -141,7 +141,7 @@
 "ATS": "Teamtailor",
 "Careers URL": "https://breathebatteries.com/careers",
 "Notes": "Scraped",
-"UK jobs": 2
+"UK jobs": 1
 },
 {
 "Sponsor": "Business Insurance Solutions Limited",
@@ -201,7 +201,7 @@
 "ATS": "Workable",
 "Careers URL": "https://clearjunction.com",
 "Notes": "Scraped",
-"UK jobs": 2
+"UK jobs": 1
 },
 {
 "Sponsor": "CodeBase Ltd",
@@ -296,7 +296,7 @@
 "In scope": "Unclear",
 "ATS": "None found",
 "Careers URL": "",
-"Notes": "Could not identify company website",
+"Notes": "No longer on the Scale-up register. Could not identify company website",
 "UK jobs": 0
 },
 {
@@ -309,7 +309,7 @@
 "ATS": "Recruitee",
 "Careers URL": "https://www.ember.to/careers/",
 "Notes": "Scraped",
-"UK jobs": 16
+"UK jobs": 17
 },
 {
 "Sponsor": "ESTE MEDICAL GROUP (LEEDS) LTD",
@@ -489,7 +489,7 @@
 "ATS": "Ashby",
 "Careers URL": "https://www.hyperexponential.com/careers",
 "Notes": "Scraped",
-"UK jobs": 24
+"UK jobs": 25
 },
 {
 "Sponsor": "I-Net Software Solutions",
@@ -693,7 +693,7 @@
 "ATS": "Ashby",
 "Careers URL": "https://www.plentific.com/careers/",
 "Notes": "Scraped",
-"UK jobs": 11
+"UK jobs": 10
 },
 {
 "Sponsor": "Porter Bathroom Ltd",
@@ -765,7 +765,7 @@
 "ATS": "Greenhouse",
 "Careers URL": "https://refeyn.com/careers",
 "Notes": "Scraped",
-"UK jobs": 5
+"UK jobs": 6
 },
 {
 "Sponsor": "Revalue Nature Ltd",
@@ -1029,7 +1029,7 @@
 "ATS": "Greenhouse",
 "Careers URL": "https://veramed.com/careers/",
 "Notes": "Scraped",
-"UK jobs": 9
+"UK jobs": 7
 },
 {
 "Sponsor": "VERTEX FM UK LTD",
@@ -1125,6 +1125,18 @@
 "ATS": "Not checked",
 "Careers URL": "",
 "Notes": "Outside tech / gaming scope",
+"UK jobs": 0
+},
+{
+"Sponsor": "Nous For Your House Limited",
+"Town/City": "London",
+"Rating": "Worker (A rating)",
+"Route": "Scale-up",
+"Sector": "Unknown",
+"In scope": "New",
+"ATS": "Not mapped",
+"Careers URL": "",
+"Notes": "New on the register: careers page not mapped yet",
 "UK jobs": 0
 }
 ]

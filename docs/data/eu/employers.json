@@ -67,7 +67,7 @@
 "Country": "Germany",
 "ATS": "Personio",
 "Board": "https://aesir.jobs.personio.de",
-"Roles": 10,
+"Roles": 9,
 "Status": "ok",
 "Register": ""
 },
@@ -211,7 +211,7 @@
 "Country": "Germany",
 "ATS": "Recruitee",
 "Board": "https://epilot.recruitee.com",
-"Roles": 9,
+"Roles": 10,
 "Status": "ok",
 "Register": ""
 },
@@ -229,7 +229,7 @@
 "Country": "Germany",
 "ATS": "Recruitee",
 "Board": "https://fashioncloudgmbh.recruitee.com",
-"Roles": 0,
+"Roles": 1,
 "Status": "ok",
 "Register": ""
 },
@@ -238,7 +238,7 @@
 "Country": "Germany",
 "ATS": "Lever",
 "Board": "https://jobs.lever.co/finn",
-"Roles": 31,
+"Roles": 32,
 "Status": "ok",
 "Register": ""
 },
@@ -337,7 +337,7 @@
 "Country": "Germany",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/n26",
-"Roles": 20,
+"Roles": 19,
 "Status": "ok",
 "Register": ""
 },
@@ -373,7 +373,7 @@
 "Country": "Germany",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/flexport",
-"Roles": 28,
+"Roles": 29,
 "Status": "ok",
 "Register": ""
 },
@@ -535,7 +535,7 @@
 "Country": "Ireland",
 "ATS": "Personio",
 "Board": "https://keelvar.jobs.personio.de",
-"Roles": 1,
+"Roles": 2,
 "Status": "ok",
 "Register": "4 Irish permits in 2026"
 },
@@ -562,7 +562,7 @@
 "Country": "Ireland",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/wayflyer",
-"Roles": 4,
+"Roles": 5,
 "Status": "ok",
 "Register": "3 Irish permits in 2026"
 },
@@ -580,7 +580,7 @@
 "Country": "Netherlands",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/gen-digital",
-"Roles": 3,
+"Roles": 2,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -823,7 +823,7 @@
 "Country": "Netherlands",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/vio",
-"Roles": 11,
+"Roles": 10,
 "Status": "ok",
 "Register": "Not on IND register"
 },
@@ -832,7 +832,7 @@
 "Country": "Netherlands",
 "ATS": "Lever",
 "Board": "https://jobs.lever.co/watchguard",
-"Roles": 5,
+"Roles": 4,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -868,7 +868,7 @@
 "Country": "Netherlands",
 "ATS": "Recruitee",
 "Board": "https://dpgmedia.recruitee.com",
-"Roles": 47,
+"Roles": 45,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -877,7 +877,7 @@
 "Country": "Netherlands",
 "ATS": "Recruitee",
 "Board": "https://rtl.recruitee.com",
-"Roles": 5,
+"Roles": 4,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -904,7 +904,7 @@
 "Country": "Gibraltar",
 "ATS": "SmartRecruiters",
 "Board": "https://jobs.smartrecruiters.com/Entain",
-"Roles": 12,
+"Roles": 14,
 "Status": "ok",
 "Register": ""
 },
