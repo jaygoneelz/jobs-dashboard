@@ -1,11 +1,12 @@
 {
- "updated": "2026-12-14T23:30+00:00",
- "roles": 1541,
- "sponsor_roles": 511,
+ "updated": "2026-12-16T01:44+00:00",
+ "roles": 1725,
+ "sponsor_roles": 529,
  "boards": {
   "total": 357,
-  "ok": 356,
+  "ok": 355,
   "failed": [
+   "Chief AI Ltd",
    "Garrison Technology Ltd"
   ]
  },
@@ -13,13 +14,13 @@
   {
    "name": "Reed",
    "status": "ok",
-   "roles": 3168,
+   "roles": 3011,
    "calls": 68
   },
   {
    "name": "NHS Jobs",
    "status": "ok",
-   "roles": 192,
+   "roles": 182,
    "calls": 133
   },
   {
@@ -33,8 +34,8 @@
   }
  ],
  "register": {
-  "url": "https://assets.publishing.service.gov.uk/media/6b1fb326aa474bcabefc4711/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-14.csv",
-  "date": "2026-12-14"
+  "url": "https://assets.publishing.service.gov.uk/media/6b20ff46b6e89f8fa432d1ea/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-15.csv",
+  "date": "2026-12-15"
  },
  "taxonomy_version": "2026-12-03",
  "fingerprints": "ok"
