@@ -1,32 +1,31 @@
 {
- "updated": "2026-12-16T01:44+00:00",
- "roles": 1725,
- "sponsor_roles": 529,
+ "updated": "2026-12-16T16:28+00:00",
+ "roles": 1736,
+ "sponsor_roles": 547,
  "boards": {
   "total": 357,
-  "ok": 355,
+  "ok": 356,
   "failed": [
-   "Chief AI Ltd",
-   "Garrison Technology Ltd"
+   "Chief AI Ltd"
   ]
  },
  "portals": [
   {
    "name": "Reed",
    "status": "ok",
-   "roles": 3011,
+   "roles": 3017,
    "calls": 68
   },
   {
    "name": "NHS Jobs",
    "status": "ok",
-   "roles": 182,
+   "roles": 185,
    "calls": 133
   },
   {
    "name": "Universities",
    "status": "ok",
-   "roles": 25,
+   "roles": 27,
    "feeds": 26,
    "failed": [
     "Harper Adams University"
@@ -34,8 +33,8 @@
   }
  ],
  "register": {
-  "url": "https://assets.publishing.service.gov.uk/media/6b20ff46b6e89f8fa432d1ea/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-15.csv",
-  "date": "2026-12-15"
+  "url": "https://assets.publishing.service.gov.uk/media/6b22536279d576f302ed2728/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-16.csv",
+  "date": "2026-12-16"
  },
  "taxonomy_version": "2026-12-03",
  "fingerprints": "ok"

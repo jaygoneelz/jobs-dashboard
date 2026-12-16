@@ -56,8 +56,8 @@
 "In scope": "No (non-tech)",
 "ATS": "Not checked",
 "Careers URL": "https://www.amicuslaw.co.uk/",
-"Notes": "Roles found on job portals: 7 on Reed",
-"UK jobs": 7
+"Notes": "Roles found on job portals: 8 on Reed",
+"UK jobs": 8
 },
 {
 "Sponsor": "ARL Services (UK) Limited",
@@ -225,7 +225,7 @@
 "ATS": "Factorial",
 "Careers URL": "https://cognitive-credit.factorial.com/",
 "Notes": "Scraped",
-"UK jobs": 5
+"UK jobs": 3
 },
 {
 "Sponsor": "Community Fibre Limited",
@@ -237,7 +237,7 @@
 "ATS": "Teamtailor",
 "Careers URL": "https://communityfibre.co.uk/careers",
 "Notes": "Scraped",
-"UK jobs": 6
+"UK jobs": 5
 },
 {
 "Sponsor": "County Homesearch International Ltd",
@@ -309,7 +309,7 @@
 "ATS": "Recruitee",
 "Careers URL": "https://www.ember.to/careers/",
 "Notes": "Scraped",
-"UK jobs": 18
+"UK jobs": 19
 },
 {
 "Sponsor": "ESTE MEDICAL GROUP (LEEDS) LTD",
@@ -368,8 +368,8 @@
 "In scope": "Yes",
 "ATS": "Workday (Everfox)",
 "Careers URL": "https://www.everfox.com/about/careers/",
-"Notes": "Last run failed (error: HTTP Error 429: Too Many Requests); showing last known roles",
-"UK jobs": 0
+"Notes": "Scraped",
+"UK jobs": 13
 },
 {
 "Sponsor": "Goaco Group Ltd",
@@ -489,7 +489,7 @@
 "ATS": "Ashby",
 "Careers URL": "https://www.hyperexponential.com/careers",
 "Notes": "Scraped",
-"UK jobs": 25
+"UK jobs": 24
 },
 {
 "Sponsor": "I-Net Software Solutions",
