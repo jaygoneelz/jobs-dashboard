@@ -49,7 +49,7 @@
 "Country": "Finland",
 "ATS": "Teamtailor",
 "Board": "https://starship.teamtailor.com",
-"Roles": 3,
+"Roles": 2,
 "Status": "ok",
 "Register": ""
 },
@@ -139,7 +139,7 @@
 "Country": "Germany",
 "ATS": "Recruitee",
 "Board": "https://bonial.recruitee.com",
-"Roles": 6,
+"Roles": 4,
 "Status": "ok",
 "Register": ""
 },
@@ -211,7 +211,7 @@
 "Country": "Germany",
 "ATS": "Recruitee",
 "Board": "https://epilot.recruitee.com",
-"Roles": 10,
+"Roles": 9,
 "Status": "ok",
 "Register": ""
 },
@@ -238,7 +238,7 @@
 "Country": "Germany",
 "ATS": "Lever",
 "Board": "https://jobs.lever.co/finn",
-"Roles": 34,
+"Roles": 33,
 "Status": "ok",
 "Register": ""
 },
@@ -310,7 +310,7 @@
 "Country": "Germany",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/lemon-markets",
-"Roles": 10,
+"Roles": 9,
 "Status": "ok",
 "Register": ""
 },
@@ -337,7 +337,7 @@
 "Country": "Germany",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/n26",
-"Roles": 23,
+"Roles": 21,
 "Status": "ok",
 "Register": ""
 },
@@ -373,7 +373,7 @@
 "Country": "Germany",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/flexport",
-"Roles": 29,
+"Roles": 28,
 "Status": "ok",
 "Register": ""
 },
@@ -499,7 +499,7 @@
 "Country": "Germany",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/wargamingen",
-"Roles": 1,
+"Roles": 0,
 "Status": "ok",
 "Register": ""
 },
@@ -562,7 +562,7 @@
 "Country": "Ireland",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/wayflyer",
-"Roles": 6,
+"Roles": 7,
 "Status": "ok",
 "Register": "3 Irish permits in 2026"
 },
@@ -580,7 +580,7 @@
 "Country": "Netherlands",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/gen-digital",
-"Roles": 3,
+"Roles": 4,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -643,7 +643,7 @@
 "Country": "Netherlands",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/grafanalabs",
-"Roles": 60,
+"Roles": 57,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -733,7 +733,7 @@
 "Country": "Netherlands",
 "ATS": "Lever",
 "Board": "https://jobs.lever.co/protolabs",
-"Roles": 6,
+"Roles": 7,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -832,7 +832,7 @@
 "Country": "Netherlands",
 "ATS": "Lever",
 "Board": "https://jobs.lever.co/watchguard",
-"Roles": 4,
+"Roles": 6,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
