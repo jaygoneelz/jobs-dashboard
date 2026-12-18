@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-12-17T11:54+00:00",
- "register_date": "2026-12-17",
- "register_url": "https://assets.publishing.service.gov.uk/media/6b23af53151adcdc01d0c9b5/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-17.csv",
+ "updated_at": "2026-12-18T11:35+00:00",
+ "register_date": "2026-12-18",
+ "register_url": "https://assets.publishing.service.gov.uk/media/6b24f791e5a4867a05ed28e4/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-18.csv",
  "register_error": "",
- "roles": 139,
- "new_today": 0,
- "closed_since_last_run": 76,
+ "roles": 142,
+ "new_today": 4,
+ "closed_since_last_run": 1,
  "sources_ok": 23,
  "sources_failed": [
   "Garrison Technology Ltd",
@@ -14,5 +14,5 @@
  "portals": [
   "Reed"
  ],
- "portal_roles": 7
+ "portal_roles": 10
 }
