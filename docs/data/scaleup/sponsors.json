@@ -56,8 +56,8 @@
 "In scope": "No (non-tech)",
 "ATS": "Not checked",
 "Careers URL": "https://www.amicuslaw.co.uk/",
-"Notes": "Roles found on job portals: 10 on Reed",
-"UK jobs": 10
+"Notes": "Roles found on job portals: 11 on Reed",
+"UK jobs": 11
 },
 {
 "Sponsor": "ARL Services (UK) Limited",
@@ -368,8 +368,8 @@
 "In scope": "Yes",
 "ATS": "Workday (Everfox)",
 "Careers URL": "https://www.everfox.com/about/careers/",
-"Notes": "Last run failed (error: HTTP Error 429: Too Many Requests); showing last known roles",
-"UK jobs": 0
+"Notes": "Scraped",
+"UK jobs": 13
 },
 {
 "Sponsor": "Goaco Group Ltd",
@@ -393,7 +393,7 @@
 "ATS": "Greenhouse",
 "Careers URL": "https://cutover.com/careers",
 "Notes": "Scraped",
-"UK jobs": 0
+"UK jobs": 1
 },
 {
 "Sponsor": "Guardian North West Ltd",
@@ -489,7 +489,7 @@
 "ATS": "Ashby",
 "Careers URL": "https://www.hyperexponential.com/careers",
 "Notes": "Scraped",
-"UK jobs": 24
+"UK jobs": 25
 },
 {
 "Sponsor": "I-Net Software Solutions",
@@ -765,7 +765,7 @@
 "ATS": "Greenhouse",
 "Careers URL": "https://refeyn.com/careers",
 "Notes": "Scraped",
-"UK jobs": 6
+"UK jobs": 7
 },
 {
 "Sponsor": "Revalue Nature Ltd",

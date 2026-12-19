@@ -1,13 +1,14 @@
 {
- "updated": "2026-12-18T11:44+00:00",
- "roles": 1722,
- "sponsor_roles": 547,
+ "updated": "2026-12-19T11:05+00:00",
+ "roles": 1745,
+ "sponsor_roles": 570,
  "boards": {
   "total": 357,
-  "ok": 354,
+  "ok": 353,
   "failed": [
    "Chief AI Ltd",
    "Garrison Technology Ltd",
+   "Momentum Data Ltd",
    "Square Enix Ltd"
   ]
  },
@@ -15,22 +16,21 @@
   {
    "name": "Reed",
    "status": "ok",
-   "roles": 3031,
+   "roles": 3027,
    "calls": 68
   },
   {
    "name": "NHS Jobs",
    "status": "ok",
-   "roles": 217,
+   "roles": 204,
    "calls": 133
   },
   {
    "name": "Universities",
    "status": "ok",
-   "roles": 27,
+   "roles": 41,
    "feeds": 26,
    "failed": [
-    "University of Nottingham",
     "Harper Adams University"
    ]
   }
