@@ -445,7 +445,7 @@
 "Country": "Germany",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/statista",
-"Roles": 5,
+"Roles": 8,
 "Status": "ok",
 "Register": ""
 },
@@ -643,7 +643,7 @@
 "Country": "Netherlands",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/grafanalabs",
-"Roles": 54,
+"Roles": 48,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -805,7 +805,7 @@
 "Country": "Netherlands",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/stream",
-"Roles": 5,
+"Roles": 4,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
