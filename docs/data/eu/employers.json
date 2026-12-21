@@ -220,7 +220,7 @@
 "Country": "Germany",
 "ATS": "Personio",
 "Board": "https://eurowings-digital.jobs.personio.de",
-"Roles": 1,
+"Roles": 2,
 "Status": "ok",
 "Register": ""
 },
@@ -310,7 +310,7 @@
 "Country": "Germany",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/lemon-markets",
-"Roles": 9,
+"Roles": 11,
 "Status": "ok",
 "Register": ""
 },
@@ -337,7 +337,7 @@
 "Country": "Germany",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/n26",
-"Roles": 20,
+"Roles": 19,
 "Status": "ok",
 "Register": ""
 },
@@ -346,7 +346,7 @@
 "Country": "Germany",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/navvis",
-"Roles": 23,
+"Roles": 22,
 "Status": "ok",
 "Register": ""
 },
@@ -355,7 +355,7 @@
 "Country": "Germany",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/orbem",
-"Roles": 5,
+"Roles": 6,
 "Status": "ok",
 "Register": ""
 },
@@ -364,7 +364,7 @@
 "Country": "Germany",
 "ATS": "Personio",
 "Board": "https://pair.jobs.personio.de",
-"Roles": 10,
+"Roles": 9,
 "Status": "ok",
 "Register": ""
 },
@@ -373,7 +373,7 @@
 "Country": "Germany",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/flexport",
-"Roles": 26,
+"Roles": 28,
 "Status": "ok",
 "Register": ""
 },
@@ -445,7 +445,7 @@
 "Country": "Germany",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/statista",
-"Roles": 8,
+"Roles": 6,
 "Status": "ok",
 "Register": ""
 },
@@ -472,7 +472,7 @@
 "Country": "Germany",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/the-exploration-company",
-"Roles": 68,
+"Roles": 67,
 "Status": "ok",
 "Register": ""
 },
@@ -553,7 +553,7 @@
 "Country": "Ireland",
 "ATS": "Workable",
 "Board": "https://apply.workable.com/storytoys",
-"Roles": 1,
+"Roles": 2,
 "Status": "ok",
 "Register": "No Irish permits in 2026"
 },
@@ -688,7 +688,7 @@
 "Country": "Netherlands",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/jamf",
-"Roles": 2,
+"Roles": 3,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -805,7 +805,7 @@
 "Country": "Netherlands",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/stream",
-"Roles": 4,
+"Roles": 3,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -868,7 +868,7 @@
 "Country": "Netherlands",
 "ATS": "Recruitee",
 "Board": "https://dpgmedia.recruitee.com",
-"Roles": 40,
+"Roles": 38,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },

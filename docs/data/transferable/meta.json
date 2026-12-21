@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-20T11:14+00:00",
- "roles": 1743,
- "sponsor_roles": 563,
+ "updated": "2026-12-21T13:37+00:00",
+ "roles": 1754,
+ "sponsor_roles": 555,
  "boards": {
   "total": 357,
   "ok": 353,
@@ -16,19 +16,19 @@
   {
    "name": "Reed",
    "status": "ok",
-   "roles": 3046,
+   "roles": 3038,
    "calls": 68
   },
   {
    "name": "NHS Jobs",
    "status": "ok",
-   "roles": 210,
+   "roles": 209,
    "calls": 133
   },
   {
    "name": "Universities",
    "status": "ok",
-   "roles": 41,
+   "roles": 44,
    "feeds": 26,
    "failed": [
     "Harper Adams University"
@@ -36,8 +36,8 @@
   }
  ],
  "register": {
-  "url": "https://assets.publishing.service.gov.uk/media/6b24f791e5a4867a05ed28e4/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-18.csv",
-  "date": "2026-12-18"
+  "url": "https://assets.publishing.service.gov.uk/media/6b28e710963d6bb841d0cb38/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-21.csv",
+  "date": "2026-12-21"
  },
  "taxonomy_version": "2026-12-03",
  "fingerprints": "ok"

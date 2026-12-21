@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-20T11:29+00:00",
- "roles": 289,
- "out_of_scope_skipped": 332,
- "new_today": 1,
- "closed_since_last_run": 7,
+ "updated_at": "2026-12-21T13:52+00:00",
+ "roles": 287,
+ "out_of_scope_skipped": 333,
+ "new_today": 3,
+ "closed_since_last_run": 5,
  "boards_ok": 90,
  "boards_failed": [
   "Chimera Entertainment",
@@ -26,7 +26,7 @@
  "register_errors": {},
  "by_country": {
   "Germany": 191,
-  "Netherlands": 53,
+  "Netherlands": 51,
   "Ireland": 16,
   "Finland": 10,
   "Gibraltar": 19
