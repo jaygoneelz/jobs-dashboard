@@ -69,13 +69,13 @@ def test_jobs_ac_uk_failures_are_reported(monkeypatch):
     jobs, rows, failed = TR.run_feeds()
     row = next(r for r in rows if r['name'] == 'jobs.ac.uk')
     assert row['status'].startswith('error: parse failure') and row['roles'] == 0
-    assert 'jobs.ac.uk' in failed
+    assert {'jobs.ac.uk'}.issubset(failed)
 
     def down():
         raise RuntimeError('HTTP Error 503')
     monkeypatch.setattr(TR, 'run_acuk', down)
     jobs, rows, failed = TR.run_feeds()
-    assert next(r for r in rows if r['name'] == 'jobs.ac.uk')['status'].startswith('error: ') and 'jobs.ac.uk' in failed
+    assert next(r for r in rows if r['name'] == 'jobs.ac.uk')['status'].startswith('error: ') and {'jobs.ac.uk'}.issubset(failed)
 
 
 def test_university_list_is_real():
