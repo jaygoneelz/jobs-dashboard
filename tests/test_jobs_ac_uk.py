@@ -8,6 +8,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scrapers' / 'transferable'))
 import update as TR
 
+sys.path.insert(0, str(ROOT / 'scrapers'))
+import jobs_ac_uk as ACUK
+
 PAGE = (ROOT / 'tests' / 'fixtures' / 'jobs_ac_uk_search.html').read_text(encoding='utf-8')
 TODAY = date(2026, 12, 22)
 
@@ -46,7 +49,7 @@ def test_dates_cross_the_year_boundary():
     ('02', 'Jan', date(2027, 1, 3), '2027-01-02'),
 ])
 def test_posted_is_on_or_before_today(day, month, today, posted):
-    assert TR.acuk_date(f'{day} {month}', today) == posted
+    assert ACUK.parse_date(f'{day} {month}', today) == posted
 
 
 @pytest.mark.parametrize('closes,posted,expected', [
@@ -55,7 +58,7 @@ def test_posted_is_on_or_before_today(day, month, today, posted):
     ('10 Feb', '2027-01-02', '2027-02-10'),
 ])
 def test_closing_is_on_or_after_posted(closes, posted, expected):
-    assert TR.acuk_date(closes, date.fromisoformat(posted), after=True) == expected
+    assert ACUK.parse_date(closes, date.fromisoformat(posted), after=True) == expected
 
 
 def test_rows_keep_the_schema_and_drop_overseas_and_academic_posts():

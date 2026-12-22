@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scrub import scrub
+import jobs_ac_uk as acuk
 
 HERE = Path(__file__).resolve().parent
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'
@@ -16,7 +17,7 @@ UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 
 COUNTRY_TERMS = {
     'Germany': 'germany|deutschland|berlin|munich|münchen|muenchen|hamburg|cologne|köln|koeln|frankfurt|stuttgart|düsseldorf|duesseldorf|leipzig|dresden|karlsruhe|bremen|hanover|hannover|nuremberg|nürnberg|nuernberg|mainz|bonn|essen|dortmund|aachen|münster|muenster|freiburg|heidelberg|mannheim|potsdam|ismaning|burglengenfeld|regensburg|kiel|bochum|darmstadt',
     'Netherlands': 'netherlands|nederland|holland|amsterdam|rotterdam|utrecht|the hague|den haag|eindhoven|delft|leiden|haarlem|groningen|amersfoort|hilversum|breda|nijmegen|enschede|tilburg|zwolle|arnhem|almere|hoofddorp|schiphol|amstelveen|diemen',
-    'Ireland': 'ireland|éire|dublin|cork|galway|limerick|waterford|kilkenny|athlone|sligo|dundalk|maynooth',
+    'Ireland': '(?<!northern )ireland|éire|dublin|cork|galway|limerick|waterford|kilkenny|athlone|sligo|dundalk|maynooth',
     'Finland': 'finland|suomi|helsinki|espoo|tampere|oulu|turku|vantaa|jyväskylä|jyvaskyla|kuopio|lahti|joensuu',
     'Gibraltar': 'gibraltar',
     'Denmark': 'denmark|danmark|copenhagen|københavn|kobenhavn|aarhus|århus|odense|aalborg|lyngby|frederiksberg',
@@ -39,8 +40,8 @@ JUNIOR = re.compile(r'\b(graduate|grad|junior|jr\.?|entry[- ]level|intern|intern
 SENIOR = re.compile(r'\b(senior|sr\.?|staff|principal|lead|head|director|vp|chief|manager|leiter(in)?)\b', re.I)
 
 
-def fetch(url, accept='application/json', tries=3, data=None, content_type=None):
-    headers = {'User-Agent': UA, 'Accept': accept}
+def fetch(url, accept='application/json', tries=3, data=None, content_type=None, headers=None):
+    extra, headers = headers, {'User-Agent': UA, 'Accept': accept, **(headers or {})}
     if content_type:
         headers['Content-Type'] = content_type
     req = urllib.request.Request(url, data=data, headers=headers)
@@ -54,7 +55,7 @@ def fetch(url, accept='application/json', tries=3, data=None, content_type=None)
         if e.code in (429, 503) and tries > 1:
             wait = int(e.headers.get('Retry-After') or 0) or (30 if tries == 3 else 90)
             time.sleep(min(wait, 120))
-            return fetch(url, accept, tries - 1, data, content_type)
+            return fetch(url, accept, tries - 1, data, content_type, extra)
         raise
 
 
@@ -356,7 +357,33 @@ def s_smartrecruiters(src):
     return out
 
 
-HANDLERS = {'Greenhouse': s_greenhouse, 'Lever': s_lever, 'Ashby': s_ashby, 'Workable': s_workable, 'Recruitee': s_recruitee,
+NI = re.compile(r'northern ireland|belfast|derry|londonderry|coleraine|jordanstown|newry|lisburn', re.I)
+
+
+def s_jobsacuk(src):
+    """jobs.ac.uk listings filtered to one country (the Irish universities and institutes that advertise there)."""
+    out, today = [], datetime.now(timezone.utc).date()
+    for page in range(acuk.MAX_PAGES):
+        if page:
+            time.sleep(random.uniform(1, 2))
+        body = fetch(acuk.search_url(facet=src['ats_slug'], page=page), accept='text/html', headers={'User-Agent': acuk.UA})
+        cards, empty = acuk.cards(body, today)
+        if not cards:
+            if empty:
+                break
+            raise RuntimeError('parse failure: no result cards on the page')
+        for c in cards:
+            if acuk.SKIP_TITLE.search(c['title']) or NI.search(c['location']):
+                continue
+            city = re.sub(r',?\s*(hybrid|remote)\b', '', c['location'], flags=re.I).strip(' ,')
+            out.append(job(dict(src, employer=c['employer'], type='University'), 'jobs.ac.uk', c['advert_id'], c['title'], city,
+                           src['country'], c['url'], c['posted'], f"{c['department']}. Salary: {c['salary']}"))
+        if len(cards) < acuk.PAGE:
+            break
+    return out
+
+
+HANDLERS = {'JobsAcUk': s_jobsacuk, 'Greenhouse': s_greenhouse, 'Lever': s_lever, 'Ashby': s_ashby, 'Workable': s_workable, 'Recruitee': s_recruitee,
             'Teamtailor': s_teamtailor, 'Personio': s_personio, 'SmartRecruiters': s_smartrecruiters}
 
 

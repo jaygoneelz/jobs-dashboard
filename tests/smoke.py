@@ -51,6 +51,19 @@ def wait_meaning(pg):
     pg.wait_for_timeout(300)
 
 
+def settled(pg, items, timeout=15000):
+    """Wait until a list stops re-sorting (a view re-ranks once its meaning vectors load)."""
+    order = lambda: pg.eval_on_selector_all(items, 'es => es.slice(0, 8).map(e => e.dataset.jid || e.textContent.slice(0, 60))')
+    last, waited = order(), 0
+    while waited < timeout:
+        pg.wait_for_timeout(500)
+        waited += 500
+        now = order()
+        if now == last:
+            return
+        last = now
+
+
 def view_of(pg):
     return pg.get_attribute('#jd-view', 'data-view')
 
@@ -414,6 +427,7 @@ def split_checks(browser, base):
     for view, item, title in [('transferable', '#jobs .job', '.job-title'), ('ukjobs', '#uk-jobs .uk-job', '.job-title')]:
         pg.goto(base + '#' + view, wait_until='networkidle')
         pg.wait_for_selector(f'#jd-view {item}')
+        settled(pg, f'#jd-view {item}')
         rows = pg.locator(f'#jd-view {item}')
         check(pg.locator('#jd-view .detail').is_visible(), f'{view}: wide screens show a detail pane')
         rows.nth(2).locator('.pick').click()
