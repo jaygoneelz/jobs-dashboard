@@ -234,7 +234,7 @@ CLUSTERS = {
 FAMILIES = [
     dict(id='software-dev', name='Software developer (junior)', soc='2134', onet='15-1252.00', esco='software-dev',
          core=['programming', 'devtools', 'problem-solving'], support=['data-sql', 'backend', 'testing-qa', 'web'],
-         titles=['software developer', 'software engineer', 'junior developer', 'graduate developer', 'programmer', 'application developer', 'c# developer', '.net developer']),
+         titles=['software developer', 'software engineer', 'junior developer', 'graduate developer', 'programmer', 'application developer', 'c# developer', '.net developer', 'visualisation developer', 'visualization developer', 'digital twin developer', 'digital twin engineer']),
     dict(id='web-dev', name='Web / front-end developer', soc='2134', onet='15-1254.00', esco='web-dev',
          core=['web', 'programming'], support=['ux-design', 'devtools', 'backend', 'testing-qa'],
          titles=['front end developer', 'front-end developer', 'frontend developer', 'web developer', 'react developer', 'javascript developer', 'full stack developer', 'ui developer']),
@@ -261,7 +261,7 @@ FAMILIES = [
          titles=['ux designer', 'ui designer', 'ux/ui designer', 'ui/ux designer', 'product designer', 'interaction designer', 'user researcher', 'digital designer']),
     dict(id='game-dev', name='Game / gameplay programmer', soc='2134', onet='15-1252.00', esco='game-dev',
          core=['game-engines', 'programming'], support=['graphics', 'xr', '3d-art', 'devtools', 'testing-qa'],
-         titles=['game developer', 'gameplay programmer', 'game programmer', 'unity developer', 'unreal developer', 'gameplay engineer', 'tools programmer', 'graphics programmer', 'engine programmer', 'xr developer', 'vr developer']),
+         titles=['game developer', 'gameplay programmer', 'game programmer', 'unity developer', 'unreal developer', 'gameplay engineer', 'tools programmer', 'graphics programmer', 'engine programmer', 'xr developer', 'vr developer', 'creative technologist', 'immersive developer', 'immersive technologies developer', 'ar developer', 'augmented reality developer', 'virtual reality developer', 'realtime developer', 'real-time developer']),
     dict(id='game-design', name='Game / level / systems designer', soc='2134', onet='15-1255.01', esco='game-design',
          core=['game-design', 'game-engines'], support=['data-analysis', 'documentation', 'product-thinking', 'testing-qa'],
          titles=['game designer', 'level designer', 'systems designer', 'economy designer', 'technical designer', 'narrative designer', 'live ops designer', 'gameplay designer']),
@@ -373,7 +373,7 @@ def main():
     clusters = [dict(id=k, name=v[0], kind=v[1], keywords=v[2], esco_skills=v[3]) for k, v in CLUSTERS.items()]
     OUT.mkdir(parents=True, exist_ok=True)
     meta = dict(
-        version='2026-12-03',
+        version='2026-12-22',
         sources=[
             dict(name='ESCO v1.2.1', by='European Commission', url='https://esco.ec.europa.eu',
                  terms='Commission Decision 2011/833/EU (free reuse with attribution)',
