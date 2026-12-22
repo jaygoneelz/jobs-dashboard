@@ -41,7 +41,7 @@ test('roles score the mean of their two best chunks', () => {
 test('a CV ranks the same top roles in the browser as in the sweep', async () => {
   const embed = await browserEmbedder();
   const ref = JSON.parse(readFileSync(new URL('./fixtures/cv_rank_ref.json', import.meta.url)));
-  const store = readVectors(JSON.parse(readFileSync(new URL('data/scaleup/vectors.json', root))), (() => { const b = readFileSync(new URL('data/scaleup/vectors.bin', root)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); })());
+  const store = readVectors(JSON.parse(readFileSync(new URL('./fixtures/scaleup_vectors_ref.json', import.meta.url))), (() => { const b = readFileSync(new URL('./fixtures/scaleup_vectors_ref.bin', import.meta.url)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); })());
   const sims = similarities(await embed(cvChunks(ref.cv)), store);
   const top = [...sims].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([id]) => id);
   const shared = top.filter((id) => ref.top10.includes(id)).length;

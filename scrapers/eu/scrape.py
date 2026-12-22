@@ -1,4 +1,4 @@
-"""Fetch roles in Germany, Ireland, Finland and the Netherlands from public ATS job boards.
+"""Fetch roles in Germany, Ireland, Finland, the Netherlands, Denmark and Gibraltar from public ATS job boards.
 
 Only public JSON/XML/RSS endpoints that the boards publish for their own careers pages are used.
 Sources come from sources.csv. 3-6 s random delay between boards, errors skipped.
@@ -19,12 +19,14 @@ COUNTRY_TERMS = {
     'Ireland': 'ireland|éire|dublin|cork|galway|limerick|waterford|kilkenny|athlone|sligo|dundalk|maynooth',
     'Finland': 'finland|suomi|helsinki|espoo|tampere|oulu|turku|vantaa|jyväskylä|jyvaskyla|kuopio|lahti|joensuu',
     'Gibraltar': 'gibraltar',
+    'Denmark': 'denmark|danmark|copenhagen|københavn|kobenhavn|aarhus|århus|odense|aalborg|lyngby|frederiksberg',
 }
 COUNTRY_RE = {c: re.compile(r'(?<![a-zà-ÿ])(' + t + r')(?![a-zà-ÿ])', re.I) for c, t in COUNTRY_TERMS.items()}
-CODES = {'de': 'Germany', 'nl': 'Netherlands', 'ie': 'Ireland', 'fi': 'Finland', 'gi': 'Gibraltar'}
+CODES = {'de': 'Germany', 'nl': 'Netherlands', 'ie': 'Ireland', 'fi': 'Finland', 'gi': 'Gibraltar', 'dk': 'Denmark'}
 CODE_OF = {v: k for k, v in CODES.items()}
 
 VOCAB = json.load(open(HERE.parents[1] / 'docs' / 'skills.json'))
+DKK_PER_EUR = json.load(open(HERE / 'thresholds.json'))['countries']['Denmark']['eur_rate']
 
 
 def _pattern(term):
@@ -108,6 +110,41 @@ def salary_eur(text):
     return '', None
 
 
+DKK = re.compile(r'(?<![a-zæøå])(?:DKK|kr\.?)\s?(' + NUM + r')(?:\s?(?:-|–|to|til)\s?(?:DKK|kr\.?)?\s?(' + NUM + r'))?'
+                 r'|(' + NUM + r')(?:\s?(?:-|–|to|til)\s?(' + NUM + r'))?\s?(?:DKK|kroner|kr\b\.?)', re.I)
+
+
+def salary_dkk(text):
+    """First plausible DKK salary in the text: (label, annual minimum in EUR) or ('', None)."""
+    for m in DKK.finditer(text or ''):
+        a, b = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+        lo = _to_num(a)
+        if lo is None or lo < 1000:
+            continue
+        after = (text[m.end():m.end() + 40]).lower()
+        before = (text[max(0, m.start() - 80):m.start()]).lower()
+        if re.search(r'budget|allowance|bonus|referral|learning|voucher|pension|fee|funding|revenue|raised|million|mio|billion|mia|series', before[-40:] + after[:14]):
+            continue
+        if re.search(r'hour|time\b|timen|/\s?t\b|/\s?h\b', after):
+            continue
+        monthly = bool(re.search(r'month|måned|md\b|/\s?mo', after))
+        annual = lo * 12 if (monthly or lo < 150000) else lo
+        if not 150000 <= annual <= 3000000:
+            continue
+        return m.group(0).strip() + (' per month' if monthly and not re.search(r'month|måned', m.group(0), re.I) else ''), round(annual / DKK_PER_EUR)
+    return '', None
+
+
+# Denmark has no public sponsor register, so only the ad's own words can point to the Collective Agreement Scheme.
+DK_CONFIRMED = 'Ad mentions a collective agreement or SIRI certification'
+DK_UNCONFIRMED = 'Certification unconfirmed'
+DK_CUES = re.compile(r'collective (bargaining )?agreement|overenskomst|\bsiri\b|certified employer|(siri|employer|company)[- ]certified|certificeret virksomhed', re.I)
+
+
+def dk_signal(text):
+    return DK_CONFIRMED if DK_CUES.search(text or '') else DK_UNCONFIRMED
+
+
 def ad_signal(text):
     t = (text or '').lower()
     if re.search(r"(unable|not able|cannot|can't|do not|don't|won't|will not|no longer)\s+(to\s+)?(offer|provide|support)?\s*(visa\s+)?(sponsor|relocation)", t) \
@@ -123,15 +160,19 @@ def ad_signal(text):
 
 def language_flag(text):
     t = (text or '').lower()
-    for lang, words in (('German', r'german|deutsch'), ('Dutch', r'dutch|nederlands'), ('Finnish', r'finnish|suomi|suomen')):
+    for lang, words in (('German', r'german|deutsch'), ('Dutch', r'dutch|nederlands'), ('Finnish', r'finnish|suomi|suomen'), ('Danish', r'danish|dansk\b')):
         if re.search(r'(fluent|native|business[- ]level|very good|excellent|strong|good|proficien\w*|c1|c2|b2)\W+(\w+\W+){0,3}(' + words + r')', t) \
                 or re.search(r'(' + words + r')\W+(\w+\W+){0,3}(is |are )?(required|essential|mandatory|a must|c1|c2|b2)', t) \
                 or re.search(r'(sehr gute|gute|fließend\w*|verhandlungssicher\w*)\s+deutsch', t):
             return lang + ' required'
+    if re.search(r'(flydende|godt|gode|perfekt|taler|skriver)\s+(\w+\s+){0,3}dansk\b|dansk\s+(er )?(et krav|påkrævet|på modersmålsniveau)', t):
+        return 'Danish required'
     if re.search(r'^(wir|sie|du|ihre|deine|unser)\b|\b(aufgaben|anforderungen|dein profil|ihr profil|wir bieten)\b', t[:600]):
         return 'Ad in German'
     if re.search(r'\b(wij zoeken|jouw|functie-eisen|wat bieden wij)\b', t[:600]):
         return 'Ad in Dutch'
+    if re.search(r'\b(vi søger|dine opgaver|dine arbejdsopgaver|vi tilbyder|ansøgningsfrist|kvalifikationer)\b', t[:600]):
+        return 'Ad in Danish'
     return ''
 
 
@@ -166,24 +207,32 @@ def norm_date(s):
 def job(src, ats, jid, title, city, country, url, date, text, salary_label='', salary_annual=None):
     family, skills, sen = classify(title, text)
     plain = strip(text)
+    if not salary_label and country == 'Denmark':
+        salary_label, salary_annual = salary_dkk(plain)
     if not salary_label:
         salary_label, salary_annual = salary_eur(plain)
-    return {'Job ID': f'{ats}:{jid}', 'Title': strip(title), 'Employer': src['employer'], 'City': strip(city), 'Country': country,
+    rec = {'Job ID': f'{ats}:{jid}', 'Title': strip(title), 'Employer': src['employer'], 'City': strip(city), 'Country': country,
             'Salary': salary_label, 'Salary EUR (annual min)': salary_annual, 'Date Posted': date, 'Apply URL': url,
             'JD Snippet': plain[:280], 'Family': family, 'Skills': skills, 'Seniority': sen,
             'Ad Signal': ad_signal(plain), 'Language': language_flag(plain), 'ATS': ats, 'Type': src.get('type', '')}
+    if country == 'Denmark':
+        rec['Visa'] = dk_signal(plain)
+    return rec
 
 
 def _range(lo, hi, cur, period):
-    if not lo or (cur or '').upper() != 'EUR':
+    cur = (cur or '').upper()
+    if not lo or cur not in ('EUR', 'DKK'):
         return '', None
     lo, hi = float(lo), float(hi or lo)
     per = (period or 'year').lower()
     monthly = per.startswith('month')
     if per.startswith('hour') or per.startswith('day'):
         return '', None
-    lab = f'€{int(lo):,}' + (f' – €{int(hi):,}' if hi != lo else '') + (' per month' if monthly else ' per year')
-    return lab, round(lo * 12 if monthly else lo)
+    sym = '€' if cur == 'EUR' else 'DKK '
+    lab = f'{sym}{int(lo):,}' + (f' – {sym}{int(hi):,}' if hi != lo else '') + (' per month' if monthly else ' per year')
+    annual = lo * 12 if monthly else lo
+    return lab, round(annual if cur == 'EUR' else annual / DKK_PER_EUR)
 
 
 def s_greenhouse(src):
@@ -193,6 +242,9 @@ def s_greenhouse(src):
         loc = (j.get('location') or {}).get('name', '')
         offices = ' '.join(o.get('name', '') + ' ' + (o.get('location') or '') for o in j.get('offices', []))
         c = country_of(loc) or country_of(offices)
+        # Boards that post one copy per office list every office on each copy: a London copy isn't a Danish role.
+        if c == 'Denmark' and loc and not country_of(loc) and not re.search(r'remote|hybrid|europe|emea|nordic|scandinavia', loc, re.I):
+            continue
         if c:
             out.append(job(src, 'Greenhouse', j['id'], j['title'], loc, c, j['absolute_url'], norm_date(j.get('first_published') or j.get('updated_at')), j.get('content', '')))
     return out
@@ -222,7 +274,7 @@ def s_ashby(src):
         c = CODES.get((addr.get('addressCountry') or '').lower()) or country_of(addr.get('addressCountry', ''), *locs)
         if c:
             sal = (j.get('compensation') or {}).get('compensationTierSummary') or ''
-            lab, ann = salary_eur(sal) if '€' in sal or 'EUR' in sal else ('', None)
+            lab, ann = salary_eur(sal) if '€' in sal or 'EUR' in sal else salary_dkk(sal) if 'DKK' in sal or (c == 'Denmark' and 'kr' in sal) else ('', None)
             out.append(job(src, 'Ashby', j['id'], j['title'], j.get('location', ''), c, j['jobUrl'], norm_date(j.get('publishedAt')), j.get('descriptionHtml', ''), lab, ann))
     return out
 
