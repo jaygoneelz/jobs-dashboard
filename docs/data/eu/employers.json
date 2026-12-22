@@ -157,7 +157,7 @@
 "Country": "Germany",
 "ATS": "Personio",
 "Board": "https://capmo.jobs.personio.de",
-"Roles": 8,
+"Roles": 10,
 "Status": "ok",
 "Register": ""
 },
@@ -229,7 +229,7 @@
 "Country": "Germany",
 "ATS": "Recruitee",
 "Board": "https://fashioncloudgmbh.recruitee.com",
-"Roles": 1,
+"Roles": 0,
 "Status": "ok",
 "Register": ""
 },
@@ -238,7 +238,7 @@
 "Country": "Germany",
 "ATS": "Lever",
 "Board": "https://jobs.lever.co/finn",
-"Roles": 32,
+"Roles": 33,
 "Status": "ok",
 "Register": ""
 },
@@ -364,7 +364,7 @@
 "Country": "Germany",
 "ATS": "Personio",
 "Board": "https://pair.jobs.personio.de",
-"Roles": 9,
+"Roles": 10,
 "Status": "ok",
 "Register": ""
 },
@@ -373,7 +373,7 @@
 "Country": "Germany",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/flexport",
-"Roles": 28,
+"Roles": 30,
 "Status": "ok",
 "Register": ""
 },
@@ -409,7 +409,7 @@
 "Country": "Germany",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/secfix",
-"Roles": 15,
+"Roles": 13,
 "Status": "ok",
 "Register": ""
 },
@@ -472,7 +472,7 @@
 "Country": "Germany",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/the-exploration-company",
-"Roles": 66,
+"Roles": 69,
 "Status": "ok",
 "Register": ""
 },
@@ -562,7 +562,7 @@
 "Country": "Ireland",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/wayflyer",
-"Roles": 8,
+"Roles": 7,
 "Status": "ok",
 "Register": "3 Irish permits in 2026"
 },
@@ -643,7 +643,7 @@
 "Country": "Netherlands",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/grafanalabs",
-"Roles": 48,
+"Roles": 47,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -715,7 +715,7 @@
 "Country": "Netherlands",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/openup",
-"Roles": 8,
+"Roles": 7,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -814,7 +814,7 @@
 "Country": "Netherlands",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/verifone",
-"Roles": 0,
+"Roles": 1,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -932,6 +932,114 @@
 "ATS": "SmartRecruiters",
 "Board": "https://jobs.smartrecruiters.com/Sportradar",
 "Roles": 1,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "IO Interactive",
+"Country": "Denmark",
+"ATS": "Teamtailor",
+"Board": "https://ioi.teamtailor.com/jobs",
+"Roles": 0,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "SYBO",
+"Country": "Denmark",
+"ATS": "Teamtailor",
+"Board": "https://sybo.teamtailor.com/jobs",
+"Roles": 4,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Tactile Games",
+"Country": "Denmark",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/tactilegames",
+"Roles": 1,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Danske Spil",
+"Country": "Denmark",
+"ATS": "Teamtailor",
+"Board": "https://danskespil.teamtailor.com/jobs",
+"Roles": 5,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Trustpilot",
+"Country": "Denmark",
+"ATS": "Greenhouse",
+"Board": "https://job-boards.greenhouse.io/trustpilot",
+"Roles": 21,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Pleo",
+"Country": "Denmark",
+"ATS": "Ashby",
+"Board": "https://jobs.ashbyhq.com/pleo",
+"Roles": 9,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Too Good To Go",
+"Country": "Denmark",
+"ATS": "Ashby",
+"Board": "https://jobs.ashbyhq.com/toogoodtogo",
+"Roles": 4,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Lunar",
+"Country": "Denmark",
+"ATS": "Teamtailor",
+"Board": "https://lunar.teamtailor.com/jobs",
+"Roles": 21,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Corti",
+"Country": "Denmark",
+"ATS": "Ashby",
+"Board": "https://jobs.ashbyhq.com/corti",
+"Roles": 5,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Queue-it",
+"Country": "Denmark",
+"ATS": "Teamtailor",
+"Board": "https://queueit.teamtailor.com/jobs",
+"Roles": 4,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "Podimo",
+"Country": "Denmark",
+"ATS": "Teamtailor",
+"Board": "https://podimo.teamtailor.com/jobs",
+"Roles": 8,
+"Status": "ok",
+"Register": ""
+},
+{
+"Employer": "jobs.ac.uk (Irish universities)",
+"Country": "Ireland",
+"ATS": "JobsAcUk",
+"Board": "https://www.jobs.ac.uk/search/?locationFacet[]=ireland",
+"Roles": 11,
 "Status": "ok",
 "Register": ""
 }

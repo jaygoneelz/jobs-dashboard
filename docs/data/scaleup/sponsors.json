@@ -309,7 +309,7 @@
 "ATS": "Recruitee",
 "Careers URL": "https://www.ember.to/careers/",
 "Notes": "Scraped",
-"UK jobs": 18
+"UK jobs": 19
 },
 {
 "Sponsor": "ESTE MEDICAL GROUP (LEEDS) LTD",
@@ -368,8 +368,8 @@
 "In scope": "Yes",
 "ATS": "Workday (Everfox)",
 "Careers URL": "https://www.everfox.com/about/careers/",
-"Notes": "Last run failed (error: HTTP Error 429: Too Many Requests); showing last known roles",
-"UK jobs": 0
+"Notes": "Scraped",
+"UK jobs": 10
 },
 {
 "Sponsor": "Goaco Group Ltd",
@@ -429,7 +429,7 @@
 "ATS": "Greenhouse",
 "Careers URL": "https://www.gymshark.com/pages/careers",
 "Notes": "Scraped",
-"UK jobs": 4
+"UK jobs": 5
 },
 {
 "Sponsor": "H & S CONSTRUCTION (SOT) LIMITED",

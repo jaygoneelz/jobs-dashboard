@@ -39,6 +39,25 @@
    "basis": "No fixed salary floor for the permit. A residence permit normally needs Gibraltar's average earnings (about £37,500), which can be waived for applicants under 30 if the employer pays a deposit",
    "register": "Gibraltar has no public sponsor register: the employer applies for a work permit for the specific post. British, EU, EEA and Swiss nationals don't need one",
    "source": "https://www.gibraltar.gov.gi/department-employment/employment-service-registration-explained"
+  },
+  "Denmark": {
+   "route": "Collective Agreement Scheme (from 1 January 2027)",
+   "annual_dkk": 322000,
+   "annual_eur": 43161.34,
+   "basis": "2026 level. Only for citizens of 16 countries, with an employer certified by SIRI, in a job covered by a Danish collective agreement",
+   "standard_annual_dkk": 552000,
+   "standard_annual_eur": 73990.87,
+   "standard_basis": "open to any nationality and any employer",
+   "supplementary_annual_dkk": 446000,
+   "supplementary_annual_eur": 59782.48,
+   "supplementary_basis": "with extra conditions",
+   "eur_rate": 7.46038,
+   "eur_rate_basis": "Euro amounts use the fixed ERM II central rate of DKK 7.46038 per euro",
+   "register": "Denmark has no public sponsor register: SIRI certifies employers for the Collective Agreement Scheme, so check with the employer",
+   "source": "https://nyidanmark.dk/en-GB/News-Front-Page/2026/10/New-work-scheme-at-SIRI-per-1-January-2027",
+   "pay_limit_source": "https://www.nyidanmark.dk/en-GB/Words-and-concepts/SIRI/Minimum-amounts/Pay-Limit-Scheme%27s-minimum-amount",
+   "supplementary_source": "https://www.nyidanmark.dk/en-GB/Words-and-concepts/SIRI/Minimum-amounts/The-Supplementary-Pay-Limit-Scheme%27s-minimum-amount",
+   "checked": "2026-12-15"
   }
  }
 }
