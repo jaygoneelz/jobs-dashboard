@@ -105,6 +105,8 @@ def visa_signal(j, ind, dete, dete_year):
         return permits(dete[1][hit], dete_year) if hit else f'No Irish permits found for {dete_year}'
     if c == 'Gibraltar':
         return 'Employer applies for a Gibraltar work permit'
+    if c == 'Denmark':
+        return scrape.DK_CONFIRMED if j.get('Visa') == scrape.DK_CONFIRMED else scrape.DK_UNCONFIRMED
     return 'No national register (Blue Card open to any employer)' if c == 'Germany' else 'No national register'
 
 
@@ -117,6 +119,7 @@ CITIES = {
     'Dublin': 'dublin', 'Cork': 'cork', 'Galway': 'galway', 'Limerick': 'limerick',
     'Helsinki': r'helsinki|espoo|vantaa', 'Tampere': 'tampere', 'Oulu': 'oulu', 'Turku': 'turku',
     'Gibraltar': 'gibraltar',
+    'Copenhagen': r'copenhagen|københavn|kobenhavn|frederiksberg|lyngby|hellerup|valby', 'Aarhus': r'aarhus|århus', 'Odense': 'odense', 'Aalborg': 'aalborg',
 }
 CITY_RE = [(c, re.compile(r'(?<![a-zà-ÿ])(' + t + r')(?![a-zà-ÿ])', re.I)) for c, t in CITIES.items()]
 

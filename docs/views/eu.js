@@ -1,17 +1,39 @@
 import { makeJobBoard, badge, safeUrl, fmtDate } from './jobboard.js';
 
 const SPONSOR_RE = /recognised sponsor|^[1-9]\d* Irish permits/;
+const DK_CA = 'Collective Agreement Scheme (needs SIRI-certified employer + collective agreement)';
+const SIRI_NEWS = 'https://nyidanmark.dk/en-GB/News-Front-Page/2026/10/New-work-scheme-at-SIRI-per-1-January-2027';
+let thresholdsLoaded = null;
+
+// Same rule as scrapers/eu/update.py: within 8% of the floor counts as borderline.
+function payLevel(sal, floor) {
+  if (!sal || !floor) return '';
+  return sal >= floor ? 'meets' : sal >= floor * 0.92 ? 'near' : 'below';
+}
+
+function payBadge(scheme, level) {
+  const text = { meets: 'salary meets it', near: 'salary near it', below: 'salary below it' }[level];
+  return badge(`${scheme}: ${text}`, level === 'meets' ? 'spons' : level === 'below' ? 'nospons' : '');
+}
 
 function renderThresholds(root, thresholds) {
+  thresholdsLoaded = thresholds;
   const list = root.querySelector('#thr-list');
   if (!list || !thresholds?.countries) return;
   const eur = (n) => '€' + Math.round(n).toLocaleString('en-GB');
   list.replaceChildren(...Object.entries(thresholds.countries).map(([c, t]) => {
     const li = document.createElement('li');
     const b = document.createElement('b'); b.textContent = `${c}: `;
-    const amount = t.annual_eur ? `, ${eur(t.annual_eur)} a year` : t.monthly_eur ? `, ${eur(t.monthly_eur)} a month` : '';
-    const std = t.standard_annual_eur ? ` (standard rate ${eur(t.standard_annual_eur)})` : '';
-    li.append(b, document.createTextNode(`${t.route}${amount}${std}. ${t.basis}. ${t.register}. `));
+    const dkk = (n) => 'DKK ' + n.toLocaleString('en-GB');
+    let amount = t.annual_eur ? `, ${eur(t.annual_eur)} a year` : t.monthly_eur ? `, ${eur(t.monthly_eur)} a month` : '';
+    let std = t.standard_annual_eur ? ` (standard rate ${eur(t.standard_annual_eur)})` : '';
+    let rest = '';
+    if (t.annual_dkk) {
+      amount = `, ${dkk(t.annual_dkk)} a year (about ${eur(t.annual_eur)})`;
+      std = '';
+      rest = ` Pay Limit Scheme: ${dkk(t.standard_annual_dkk)} a year (about ${eur(t.standard_annual_eur)}), ${t.standard_basis}. Supplementary Pay Limit Scheme: ${dkk(t.supplementary_annual_dkk)} a year (about ${eur(t.supplementary_annual_eur)}), ${t.supplementary_basis}. ${t.eur_rate_basis}. Checked on ${fmtDate(t.checked)}.`;
+    }
+    li.append(b, document.createTextNode(`${t.route}${amount}${std}. ${t.basis}.${rest} ${t.register}. `));
     const url = safeUrl(t.source);
     if (url) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Source ↗'; li.append(a); }
     return li;
@@ -23,12 +45,12 @@ export default makeJobBoard({
   id: 'eu',
   label: 'Countries EU',
   emptyHint: 'games, tech and media roles',
-  where: 'in Germany, Ireland, Finland, the Netherlands and Gibraltar',
+  where: 'in Germany, Ireland, Finland, the Netherlands, Denmark and Gibraltar',
   orgFile: 'employers.json',
   extraFile: 'thresholds.json',
   orgTab: 'Employers',
   defaults: { match: 'good', family: '', sen: '', country: '', city: '', emp: '', source: '', visa: '', thr: '', lang: '', days: '', newOnly: false, q: '' },
-  intro: "Games, tech, media and communications roles in <b>Germany, Ireland, Finland and the Netherlands</b>, plus iGaming and tech roles in <b>Gibraltar</b>, from employers' own job boards. Each role shows its visa signal, the language it needs, and whether the advertised salary meets the work-permit threshold. Updated every day.",
+  intro: "Games, tech, media and communications roles in <b>Germany, Ireland, Finland, the Netherlands and Denmark</b>, plus iGaming and tech roles in <b>Gibraltar</b>, from employers' own job boards. Each role shows its visa signal, the language it needs, and whether the advertised salary meets the work-permit threshold. Updated every day.",
   filtersHtml: `
       <label>Country <select data-f="country" data-opts="Country"></select></label>
       <label>City <select data-f="city" data-opts="City Group"></select></label>
@@ -59,7 +81,7 @@ export default makeJobBoard({
       <label>Language
         <select data-f="lang">
           <option value="">Any</option>
-          <option value="en">Hide roles needing German, Dutch or Finnish</option>
+          <option value="en">Hide roles needing German, Dutch, Finnish or Danish</option>
         </select>
       </label>`,
   scopeOptions: `
@@ -70,17 +92,18 @@ export default makeJobBoard({
         <option value="Ireland">Ireland</option>
         <option value="Finland">Finland</option>
         <option value="Netherlands">Netherlands</option>
+        <option value="Denmark">Denmark</option>
         <option value="Gibraltar">Gibraltar</option>`,
   about: `
       <h2>What this is</h2>
-      <p>A free list of open games, tech, media and communications roles in Germany, Ireland, Finland and the Netherlands, and all roles at the iGaming and sports tech employers covered in Gibraltar, built for applicants who need a work permit. Media and communications roles in Germany, the Netherlands and Finland often need the local language: use the Language filter to hide those. Each role shows whether the employer is a known visa sponsor and whether the advertised salary meets the national work-permit threshold.</p>
+      <p>A free list of open games, tech, media and communications roles in Germany, Ireland, Finland, the Netherlands and Denmark, and all roles at the iGaming and sports tech employers covered in Gibraltar, built for applicants who need a work permit. Media and communications roles in Germany, the Netherlands, Finland and Denmark often need the local language: use the Language filter to hide those. Each role shows whether the employer is a known visa sponsor and whether the advertised salary meets the national work-permit threshold.</p>
       <h2>Where the jobs come from</h2>
       <p>Every day the list is rebuilt from employers' public job-board feeds (Greenhouse, Lever, Ashby, Personio, Recruitee, Teamtailor, Workable, SmartRecruiters). No site that forbids automated access or uses bot checks is read. "Apply" always takes you to the original ad.</p>
       <h2>Visa signals</h2>
-      <p><b>Netherlands:</b> the employer is checked against the <a href="https://ind.nl/en/public-register-recognised-sponsors/public-register-work" target="_blank" rel="noopener">IND public register of recognised sponsors</a>. Only recognised sponsors can hire through the highly skilled migrant route. <b>Ireland:</b> the employer is checked against the government's <a href="https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/statistics/" target="_blank" rel="noopener">list of companies issued employment permits</a> this year. <b>Germany and Finland</b> have no public sponsor register, so any employer can hire you if the role meets the rules. <b>Gibraltar</b> isn't in the EU: the employer applies for a work permit for the specific post, and British, EU, EEA and Swiss nationals don't need one. Gibraltar pay is in pounds, so the euro salary check doesn't apply there. The ad's own wording (visa or relocation help, or "no sponsorship") is shown too.</p>
+      <p><b>Netherlands:</b> the employer is checked against the <a href="https://ind.nl/en/public-register-recognised-sponsors/public-register-work" target="_blank" rel="noopener">IND public register of recognised sponsors</a>. Only recognised sponsors can hire through the highly skilled migrant route. <b>Ireland:</b> the employer is checked against the government's <a href="https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/statistics/" target="_blank" rel="noopener">list of companies issued employment permits</a> this year. <b>Germany and Finland</b> have no public sponsor register, so any employer can hire you if the role meets the rules. <b>Gibraltar</b> isn't in the EU: the employer applies for a work permit for the specific post, and British, EU, EEA and Swiss nationals don't need one. Gibraltar pay is in pounds, so the euro salary check doesn't apply there. <b>Denmark</b> has no public sponsor register either. From 1 January 2027 its new <a href="${SIRI_NEWS}" target="_blank" rel="noopener">Collective Agreement Scheme</a> lets SIRI-certified employers hire citizens of 16 countries, including the UK, US and India, from DKK 322,000 a year, but only in jobs covered by a Danish collective agreement. It isn't a job-seeker visa. A Danish role shows "Ad mentions a collective agreement or SIRI certification" only when its ad says so, and "Certification unconfirmed" otherwise, so ask the employer. The ad's own wording (visa or relocation help, or "no sponsorship") is shown too.</p>
       <h2>Salary thresholds</h2>
       <ul class="thr-list" id="thr-list"></ul>
-      <p>The check uses the lowest salary in the ad, converted to a yearly figure. "Borderline" means within 8% of the floor. Most ads don't list pay, so many roles show "No salary in ad". These floors change every year: confirm with the official agency before you rely on them.</p>
+      <p>The check uses the lowest salary in the ad, converted to a yearly figure. Danish roles show two results: the Collective Agreement Scheme floor and the Pay Limit Scheme floor, which is open to any employer. Danish pay is in kroner, converted at the fixed rate of DKK 7.46038 per euro. "Borderline" means within 8% of the floor. Most ads don't list pay, so many roles show "No salary in ad". These floors change every year: confirm with the official agency before you rely on them.</p>
       <h2>CV matching</h2>
       <p>When you add your CV, your browser reads it and picks out role types and skills from a fixed list. Each role is scored on whether it's a role type you chose and how many of its listed skills appear in your CV, adjusted for your level. Your CV isn't uploaded or sent anywhere. Only the role types, skills and level are remembered on this device, and "Remove CV" clears them.</p>
       <h2>Good to know</h2>
@@ -104,11 +127,15 @@ export default makeJobBoard({
   badges(j) {
     const out = [];
     const v = j.Visa || '';
-    if (v) out.push(badge(v, SPONSOR_RE.test(v) ? 'spons' : /^Not on IND|^No Irish/.test(v) ? 'nospons' : ''));
+    if (v) out.push(badge(v, SPONSOR_RE.test(v) || v.startsWith('Ad mentions a collective') ? 'spons' : /^Not on IND|^No Irish/.test(v) ? 'nospons' : ''));
     const a = j['Ad Signal'];
     if (a && a !== 'Not stated in ad') out.push(badge(a, a.includes('help') ? 'spons' : a.includes('no sponsorship') ? 'nospons' : ''));
     const th = j.Threshold;
-    if (th && th !== 'No salary in ad') out.push(badge(th === 'Meets threshold' ? 'Salary meets permit threshold' : th === 'Borderline' ? 'Salary near permit threshold' : 'Salary below permit threshold', th === 'Meets threshold' ? 'spons' : th === 'Below threshold' ? 'nospons' : ''));
+    const dk = thresholdsLoaded?.countries?.Denmark;
+    if (j.Country === 'Denmark' && dk) {
+      const sal = j['Salary EUR (annual min)'];
+      if (sal) out.push(payBadge(DK_CA, payLevel(sal, dk.annual_eur)), payBadge('Pay Limit Scheme', payLevel(sal, dk.standard_annual_eur)));
+    } else if (th && th !== 'No salary in ad') out.push(badge(th === 'Meets threshold' ? 'Salary meets permit threshold' : th === 'Borderline' ? 'Salary near permit threshold' : 'Salary below permit threshold', th === 'Meets threshold' ? 'spons' : th === 'Below threshold' ? 'nospons' : ''));
     if (j.Language) out.push(badge(j.Language, 'nospons'));
     return out;
   },

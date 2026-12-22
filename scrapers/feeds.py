@@ -9,7 +9,7 @@ SITE = 'https://jaygoneelz.github.io/jobs-dashboard/'
 FEEDS = {
     'scaleup': ('scaleup', 'scaleup', 'New roles at UK Scale-up visa sponsors'),
     'uk': ('transferable', 'ukjobs', 'New UK roles, with and without visa sponsorship'),
-    'europe': ('eu', 'eu', 'New roles in Germany, Ireland, Finland, the Netherlands and Gibraltar'),
+    'europe': ('eu', 'eu', 'New roles in Germany, Ireland, Finland, the Netherlands, Denmark and Gibraltar'),
 }
 
 
