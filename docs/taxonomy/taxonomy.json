@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "2026-12-03",
+  "version": "2026-12-22",
   "sources": [
    {
     "name": "ESCO v1.2.1",
@@ -1279,7 +1279,11 @@
     "programmer",
     "application developer",
     "c# developer",
-    ".net developer"
+    ".net developer",
+    "visualisation developer",
+    "visualization developer",
+    "digital twin developer",
+    "digital twin engineer"
    ],
    "salary": {
     "soc_title": "Programmers and software development professionals",
@@ -1847,7 +1851,15 @@
     "graphics programmer",
     "engine programmer",
     "xr developer",
-    "vr developer"
+    "vr developer",
+    "creative technologist",
+    "immersive developer",
+    "immersive technologies developer",
+    "ar developer",
+    "augmented reality developer",
+    "virtual reality developer",
+    "realtime developer",
+    "real-time developer"
    ],
    "salary": {
     "soc_title": "Programmers and software development professionals",

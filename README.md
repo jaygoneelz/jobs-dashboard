@@ -39,7 +39,7 @@ The data is always committed. If a dashboard didn't refresh, Reed failed, the sp
 | Transferable | `scrapers/transferable/` (taxonomy in `scrapers/transferable/taxonomy/`, design in `TAXONOMY.md`) | `docs/data/transferable/` |
 | EU | `scrapers/eu/` | `docs/data/eu/` |
 
-Jobs come only from employers' public job-board feeds, the official Reed API, the NHS Jobs search feed (published by NHSBSA for other sites to use) and the public job feeds of 26 UK universities (`scrapers/transferable/universities.json`). No site that forbids automated access or uses bot checks is read.
+Jobs come only from employers' public job-board feeds, the official Reed API, the NHS Jobs search feed (published by NHSBSA for other sites to use), the public job feeds of 26 UK universities (`scrapers/transferable/universities.json`) and jobs.ac.uk's public search pages, which its robots.txt allows, for university research software, VR, graphics, simulation and games roles. No site that forbids automated access or uses bot checks is read.
 
 ### Reed API key (optional, free)
 

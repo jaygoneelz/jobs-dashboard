@@ -52,12 +52,30 @@ def test_feeds_report_each_source_and_survive_failures(monkeypatch):
             raise RuntimeError('timeout')
         yield {'id': 'University:a/1'}
     monkeypatch.setattr(TR, 'uni_feed', uni)
+    monkeypatch.setattr(TR, 'run_acuk', lambda: ([{'id': 'jobs.ac.uk/1'}], 14, []))
     monkeypatch.setattr(TR.time, 'sleep', lambda s: None)
     jobs, rows, failed = TR.run_feeds()
-    assert {j['id'] for j in jobs} == {'NHS Jobs:1', 'University:a/1'}
+    assert {j['id'] for j in jobs} == {'NHS Jobs:1', 'University:a/1', 'jobs.ac.uk/1'}
     assert dict(name='NHS Jobs', status='ok', roles=1, calls=4) in rows
     assert any(r['name'] == 'Universities' and r['roles'] == 1 and 'B' in r['failed'] for r in rows)
+    assert dict(name='jobs.ac.uk', status='ok', roles=1, calls=14) in rows
     assert failed == set()
+
+
+def test_jobs_ac_uk_failures_are_reported(monkeypatch):
+    monkeypatch.setattr(TR, 'run_nhs', lambda pages=2: ([], 1))
+    monkeypatch.setattr(TR, 'UNIVERSITIES', [])
+    monkeypatch.setattr(TR, 'run_acuk', lambda: ([], 14, list(TR.ACUK_QUERIES)))
+    jobs, rows, failed = TR.run_feeds()
+    row = next(r for r in rows if r['name'] == 'jobs.ac.uk')
+    assert row['status'].startswith('error: parse failure') and row['roles'] == 0
+    assert 'jobs.ac.uk' in failed
+
+    def down():
+        raise RuntimeError('HTTP Error 503')
+    monkeypatch.setattr(TR, 'run_acuk', down)
+    jobs, rows, failed = TR.run_feeds()
+    assert next(r for r in rows if r['name'] == 'jobs.ac.uk')['status'].startswith('error: ') and 'jobs.ac.uk' in failed
 
 
 def test_university_list_is_real():

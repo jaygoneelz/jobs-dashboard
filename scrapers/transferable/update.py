@@ -5,7 +5,7 @@ Run: python scraper/update.py
 Env: REED_API_KEY (optional; Reed is skipped without it)
 """
 import base64, csv, html, io, json, os, random, re, sys, threading, time, urllib.error, urllib.parse, urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -24,7 +24,7 @@ TODAY = NOW.date().isoformat()
 GRACE_DAYS = 7          # keep last-known roles of a source that failed today for up to this long
 SITE = dict(gh='Greenhouse', lever='Lever', levereu='Lever', ashby='Ashby', sr='SmartRecruiters', workable='Workable',
             tt='Teamtailor', rec='Recruitee', pin='Pinpoint', workday='Workday', reed='Reed',
-            nhs='NHS Jobs', uni='University')
+            nhs='NHS Jobs', uni='University', acuk='jobs.ac.uk')
 
 log = lambda *a: print(*a, flush=True)
 
@@ -505,6 +505,99 @@ def uni_feed(u):
             yield r
 
 
+ACUK = 'https://www.jobs.ac.uk'
+ACUK_QUERIES = ['research software engineer', 'research software developer', 'realtime software developer', 'virtual reality',
+                'augmented reality', 'immersive', 'unity developer', 'game developer', 'games technology', 'computer graphics',
+                'visualisation developer', 'simulation software', 'digital twin', 'creative technologist']
+ACUK_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+ACUK_PAGE = 25
+# Academic posts and leadership roles rather than the developer roles this source is for.
+ACUK_SKIP_TITLE = re.compile(r'\b(lecturer|professor|ph\.?d|studentships?|technician|teaching fellow|head|director)\b|(?<!post-)(?<!post )\bdoctoral\b', re.I)
+# UK universities' overseas campuses and partner institutions advertise here too.
+ACUK_OVERSEAS = re.compile(r'\b(bahrain|manama|dubai|abu dhabi|sharjah|united arab emirates|uae|qatar|doha|saudi|riyadh|jeddah|oman|muscat|'
+                           r'kuwait|egypt|cairo|china|beijing|shanghai|ningbo|suzhou|taicang|zhejiang|shenzhen|guangzhou|hong kong|macau|'
+                           r'malaysia|kuala lumpur|selangor|semenyih|singapore|kazakhstan|astana|almaty|uzbekistan|tashkent|mauritius|'
+                           r'sri lanka|vietnam|greece|cyprus|munster|dublin|cork|galway|limerick|(?<!northern )ireland)\b', re.I)
+
+
+def _acuk_text(fragment):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', fragment or ''))).strip()
+
+
+def acuk_date(text, ref, after=False):
+    """'03 Dec' to an ISO date. Posted dates fall on or before ref (today); closing dates on or after ref (the posted date)."""
+    m = re.match(r'\s*(\d{1,2})\s+([A-Za-z]{3})', text or '')
+    if not m:
+        return ''
+    try:
+        d = datetime.strptime(f'{m.group(1)} {m.group(2).title()} {ref.year}', '%d %b %Y').date()
+    except ValueError:
+        return ''
+    if after and d < ref:
+        d = d.replace(year=d.year + 1)
+    elif not after and d > ref:
+        d = d.replace(year=d.year - 1)
+    return d.isoformat()
+
+
+def acuk_cards(page, today):
+    """Result cards on one search page, and whether the page says there are no results."""
+    cards = []
+    for block in re.split(r'(?=<div class="j-search-result__result[ "])', page)[1:]:
+        aid = re.search(r'data-advert-id="(\d+)"', block)
+        link = re.search(r'<a href="(/job/[^"]+)"[^>]*>(.*?)</a>', block, re.S)
+        if not (aid and link):
+            continue
+        field = lambda rx: (lambda m: _acuk_text(m.group(1)) if m else '')(re.search(rx, block, re.S))
+        posted = acuk_date(field(r'Date Placed:\s*</strong>(.*?)</div>'), today)
+        closes = field(r'j-search-result__date--blue[^>]*>(.*?)</span>')
+        cards.append(dict(advert_id=aid.group(1), url=ACUK + link.group(1), title=_acuk_text(link.group(2)),
+                          employer=field(r'j-search-result__employer">\s*<b>(.*?)</b>'),
+                          department=field(r'j-search-result__department">(.*?)</div>'),
+                          location=field(r'<div>\s*Location:(.*?)</div>'),
+                          salary=field(r'Salary:\s*</strong>(.*?)</div>'),
+                          posted=posted, closes=acuk_date(closes, date.fromisoformat(posted) if posted else today, after=True)))
+    return cards, not cards and 'No Results' in page
+
+
+def acuk_rows(cards):
+    rows = []
+    for c in cards:
+        place = re.sub(r'northern ireland', '', c['location'], flags=re.I)
+        if ACUK_SKIP_TITLE.search(c['title']) or ACUK_OVERSEAS.search(place) or NON_UK.search(place):
+            continue
+        r = row('acuk', c['advert_id'], c['title'], c['employer'], f"{c['location']} (UK)", c['url'], c['posted'],
+                salary_from_text(f"Salary: {c['salary']}"), 'jobs.ac.uk', f"{c['department']}. Salary: {c['salary']}")
+        if r:
+            r['id'] = f"jobs.ac.uk/{c['advert_id']}"
+            r['expires'] = c['closes']
+            rows.append(r)
+    return rows
+
+
+def run_acuk(pages=2, today=None):
+    """jobs.ac.uk has no feed, so read its server-rendered search pages. Returns (jobs, calls, queries whose page didn't parse)."""
+    today = today or NOW.date()
+    jobs, seen, calls, broken = [], set(), 0, []
+    for q in ACUK_QUERIES:
+        for page in range(pages):
+            if calls:
+                time.sleep(random.uniform(1, 2))
+            qs = urllib.parse.urlencode({'keywords': q, 'startIndex': 1 + page * ACUK_PAGE})
+            body = fetch(f'{ACUK}/search/?{qs}', accept='text/html', headers={'User-Agent': ACUK_UA})
+            calls += 1
+            cards, empty = acuk_cards(body, today)
+            if not cards and not empty:
+                broken.append(q)
+                break
+            fresh = [c for c in cards if c['advert_id'] not in seen]
+            seen.update(c['advert_id'] for c in cards)
+            jobs += acuk_rows(fresh)
+            if len(cards) < ACUK_PAGE:
+                break
+    return jobs, calls, broken
+
+
 def run_feeds():
     """Sources that need no key: NHS Jobs and university job feeds. Returns (jobs, status rows, failed names)."""
     jobs, rows, failed = [], [], set()
@@ -530,6 +623,20 @@ def run_feeds():
     log(f'Universities: {len(found)} matching roles from {len(UNIVERSITIES) - len(bad)} of {len(UNIVERSITIES)} feeds')
     if len(bad) == len(UNIVERSITIES):
         failed.add('Universities')
+    try:
+        found, calls, broken = run_acuk()
+        jobs += found
+        if broken:
+            log(f'jobs.ac.uk: parse failure, no result cards on the page for {len(broken)} of {len(ACUK_QUERIES)} searches ({", ".join(broken)})')
+        status = 'ok' if not broken else f'error: parse failure on {len(broken)} of {len(ACUK_QUERIES)} searches'
+        rows.append(dict(name='jobs.ac.uk', status=status, roles=len(found), calls=calls))
+        log(f'jobs.ac.uk: {len(found)} matching roles from {len(ACUK_QUERIES)} searches')
+        if not found and broken:
+            failed.add('jobs.ac.uk')
+    except Exception as e:
+        failed.add('jobs.ac.uk')
+        rows.append(dict(name='jobs.ac.uk', status=f'error: {scrub(e)[:80]}', roles=0))
+        log(f'jobs.ac.uk: failed ({scrub(e)})')
     return jobs, rows, failed
 
 
