@@ -158,6 +158,21 @@ def load(name, default):
     return json.loads(p.read_text()) if p.exists() else default
 
 
+def carried_over(prev, status, rows):
+    """Roles from boards that failed this run, kept for up to 14 days. jobs.ac.uk lists many employers, so its rows go by source."""
+    failed = {s['Employer'] for s in status if s['Status'] != 'ok'}
+    listing_failed = any(s['ATS'] == 'JobsAcUk' and s['Status'] != 'ok' for s in status)
+    cutoff = (NOW - timedelta(days=14)).date().isoformat()
+    ids = {r['Job ID'] for r in rows}
+    return [dict(j, Stale=True) for j in prev.values()
+            if (j['Employer'] in failed or (listing_failed and j.get('ATS') == 'jobs.ac.uk'))
+            and j['Job ID'] not in ids and (j.get('Last Seen') or TODAY) >= cutoff]
+
+
+def source_label(r):
+    return 'jobs.ac.uk' if r.get('ATS') == 'jobs.ac.uk' else 'Company careers site'
+
+
 def main():
     prev = {j['Job ID']: j for j in load('jobs.json', [])}
     first_run = not prev
@@ -176,12 +191,7 @@ def main():
     except Exception as e:
         dete, dete_year, dete_url, errors['DETE'] = None, '', '', str(e)[:120]
 
-    # keep roles from boards that failed this run for up to 14 days
-    cutoff = (NOW - timedelta(days=14)).date().isoformat()
-    ids = {r['Job ID'] for r in rows}
-    for j in prev.values():
-        if j['Employer'] in failed and j['Job ID'] not in ids and (j.get('Last Seen') or TODAY) >= cutoff:
-            rows.append(dict(j, Stale=True))
+    rows += carried_over(prev, status, rows)
 
     out = []
     for r in rows:
@@ -190,7 +200,7 @@ def main():
         r['Visa'] = visa_signal(r, ind, dete, dete_year)
         r['Threshold'] = threshold_check(r)
         r['City Group'] = city_group(r)
-        r['Source'] = 'Company careers site'
+        r['Source'] = source_label(r)
         p = prev.get(r['Job ID'])
         r['First Seen'] = p.get('First Seen', '') if p else ('' if first_run else TODAY)
         if not r.get('Stale'):
@@ -202,7 +212,9 @@ def main():
     employers = []
     for s in status:
         e = dict(s)
-        if s['Country'] == 'Netherlands' and ind is not None:
+        if s['ATS'] == 'JobsAcUk':
+            e['Register'] = ''
+        elif s['Country'] == 'Netherlands' and ind is not None:
             e['Register'] = 'IND recognised sponsor' if lookup(ind, s['Employer']) else 'Not on IND register'
         elif s['Country'] == 'Ireland' and dete is not None:
             hit = lookup(dete[0], s['Employer'])

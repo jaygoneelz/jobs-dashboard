@@ -5,13 +5,14 @@ Run: python scraper/update.py
 Env: REED_API_KEY (optional; Reed is skipped without it)
 """
 import base64, csv, html, io, json, os, random, re, sys, threading, time, urllib.error, urllib.parse, urllib.request
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scrub import scrub
 from requirements import requirements
 import fingerprints
+from jobs_ac_uk import UA as ACUK_UA, PAGE as ACUK_PAGE, SKIP_TITLE as ACUK_SKIP_TITLE, cards as acuk_cards, search_url as acuk_url
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(os.environ.get('JD_DATA_DIR') or ROOT / 'docs' / 'data' / 'transferable')
@@ -72,7 +73,7 @@ UK_WORDS = re.compile(r'\b(united kingdom|uk|gb|gbr|great britain|england|scotla
                       r'wolverhampton|ipswich|peterborough|northampton|luton|chelmsford|maidstone|canterbury|solihull|cheltenham)\b', re.I)
 NON_UK = re.compile(r'\b(united states|usa|us|new york|san francisco|california|texas|canada|toronto|india|bangalore|bengaluru|'
                     r'hyderabad|pune|chennai|germany|berlin|munich|france|paris|spain|barcelona|madrid|poland|warsaw|netherlands|'
-                    r'amsterdam|ireland|dublin|singapore|australia|sydney|new south wales|melbourne|japan|tokyo|china|shanghai|'
+                    r'amsterdam|(?<!northern )ireland|dublin|singapore|australia|sydney|new south wales|melbourne|japan|tokyo|china|shanghai|'
                     r'hong kong|dubai|uae|sweden|stockholm|finland|helsinki|denmark|copenhagen|portugal|lisbon|italy|milan|'
                     r'romania|ukraine|philippines|brazil|mexico|israel|south africa|czech|prague|serbia|cyprus|malta|estonia|'
                     r'latvia|lithuania|greece|austria|vienna|switzerland|zurich|belgium|brussels|norway|oslo|turkey|vietnam|malaysia)\b', re.I)
@@ -505,14 +506,9 @@ def uni_feed(u):
             yield r
 
 
-ACUK = 'https://www.jobs.ac.uk'
 ACUK_QUERIES = ['research software engineer', 'research software developer', 'realtime software developer', 'virtual reality',
                 'augmented reality', 'immersive', 'unity developer', 'game developer', 'games technology', 'computer graphics',
                 'visualisation developer', 'simulation software', 'digital twin', 'creative technologist']
-ACUK_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
-ACUK_PAGE = 25
-# Academic posts and leadership roles rather than the developer roles this source is for.
-ACUK_SKIP_TITLE = re.compile(r'\b(lecturer|professor|ph\.?d|studentships?|technician|teaching fellow|head|director)\b|(?<!post-)(?<!post )\bdoctoral\b', re.I)
 # UK universities' overseas campuses and partner institutions advertise here too.
 ACUK_OVERSEAS = re.compile(r'\b(bahrain|manama|dubai|abu dhabi|sharjah|united arab emirates|uae|qatar|doha|saudi|riyadh|jeddah|oman|muscat|'
                            r'kuwait|egypt|cairo|china|beijing|shanghai|ningbo|suzhou|taicang|zhejiang|shenzhen|guangzhou|hong kong|macau|'
@@ -520,51 +516,10 @@ ACUK_OVERSEAS = re.compile(r'\b(bahrain|manama|dubai|abu dhabi|sharjah|united ar
                            r'sri lanka|vietnam|greece|cyprus|munster|dublin|cork|galway|limerick|(?<!northern )ireland)\b', re.I)
 
 
-def _acuk_text(fragment):
-    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', fragment or ''))).strip()
-
-
-def acuk_date(text, ref, after=False):
-    """'03 Dec' to an ISO date. Posted dates fall on or before ref (today); closing dates on or after ref (the posted date)."""
-    m = re.match(r'\s*(\d{1,2})\s+([A-Za-z]{3})', text or '')
-    if not m:
-        return ''
-    try:
-        d = datetime.strptime(f'{m.group(1)} {m.group(2).title()} {ref.year}', '%d %b %Y').date()
-    except ValueError:
-        return ''
-    if after and d < ref:
-        d = d.replace(year=d.year + 1)
-    elif not after and d > ref:
-        d = d.replace(year=d.year - 1)
-    return d.isoformat()
-
-
-def acuk_cards(page, today):
-    """Result cards on one search page, and whether the page says there are no results."""
-    cards = []
-    for block in re.split(r'(?=<div class="j-search-result__result[ "])', page)[1:]:
-        aid = re.search(r'data-advert-id="(\d+)"', block)
-        link = re.search(r'<a href="(/job/[^"]+)"[^>]*>(.*?)</a>', block, re.S)
-        if not (aid and link):
-            continue
-        field = lambda rx: (lambda m: _acuk_text(m.group(1)) if m else '')(re.search(rx, block, re.S))
-        posted = acuk_date(field(r'Date Placed:\s*</strong>(.*?)</div>'), today)
-        closes = field(r'j-search-result__date--blue[^>]*>(.*?)</span>')
-        cards.append(dict(advert_id=aid.group(1), url=ACUK + link.group(1), title=_acuk_text(link.group(2)),
-                          employer=field(r'j-search-result__employer">\s*<b>(.*?)</b>'),
-                          department=field(r'j-search-result__department">(.*?)</div>'),
-                          location=field(r'<div>\s*Location:(.*?)</div>'),
-                          salary=field(r'Salary:\s*</strong>(.*?)</div>'),
-                          posted=posted, closes=acuk_date(closes, date.fromisoformat(posted) if posted else today, after=True)))
-    return cards, not cards and 'No Results' in page
-
-
 def acuk_rows(cards):
     rows = []
     for c in cards:
-        place = re.sub(r'northern ireland', '', c['location'], flags=re.I)
-        if ACUK_SKIP_TITLE.search(c['title']) or ACUK_OVERSEAS.search(place) or NON_UK.search(place):
+        if ACUK_SKIP_TITLE.search(c['title']) or ACUK_OVERSEAS.search(c['location']) or NON_UK.search(c['location']):
             continue
         r = row('acuk', c['advert_id'], c['title'], c['employer'], f"{c['location']} (UK)", c['url'], c['posted'],
                 salary_from_text(f"Salary: {c['salary']}"), 'jobs.ac.uk', f"{c['department']}. Salary: {c['salary']}")
@@ -583,8 +538,7 @@ def run_acuk(pages=2, today=None):
         for page in range(pages):
             if calls:
                 time.sleep(random.uniform(1, 2))
-            qs = urllib.parse.urlencode({'keywords': q, 'startIndex': 1 + page * ACUK_PAGE})
-            body = fetch(f'{ACUK}/search/?{qs}', accept='text/html', headers={'User-Agent': ACUK_UA})
+            body = fetch(acuk_url(q, page), accept='text/html', headers={'User-Agent': ACUK_UA})
             calls += 1
             cards, empty = acuk_cards(body, today)
             if not cards and not empty:
