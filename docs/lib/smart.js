@@ -50,8 +50,8 @@ export async function meaningFor(dataView, cv) {
   }
 }
 
-export async function fingerprintCv(text) {
+export async function fingerprintCv(text, onProgress = null) {
   const m = await import('./meaning.js');
-  const embed = await m.loadModel();
+  const embed = await m.loadModel(undefined, onProgress);
   return encodeFp(await embed(m.cvChunks(text)));
 }

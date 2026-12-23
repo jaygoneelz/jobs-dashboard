@@ -36,13 +36,16 @@ def test_no_inline_script_or_style():
         inline = []
 
         def handle_starttag(self, tag, attrs):
-            if tag == 'script' and 'src' not in dict(attrs):
+            # Structured data is a JSON block the browser never runs, so it is the one inline script allowed.
+            if tag == 'script' and 'src' not in dict(attrs) and dict(attrs).get('type') != 'application/ld+json':
                 self.inline.append(attrs)
 
-    t = Tags()
-    t.feed(INDEX)
-    assert t.inline == []
-    assert ' style="' not in INDEX and '<style' not in INDEX
+    for page in [INDEX] + [(DOCS / f).read_text() for f in ('404.html', 'privacy.html')]:
+        t = Tags()
+        t.inline = []
+        t.feed(page)
+        assert t.inline == []
+        assert ' style="' not in page and '<style' not in page
     for f in list((DOCS / 'views').glob('*.js')) + list((DOCS / 'lib').glob('*.js')) + [DOCS / 'app.js']:
         src = f.read_text()
         assert ' style="' not in src, f.name

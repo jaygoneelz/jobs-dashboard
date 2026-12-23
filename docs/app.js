@@ -340,8 +340,16 @@ function renderCv() {
 // Builds the CV's meaning fingerprint after the skills ranking is already showing, so the download never blocks it.
 async function addFingerprint(text, p) {
   cvStatus('Reading your CV for meaning…' + (store.get('model.ready') ? '' : ' The first time downloads about 20 MB.'));
+  let shown = -1;
+  const progress = (f) => {
+    // Tens only: the status line is read out by screen readers.
+    const pct = Math.floor(f * 10) * 10;
+    if (pct === shown || S.cv !== p) return;
+    shown = pct;
+    cvStatus(pct < 100 ? `Downloading the matching model: ${pct}%. Roles are ranked by skills until it's ready.` : 'Reading your CV for meaning…');
+  };
   try {
-    const fp = await fingerprintCv(text);
+    const fp = await fingerprintCv(text, store.get('model.ready') ? null : progress);
     if (S.cv !== p) return;
     store.set('model.ready', 1);
     S.cv = { ...p, fp };
