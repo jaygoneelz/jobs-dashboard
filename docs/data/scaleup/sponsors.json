@@ -56,8 +56,8 @@
 "In scope": "No (non-tech)",
 "ATS": "Not checked",
 "Careers URL": "https://www.amicuslaw.co.uk/",
-"Notes": "Roles found on job portals: 10 on Reed",
-"UK jobs": 10
+"Notes": "Roles found on job portals: 9 on Reed",
+"UK jobs": 9
 },
 {
 "Sponsor": "ARL Services (UK) Limited",
@@ -237,7 +237,7 @@
 "ATS": "Teamtailor",
 "Careers URL": "https://communityfibre.co.uk/careers",
 "Notes": "Scraped",
-"UK jobs": 5
+"UK jobs": 3
 },
 {
 "Sponsor": "County Homesearch International Ltd",
@@ -368,8 +368,8 @@
 "In scope": "Yes",
 "ATS": "Workday (Everfox)",
 "Careers URL": "https://www.everfox.com/about/careers/",
-"Notes": "Scraped",
-"UK jobs": 10
+"Notes": "Last run failed (error: HTTP Error 429: Too Many Requests); showing last known roles",
+"UK jobs": 0
 },
 {
 "Sponsor": "Goaco Group Ltd",
@@ -837,7 +837,7 @@
 "ATS": "Teamtailor",
 "Careers URL": "https://careers.sharegain.com/",
 "Notes": "Scraped",
-"UK jobs": 3
+"UK jobs": 2
 },
 {
 "Sponsor": "Six & Flow Ltd",

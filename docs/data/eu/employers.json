@@ -49,7 +49,7 @@
 "Country": "Finland",
 "ATS": "Teamtailor",
 "Board": "https://starship.teamtailor.com",
-"Roles": 2,
+"Roles": 1,
 "Status": "ok",
 "Register": ""
 },
@@ -157,7 +157,7 @@
 "Country": "Germany",
 "ATS": "Personio",
 "Board": "https://capmo.jobs.personio.de",
-"Roles": 10,
+"Roles": 9,
 "Status": "ok",
 "Register": ""
 },
@@ -310,7 +310,7 @@
 "Country": "Germany",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/lemon-markets",
-"Roles": 12,
+"Roles": 13,
 "Status": "ok",
 "Register": ""
 },
@@ -337,7 +337,7 @@
 "Country": "Germany",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/n26",
-"Roles": 19,
+"Roles": 17,
 "Status": "ok",
 "Register": ""
 },
@@ -472,7 +472,7 @@
 "Country": "Germany",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/the-exploration-company",
-"Roles": 69,
+"Roles": 68,
 "Status": "ok",
 "Register": ""
 },
@@ -643,7 +643,7 @@
 "Country": "Netherlands",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/grafanalabs",
-"Roles": 47,
+"Roles": 42,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -733,7 +733,7 @@
 "Country": "Netherlands",
 "ATS": "Lever",
 "Board": "https://jobs.lever.co/protolabs",
-"Roles": 8,
+"Roles": 9,
 "Status": "ok",
 "Register": "IND recognised sponsor"
 },
@@ -886,7 +886,7 @@
 "Country": "Germany",
 "ATS": "Greenhouse",
 "Board": "https://job-boards.greenhouse.io/webershandwick",
-"Roles": 7,
+"Roles": 0,
 "Status": "ok",
 "Register": ""
 },
@@ -994,7 +994,7 @@
 "Country": "Denmark",
 "ATS": "Ashby",
 "Board": "https://jobs.ashbyhq.com/toogoodtogo",
-"Roles": 4,
+"Roles": 3,
 "Status": "ok",
 "Register": ""
 },
