@@ -4,4 +4,8 @@
     <loc>https://jaygoneelz.github.io/jobs-dashboard/</loc>
     <changefreq>daily</changefreq>
   </url>
+  <url>
+    <loc>https://jaygoneelz.github.io/jobs-dashboard/privacy.html</loc>
+    <changefreq>monthly</changefreq>
+  </url>
 </urlset>

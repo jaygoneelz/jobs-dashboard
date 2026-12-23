@@ -47,3 +47,22 @@ test('a CV ranks the same top roles in the browser as in the sweep', async () =>
   const shared = top.filter((id) => ref.top10.includes(id)).length;
   assert.ok(shared >= 9, `only ${shared} of 10 shared`);
 });
+
+test('the model size used for download progress matches the file', async () => {
+  const { MODEL_BYTES } = await import('../docs/lib/meaning.js');
+  const { statSync } = await import('node:fs');
+  assert.equal(MODEL_BYTES, statSync(new URL('../docs/models/minilm/onnx/model_quantized.onnx', import.meta.url)).size);
+});
+
+test('download progress counts streamed bytes and returns the whole file', async () => {
+  const { readWithProgress } = await import('../docs/lib/meaning.js');
+  const chunks = [new Uint8Array([1, 2, 3]), new Uint8Array([4, 5])];
+  const res = new Response(new ReadableStream({ start(c) { chunks.forEach((x) => c.enqueue(x)); c.close(); } }));
+  const seen = [];
+  const bytes = await readWithProgress(res, 10, (f) => seen.push(f));
+  assert.deepEqual([...bytes], [1, 2, 3, 4, 5]);
+  assert.deepEqual(seen, [0.3, 0.5]);
+  const capped = [];
+  await readWithProgress(new Response(new Uint8Array(20)), 10, (f) => capped.push(f));
+  assert.ok(capped.every((f) => f <= 1));
+});

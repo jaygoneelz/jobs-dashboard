@@ -64,8 +64,32 @@ export function similarities(cvVecs, store) {
 // Without graph optimisation the browser lands closest to the sweep's native runtime (cosine ~0.9996).
 export const SESSION = { executionProviders: ['wasm'], graphOptimizationLevel: 'disabled' };
 
+// Uncompressed size: GitHub Pages compresses the download, so the response can't report the size the stream adds up to.
+export const MODEL_BYTES = 22972370;
+
+export async function readWithProgress(res, total, onProgress) {
+  if (!res.ok) throw new Error(`Model download failed (${res.status})`);
+  if (!res.body || !onProgress) return new Uint8Array(await res.arrayBuffer());
+  const reader = res.body.getReader();
+  const parts = [];
+  let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value);
+    got += value.length;
+    onProgress(Math.min(1, got / total));
+  }
+  const out = new Uint8Array(got);
+  let at = 0;
+  for (const part of parts) { out.set(part, at); at += part.length; }
+  return out;
+}
+
 let model;
-export function loadModel(base = new URL('../', import.meta.url)) {
+let listener = null;
+export function loadModel(base = new URL('../', import.meta.url), onProgress = null) {
+  listener = onProgress;
   model ??= (async () => {
     const ort = await import('../vendor/ort/ort.wasm.min.mjs');
     ort.env.wasm.numThreads = 1;
@@ -73,7 +97,9 @@ export function loadModel(base = new URL('../', import.meta.url)) {
     ort.env.wasm.wasmPaths = new URL('vendor/ort/', base).href;
     const [tj, session] = await Promise.all([
       fetch(new URL('models/minilm/tokenizer.json', base)).then((r) => r.json()),
-      ort.InferenceSession.create(new URL('models/minilm/onnx/model_quantized.onnx', base).href, SESSION),
+      fetch(new URL('models/minilm/onnx/model_quantized.onnx', base))
+        .then((r) => readWithProgress(r, MODEL_BYTES, (f) => listener?.(f)))
+        .then((bytes) => ort.InferenceSession.create(bytes, SESSION)),
     ]);
     return createEmbedder(ort, session, tj.model.vocab);
   })();

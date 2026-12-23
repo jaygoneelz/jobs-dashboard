@@ -1,5 +1,5 @@
 """Browser smoke test: python -I tests/smoke.py [base_url]. Serves docs/ locally unless a URL is given."""
-import functools, http.server, json, os, shutil, sys, tempfile, threading
+import functools, http.server, json, os, re, shutil, sys, tempfile, threading, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -867,11 +867,81 @@ def tailor_checks(browser, base):
 
 EXTRA.append(tailor_checks)
 
+
+def page_checks(browser, base):
+    errors = []
+    watch = "window.__csp = []; document.addEventListener('securitypolicyviolation', (e) => window.__csp.push(e.violatedDirective + ' ' + e.blockedURI));"
+    for width in (375, 1280):
+        pg = page_for(browser, errors, width=width, init=watch + " localStorage.setItem('jd.tour.done', '1')")
+        pg.goto(base, wait_until='networkidle')
+        pg.wait_for_selector('#jd-view [data-jid]')
+        check(pg.evaluate('window.__csp') == [], f'{width}px: the structured data causes no security-policy violation ({pg.evaluate("window.__csp")[:2]})')
+        pg.locator('footer a[href="privacy.html"]').click()
+        pg.wait_for_load_state('networkidle')
+        check(pg.url.endswith('/privacy.html') and pg.locator('h2').inner_text() == 'Privacy', f'{width}px: the footer opens the privacy page')
+        styled = pg.evaluate("getComputedStyle(document.querySelector('main')).maxWidth")
+        check(styled not in ('none', ''), f'{width}px: the privacy page uses the site styles ({styled})')
+        check(no_hscroll(pg) and pg.evaluate('window.__csp') == [], f'{width}px: the privacy page fits the screen with no security-policy violations')
+        pg.get_by_role('link', name='Back to the dashboard').click()
+        pg.wait_for_selector('#jd-view [data-jid]')
+        check(True, f'{width}px: the privacy page links back to the dashboard')
+        pg.goto(base + '404.html', wait_until='networkidle')
+        check(pg.locator('h2').inner_text() == "This page doesn't exist" and no_hscroll(pg), f'{width}px: the 404 page renders and fits the screen')
+        check(pg.evaluate('window.__csp') == [], f'{width}px: the 404 page has no security-policy violations')
+        pg.get_by_role('link', name='Europe and Gibraltar').click()
+        pg.wait_for_selector('#jd-view [data-jid]')
+        check(pg.url.endswith('#eu'), f'{width}px: the 404 page links into each dashboard')
+    check(not errors, f'pages: no page errors {errors[:2]}')
+
+
+EXTRA.append(page_checks)
+
+
+def throttle(pg, mbps, latency, cdp=None):
+    if cdp is None:
+        cdp = pg.context.new_cdp_session(pg)
+        cdp.send('Network.enable')
+    cdp.send('Network.emulateNetworkConditions', {'offline': False, 'latency': latency, 'downloadThroughput': mbps * 125000, 'uploadThroughput': mbps * 62500})
+    return cdp
+
+
+def slow_network_checks(browser, base):
+    errors = []
+    pg = page_for(browser, errors, width=375, init="localStorage.setItem('jd.tour.done', '1')")
+    cdp = throttle(pg, 1.6, 150)
+    start = time.time()
+    pg.goto(base, wait_until='commit')
+    pg.wait_for_selector('#jd-view', state='attached')
+    check(pg.inner_text('#jd-view').startswith('Loading jobs'), 'on Fast 3G the jobs area says it is loading instead of sitting blank')
+    pg.wait_for_selector('#jd-view [data-jid]', timeout=60000)
+    took = time.time() - start
+    check(took < 20, f'on Fast 3G the first roles appear within 20s ({took:.1f}s, uncompressed)')
+    throttle(pg, 25, 20, cdp)
+    pg.set_input_files('#jd-cv-file', str(CV))
+    seen = set()
+    for _ in range(900):
+        seen.add(pg.inner_text('#jd-cv-status'))
+        if pg.evaluate("localStorage.getItem('jd.model.ready')"):
+            break
+        pg.wait_for_timeout(100)
+    steps = sorted(int(m.group(1)) for m in (re.search(r'model: (\d+)%', t) for t in seen) if m)
+    check(len(steps) >= 3 and all(n % 10 == 0 for n in steps), f'the model download shows progress in steps of 10% ({steps})')
+    check(pg.locator('#jd-view [data-jid]').count() > 0, 'roles stay listed while the model downloads')
+    check(bool(pg.evaluate("JSON.parse(localStorage.getItem('jd.cv') || '{}').fp")), 'the CV fingerprint is saved once the model is ready')
+    check(not errors, f'slow network: no page errors {errors[:2]}')
+
+
+EXTRA.append(slow_network_checks)
+
 def main():
     base = sys.argv[1] if len(sys.argv) > 1 else None
     srv = None
     if not base:
-        srv, base = serve(ROOT / 'docs')
+        # Mirror GitHub Pages, which serves the site under /jobs-dashboard/.
+        site = Path(tempfile.mkdtemp())
+        (site / 'jobs-dashboard').symlink_to(ROOT / 'docs', target_is_directory=True)
+        srv, root = serve(site)
+        base = root + 'jobs-dashboard/'
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
         shell_checks(browser, base)
