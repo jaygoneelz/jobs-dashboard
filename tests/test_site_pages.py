@@ -81,3 +81,14 @@ def test_privacy_page_is_linked_and_says_what_is_stored():
 
 def test_service_worker_caches_the_privacy_page():
     assert "'privacy.html'" in (DOCS / 'sw.js').read_text()
+
+
+def test_link_previews_use_the_wide_share_card():
+    import struct
+    m = re.search(r'<meta property="og:image" content="([^"]+)">', INDEX)
+    assert m and m.group(1) == SITE + 'icons/share-card.png'
+    png = (DOCS / 'icons' / 'share-card.png').read_bytes()
+    assert png[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack('>II', png[16:24]) == (1200, 630)
+    assert '<meta property="og:image:width" content="1200">' in INDEX and '<meta property="og:image:height" content="630">' in INDEX
+    assert '<meta name="twitter:card" content="summary_large_image">' in INDEX
+    assert re.search(r'<meta property="og:image:alt" content="[^"]{20,}">', INDEX)
