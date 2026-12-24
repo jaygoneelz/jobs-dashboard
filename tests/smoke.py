@@ -933,6 +933,57 @@ def slow_network_checks(browser, base):
 
 EXTRA.append(slow_network_checks)
 
+
+def closing_checks(browser, base):
+    errors = []
+    soon = [j for j in json.loads((ROOT / 'docs' / 'data' / 'transferable' / 'jobs.json').read_text()) if j.get('expires')]
+    for width in (375, 1280):
+        pg = page_for(browser, errors, width=width, init="localStorage.setItem('jd.tour.done', '1')")
+        pg.goto(base + '#transferable', wait_until='networkidle')
+        pg.wait_for_selector('#jd-view #jobs .job')
+        pg.fill('#jd-view #q', 'NHS') if pg.locator('#jd-view #q').count() else None
+        pg.wait_for_timeout(500)
+        labels = pg.locator('#jd-view .badge.closes')
+        texts = labels.all_inner_texts()
+        if not soon:
+            check(not texts, f'{width}px: no closing labels when no role has a closing date')
+            continue
+        check(all(re.fullmatch(r'Closes (today|tomorrow|in \d days|\d{1,2} [A-Z][a-z]{2})|Closing date passed', t) for t in texts), f'{width}px: closing labels read as words ({texts[:3]})')
+        if texts:
+            check(labels.first.is_visible(), f'{width}px: closing labels show in the list')
+        urgent = pg.locator('#jd-view .badge.closes.warn').all_inner_texts()
+        check(all(re.fullmatch(r'Closes (today|tomorrow|in [23] days)|Closing date passed', t) for t in urgent), f'{width}px: only roles closing within 3 days are highlighted ({urgent[:3]})')
+    check(not errors, f'closing dates: no page errors {errors[:2]}')
+
+
+EXTRA.append(closing_checks)
+
+
+def notfor_menu_checks(browser, base):
+    errors = []
+    for width in (320, 375, 1280):
+        pg = page_for(browser, errors, width=width, init="localStorage.setItem('jd.tour.done', '1')")
+        pg.goto(base + '#transferable', wait_until='networkidle')
+        pg.wait_for_selector('#jd-view #jobs .job')
+        settled(pg, '#jd-view #jobs .job')
+        for i in range(3):
+            job = pg.locator('#jd-view #jobs .job').nth(i)
+            job.scroll_into_view_if_needed()
+            if width >= 1000:
+                job.click()
+                pg.wait_for_timeout(300)
+            btn = pg.locator('#jd-view .notfor > summary:visible').first if width >= 1000 else job.locator('.notfor > summary')
+            btn.scroll_into_view_if_needed()
+            btn.click()
+            pg.wait_for_timeout(150)
+            r = pg.evaluate("(() => { const m = document.querySelector('.notfor[open] .notfor-menu').getBoundingClientRect(); return [m.left, m.right, innerWidth]; })()")
+            check(r[0] >= 0 and r[1] <= r[2], f'{width}px: the Not for me menu stays on screen (role {i + 1}: {round(r[0])}-{round(r[1])} of {r[2]})')
+            btn.click()
+    check(not errors, f'Not for me menu: no page errors {errors[:2]}')
+
+
+EXTRA.append(notfor_menu_checks)
+
 def main():
     base = sys.argv[1] if len(sys.argv) > 1 else None
     srv = None

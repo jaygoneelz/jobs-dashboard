@@ -3,6 +3,7 @@
 import { visaPay, visaPayNote } from './salary.js';
 import { asList } from './split.js';
 import { REASONS, noteFor } from './feedback.js';
+import { closingLabel } from './closing.js';
 
 const ISSUES = 'https://github.com/jaygoneelz/jobs-dashboard/issues/new';
 
@@ -56,11 +57,17 @@ export function makeExtras(ctx, { route = () => null, salary = () => '', id, onC
     return true;
   }
 
+  function closingBadge(j) {
+    const c = closingLabel(j.expires);
+    return c ? el('span', { class: c.urgent ? 'badge closes warn' : 'badge closes' }, c.text) : null;
+  }
+
   function badges(j) {
     const k = id(j);
     const v = pay(j);
     return [
       ctx.fresh.isNew(k) ? el('span', { class: 'badge fresh' }, 'New since last visit') : null,
+      closingBadge(j),
       v ? el('span', { class: 'badge warn', title: visaPayNote(v) }, 'Below visa salary') : null,
       ctx.isHidden(k) ? el('span', { class: 'badge hidden-badge' }, ctx.notFor(k) ? `Not for me: ${REASONS.find((r) => r.id === ctx.notFor(k).reason)?.label.toLowerCase() || 'hidden'}` : 'Hidden') : null,
     ].filter(Boolean);
@@ -71,11 +78,20 @@ export function makeExtras(ctx, { route = () => null, salary = () => '', id, onC
     return v ? el('p', { class: 'visa-note' }, visaPayNote(v)) : null;
   }
 
+  // The menu opens from its button; near the right edge of a phone that would run off screen.
+  function keepMenuOnScreen(e) {
+    const menu = e.currentTarget.querySelector('.notfor-menu');
+    menu.style.removeProperty('--nudge');
+    if (!e.currentTarget.open) return;
+    const over = menu.getBoundingClientRect().right - (document.documentElement.clientWidth - 8);
+    if (over > 0) menu.style.setProperty('--nudge', `${-Math.ceil(over)}px`);
+  }
+
   function actions(job) {
     const hidden = ctx.isHidden(job.id);
     const share = el('button', { type: 'button', class: 'btn ghost small share', onclick: (e) => ctx.share(job, e.currentTarget) }, 'Share');
     const hide = el('button', { type: 'button', class: 'btn ghost small hide', 'aria-pressed': String(hidden), onclick: () => ctx.setTrack(job, hidden ? { hidden: false, notFor: null } : { hidden: true }) }, hidden ? 'Unhide' : 'Hide');
-    const notFor = hidden ? null : el('details', { class: 'notfor' },
+    const notFor = hidden ? null : el('details', { class: 'notfor', ontoggle: keepMenuOnScreen },
       el('summary', { class: 'btn ghost small' }, 'Not for me'),
       el('div', { class: 'notfor-menu', role: 'group', 'aria-label': 'Why is this role not for you?' },
         el('p', { class: 'small muted' }, 'Why? Similar roles move down your list.'),

@@ -9,6 +9,7 @@ html[hidden] { display: none !important; }
 
 :root {
   --paper: #f4f6f8;
+  --shadow-ink: 23 32 38;
   --surface: #ffffff;
   --sunk: #eef1f4;
   --ink: #172026;
@@ -36,6 +37,7 @@ html[hidden] { display: none !important; }
 @media (prefers-color-scheme: dark) {
   :root {
     --paper: #0f1418;
+    --shadow-ink: 2 8 12;
     --surface: #161d22;
     --sunk: #1d262d;
     --ink: #e6edf1;
@@ -118,7 +120,7 @@ h1 { font-size: 21px; margin: 0; font-weight: 800; letter-spacing: -0.03em; whit
 .switch button[aria-current=true] .name { color: var(--route); }
 .switch .desc { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .switch .n { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.switch .when { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.switch .when { font-size: 13px; color: var(--muted); white-space: nowrap; }
 .switch .when:not(.stale) { display: none; }
 .switch .when.stale { color: var(--bad); }
 
@@ -341,7 +343,7 @@ button.chip { cursor: pointer; }
 #jd-tour { position: fixed; inset: 0; z-index: 100; }
 .tour-shield { position: absolute; inset: 0; }
 .tour-spot { position: fixed; border-radius: 12px; box-shadow: 0 0 0 9999px rgb(10 16 20 / 0.55); outline: 2px solid var(--accent); pointer-events: none; transition: top .25s, left .25s, width .25s, height .25s; }
-.tour-tip { position: fixed; width: min(360px, calc(100vw - 16px)); box-sizing: border-box; padding: 16px 18px 14px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgb(0 0 0 / 0.25); }
+.tour-tip { position: fixed; width: min(360px, calc(100vw - 16px)); box-sizing: border-box; padding: 16px 18px 14px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgb(var(--shadow-ink) / 0.28); }
 .tour-tip h2 { margin: 2px 0 6px; font-size: 18px; }
 .tour-tip h2:focus { outline: none; }
 .tour-tip p { margin: 0; font-size: 15px; line-height: 1.5; }
@@ -366,7 +368,7 @@ ul.solo { list-style: none; margin: 0; padding: 0; }
 .notfor { position: relative; display: inline-block; }
 .notfor > summary { list-style: none; cursor: pointer; }
 .notfor > summary::-webkit-details-marker { display: none; }
-.notfor-menu { position: absolute; z-index: 5; bottom: calc(100% + 6px); left: 0; width: max-content; max-width: 280px; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 24px rgb(0 0 0 / 0.15); }
+.notfor-menu { position: absolute; z-index: 5; bottom: calc(100% + 6px); left: 0; width: max-content; max-width: min(280px, calc(100vw - 16px)); transform: translateX(var(--nudge, 0px)); display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 24px rgb(var(--shadow-ink) / 0.18); }
 .notfor-menu p { width: 100%; margin: 0 0 2px; }
 .empty-actions { margin: 10px 0 0; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 .stage-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
@@ -397,12 +399,12 @@ ul.solo { list-style: none; margin: 0; padding: 0; }
   .split [data-jid] .title, .split [data-jid] .job-title { font-size: 16.5px; }
   .split [data-jid] .snippet, .split [data-jid] .skills-line, .split [data-jid] .actions, .split [data-jid] .job-actions { display: none; }
   .split [data-jid] .badges { margin: 8px 0 0; }
-  .split [data-jid] .badges .badge:not(.strong):not(.good):not(.new):not(.moderate):not(.stretch):not(.sponsor):not(.hidden-badge):not(.fresh):not(.warn) { display: none; }
+  .split [data-jid] .badges .badge:not(.strong):not(.good):not(.new):not(.moderate):not(.stretch):not(.sponsor):not(.hidden-badge):not(.fresh):not(.warn):not(.closes) { display: none; }
   .split [data-jid] .card-foot { margin-top: 6px; }
   .split [data-jid] .job-meta { margin: 3px 0 0; }
   .split [data-jid] .badges:empty { display: none; }
   .detail {
-    position: sticky; top: var(--stick); max-height: calc(100vh - var(--stick) - 16px); overflow: auto;
+    position: sticky; top: var(--stick); max-height: calc(100vh - var(--stick) - 16px); max-height: calc(100dvh - var(--stick) - 16px); overflow: auto;
     background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px 28px;
   }
   .detail:focus { outline: none; }
@@ -423,7 +425,7 @@ ul.solo { list-style: none; margin: 0; padding: 0; }
 }
 @media (max-width: 480px) {
   h1 { font-size: 18px; }
-  .sub { font-size: 12px; }
+  .sub { font-size: 13px; }
   .top-inner { padding-left: 12px; padding-right: 12px; }
   .switch .name { font-size: 13px; }
   main { padding: 12px; }
@@ -445,7 +447,7 @@ ul.solo { list-style: none; margin: 0; padding: 0; }
   #cv-loaded .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
   #cv-loaded .chip { flex: none; }
   .top h1 { font-size: 18px; }
-  .top .sub { font-size: 12px; }
+  .top .sub { font-size: 13px; }
   .top-actions { gap: 6px; }
   .top-actions .btn.small { padding: 6px 9px; font-size: 13.5px; }
   .top-actions .icon-btn { width: 34px; height: 34px; }
