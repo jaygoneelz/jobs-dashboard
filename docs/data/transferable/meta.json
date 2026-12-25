@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-24T12:54+00:00",
- "roles": 1770,
- "sponsor_roles": 566,
+ "updated": "2026-12-25T12:42+00:00",
+ "roles": 1784,
+ "sponsor_roles": 578,
  "boards": {
   "total": 357,
   "ok": 352,
   "failed": [
    "Chief AI Ltd",
    "Finster AI, UK",
-   "Garrison Technology Ltd",
    "Momentum Data Ltd",
-   "Square Enix Ltd"
+   "Square Enix Ltd",
+   "WellFish Tech Ltd"
   ]
  },
  "portals": [
   {
    "name": "Reed",
    "status": "ok",
-   "roles": 3088,
+   "roles": 3097,
    "calls": 68
   },
   {
    "name": "NHS Jobs",
    "status": "ok",
-   "roles": 208,
+   "roles": 210,
    "calls": 133
   },
   {
