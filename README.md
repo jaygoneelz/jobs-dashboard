@@ -67,3 +67,7 @@ python tests/eval/evaluate.py               # matching quality against the judge
 ## Good to know
 
 Not affiliated with GOV.UK, the Home Office, any EU government agency or any employer listed. Nothing here is legal or immigration advice. Each dashboard's About section lists its sources, licences and caveats.
+
+## Licence
+
+[PolyForm Noncommercial 1.0.0](LICENSE). You're free to use, study and change this code for any noncommercial purpose. Commercial use needs my written permission.
