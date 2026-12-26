@@ -9,6 +9,11 @@ CHROME = '/usr/bin/google-chrome'
 failures = []
 
 
+def open_filters(pg):
+    """Open the view's filter panel, as a user would before picking a filter."""
+    pg.evaluate("document.querySelectorAll('#jd-view [aria-controls][aria-expanded=false]').forEach((b) => { if (/^Filters/.test(b.textContent)) b.click(); })")
+
+
 def check(cond, what):
     print(('ok   ' if cond else 'FAIL ') + what, flush=True)
     if not cond:
@@ -192,7 +197,7 @@ def transferable_checks(browser, base):
     check(pg.locator('#jd-view .fam .band.strong').count() >= 1, 'transferable: CV ranks role families with bands')
     check(pg.locator('#jd-view .fam details.gaps').count() >= 1, 'transferable: shows skills not shown in the CV')
     btn = pg.locator('#jd-view .fam button:has-text("Show openings")').first
-    fam_count = int(btn.locator('xpath=..').locator('span').inner_text().split()[0])
+    fam_count = int(btn.locator('xpath=..').locator('.openings strong').inner_text().replace(',', ''))
     btn.click()
     pg.wait_for_timeout(300)
     fid = pg.input_value('#jd-view #f-family')
@@ -209,6 +214,7 @@ def transferable_checks(browser, base):
         pg.locator('#jd-view #cards .card').filter(has_text=su[shared['id']]['Employer']).first.locator('.star').click()
         pg.goto(base + '#transferable', wait_until='networkidle')
         pg.wait_for_selector('#jd-view #jobs .job')
+        open_filters(pg)
         pg.click('#jd-view #reset')
         pg.fill('#jd-view #f-q', shared['title'])
         pg.wait_for_timeout(300)
@@ -257,6 +263,7 @@ def visa_filter_checks(browser, base):
     pg = page_for(browser, errors)
     pg.goto(base + '#transferable', wait_until='networkidle')
     pg.wait_for_selector('#jd-view #jobs .job')
+    open_filters(pg)
     pg.click('#jd-view #reset')
     opts = pg.locator('#jd-view #f-sponsor option').all_inner_texts()
     check(len(opts) == 3 and 'Graduate visa' in opts[2], f'visa filter has all / sponsors / not on register ({opts})')
@@ -285,6 +292,7 @@ def cv_switch_checks(browser, base):
     pg.set_input_files('#jd-cv-file', str(J))
     pg.wait_for_selector('#jd-view .fam .band')
     pg.locator('#jd-view .fam button:has-text("Show openings")').first.click()
+    open_filters(pg)
     pg.select_option('#jd-view #f-strength', 'Strong')
     pg.select_option('#jd-view #f-city', index=1)
     city = pg.input_value('#jd-view #f-city')
@@ -293,6 +301,7 @@ def cv_switch_checks(browser, base):
     check(pg.input_value('#jd-view #f-family') == '' and pg.input_value('#jd-view #f-strength') == '',
           'transferable: a new CV clears the previous CV\'s family and strength filters')
     check(pg.input_value('#jd-view #f-city') == city, 'transferable: a new CV keeps preferences like city')
+    open_filters(pg)
     pg.click('#jd-view #reset')
     check(pg.locator('#jd-view #jobs .job').count() > 0, 'transferable: openings show for the new CV')
     pg.reload(wait_until='networkidle')
@@ -314,6 +323,7 @@ def cv_switch_checks(browser, base):
     pg.goto(base + '#transferable', wait_until='networkidle')
     pg.wait_for_selector('#jd-view .fam .band')
     pg.locator('#jd-view .fam button:has-text("Show openings")').first.click()
+    open_filters(pg)
     pg.select_option('#jd-view #f-strength', 'Strong')
     pg.click('.switch [data-view=eu]')
     wait_until(pg, "document.querySelector('#jd-view').dataset.view === 'eu'")
@@ -354,6 +364,7 @@ def new_today_filter_checks(browser, base):
     pg = page_for(browser, errors)
     pg.goto(base + '#transferable', wait_until='networkidle')
     pg.wait_for_selector('#jd-view #jobs .job')
+    open_filters(pg)
     pg.click('#jd-view #reset')
     pg.select_option('#jd-view #f-days', 'new')
     pg.wait_for_timeout(300)
@@ -381,6 +392,7 @@ def ukjobs_checks(browser, base):
     wait_meaning(pg)
     first = pg.locator('#jd-view .uk-job').first
     check('Strong' in first.locator('.badge.match').inner_text(), 'with a CV the best matches come first')
+    open_filters(pg)
     pg.select_option('#jd-view #uk-match', 'Strong')
     pg.wait_for_timeout(300)
     bands = pg.locator('#jd-view .uk-job .badge.match').all_inner_texts()
@@ -494,6 +506,7 @@ def extras_checks(browser, base):
     # Transferable: Skilled Worker pay applies only to licensed sponsors
     pg.goto(base + '#transferable', wait_until='networkidle')
     pg.wait_for_selector('#jd-view #jobs .job')
+    open_filters(pg)
     pg.select_option('#f-sponsor', 'yes')
     total = pg.inner_text('#count')
     pg.locator('#extras label', has_text='below the visa minimum').locator('input').check()
@@ -538,7 +551,7 @@ def places_checks(browser, base):
     pg.goto(base + '#ukjobs', wait_until='networkidle')
     pg.wait_for_selector('#jd-view #uk-jobs .uk-job')
     check(len(tr) == len({j['id'] for j in tr}), 'no duplicate role ids after merging copies')
-    pg.click('#jd-view .more-filters summary')
+    open_filters(pg)
     pg.select_option('#uk-city', city)
     pg.fill('#uk-q', merged['title'])
     pg.wait_for_timeout(400)
@@ -789,6 +802,7 @@ def meaning_checks(browser, base):
     pg3.goto(base + '#ukjobs', wait_until='networkidle')
     pg3.set_input_files('#jd-cv-file', str(CV))
     pg3.wait_for_selector('#jd-view .uk-job .badge.match')
+    open_filters(pg3)
     pg3.select_option('#jd-view #uk-match', 'Strong')
     wait_meaning(pg3)
     check(pg3.input_value('#jd-view #uk-match') == 'Strong', 'a filter picked while the fingerprint builds is kept when it arrives')
@@ -983,6 +997,89 @@ def notfor_menu_checks(browser, base):
 
 
 EXTRA.append(notfor_menu_checks)
+
+
+def dashboard_polish_checks(browser, base):
+    errors = []
+    # A failed download says so and offers Try again, instead of blaming the daily update.
+    pg = page_for(browser, errors, width=1280)
+    blocked = {'on': True}
+    pg.route('**/data/**', lambda r: r.abort() if blocked['on'] else r.continue_())
+    pg.goto(base + '#scaleup')
+    pg.wait_for_selector('#jd-view .notice')
+    text = pg.inner_text('#jd-view')
+    check('Couldn’t load the jobs' in text and 'daily update' not in text, f'a failed download says it couldn’t load ({text[:60]!r})')
+    check('Couldn’t load' in pg.inner_text('.switch'), 'the tabs say the jobs couldn’t load, not "No data yet"')
+    blocked['on'] = False
+    pg.click('#jd-view .notice button:has-text("Try again")')
+    pg.wait_for_selector('#jd-view #cards .card')
+    check(pg.locator('#jd-view #cards .card').count() > 0, 'Try again loads the jobs once the connection is back')
+
+    # Europe names each country once.
+    pg.goto(base + '#eu', wait_until='networkidle')
+    pg.wait_for_selector('#jd-view #cards .card')
+    orgs = pg.locator('#jd-view #cards .card .org').all_inner_texts()
+    dup = [o for o in orgs if re.search(r'\b(Netherlands|Germany|Finland|Ireland|Denmark|Gibraltar)\b.*\b\1\b', o)]
+    check(not dup, f'Europe never repeats the country in a place ({dup[:2]})')
+
+    # Transferable's tab counts role families; UK jobs counts openings.
+    tabs = pg.inner_text('.switch [data-view=transferable] .n'), pg.inner_text('.switch [data-view=ukjobs] .n')
+    check(tabs[0].endswith('role families') and tabs[1].endswith('roles'), f'Transferable and UK jobs tabs show different counts ({tabs})')
+
+    # Every view uses the same search row and Filters button, which counts what is on.
+    for view, sel, pick in [('scaleup', 'select[data-f=days]', '7'), ('transferable', '#f-days', '7'), ('ukjobs', '#uk-days', '7')]:
+        pg.goto(base + '#' + view, wait_until='networkidle')
+        pg.wait_for_selector(f'#jd-view[data-view={view}] .search-row button[aria-controls]')
+        settled(pg, f'#jd-view[data-view={view}] .search-row button[aria-controls]')
+        btn = pg.locator(f'#jd-view[data-view={view}] .search-row button[aria-controls]').first
+        check(btn.inner_text() == 'Filters', f'{view}: one Filters button next to the search box')
+        open_filters(pg)
+        pg.select_option('#jd-view ' + sel, pick)
+        pg.wait_for_timeout(300)
+        check(btn.inner_text() == 'Filters (1)', f'{view}: the Filters button says one filter is on ({btn.inner_text()!r})')
+        pg.click('#jd-view .filter-actions button:has-text("Reset")')
+        pg.wait_for_timeout(300)
+        check(btn.inner_text() == 'Filters', f'{view}: Reset clears the count')
+
+    # An empty search fills the width instead of sitting in the narrow list column.
+    pg.goto(base + '#scaleup', wait_until='networkidle')
+    pg.wait_for_selector('#jd-view #cards .card')
+    pg.fill('#jd-view #q', 'zzqqxx')
+    pg.wait_for_timeout(500)
+    box = pg.locator('#jd-view #cards .empty').bounding_box()
+    check(box and box['width'] > 900, f'no-results message spans the list width ({box and round(box["width"])}px)')
+
+    # Upload CV can be reached and opened from the keyboard.
+    check(pg.get_attribute('#jd-cv-upload', 'tabindex') == '0' and pg.get_attribute('#jd-cv-upload', 'role') == 'button', 'Upload CV is a focusable button')
+    with pg.expect_file_chooser(timeout=3000) as fc:
+        pg.focus('#jd-cv-upload')
+        pg.keyboard.press('Enter')
+    check(fc.value is not None, 'Enter on Upload CV opens the file picker')
+
+    # Phones: a first visit sees the full CV box; a returning visitor without a CV gets one line and jobs on the first screen.
+    first = page_for(browser, errors, width=375)
+    first.goto(base + '#scaleup', wait_until='networkidle')
+    first.wait_for_selector('#jd-view #cards .card')
+    check(first.is_visible('#jd-cv .samples') and not first.is_visible('#jd-cv-open'), 'phone, first visit: the full CV box with samples')
+    first.reload(wait_until='networkidle')
+    first.wait_for_selector('#jd-view #cards .card')
+    check(first.is_visible('#jd-cv-open') and not first.is_visible('#jd-cv .samples'), 'phone, returning visitor: CV box shrinks to one line')
+    top = first.locator('#jd-view #cards .card').first.bounding_box()['y']
+    check(top < 900, f'phone, returning visitor: the first job starts on the first screen ({round(top)}px)')
+    first.click('#jd-cv-open')
+    check(first.is_visible('#jd-cv .samples'), 'Add CV opens the full CV box again')
+
+    # The meaning checkbox is set before the data arrives, so it never flicks from off to on.
+    slow = page_for(browser, errors, width=1280)
+    slow.route('**/data/**', lambda r: (time.sleep(2), r.continue_()))
+    slow.goto(base + '#scaleup', wait_until='commit')
+    slow.wait_for_selector('#jd-view .skeleton')
+    check(slow.locator('#jd-view .skeleton .sk-card').count() >= 3, 'placeholder cards show while the jobs download')
+    check(slow.is_checked('#jd-smart'), 'Match by meaning shows its setting while the jobs download')
+    check(not errors, f'dashboard polish: no page errors {errors[:2]}')
+
+
+EXTRA.append(dashboard_polish_checks)
 
 def main():
     base = sys.argv[1] if len(sys.argv) > 1 else None

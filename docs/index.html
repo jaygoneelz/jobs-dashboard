@@ -22,6 +22,7 @@
   <link rel="modulepreload" href="lib/store.js">
   <link rel="modulepreload" href="lib/tailor.js">
   <link rel="modulepreload" href="lib/closing.js">
+  <link rel="modulepreload" href="lib/filterbar.js">
   <link rel="modulepreload" href="lib/tour.js">
   <link rel="modulepreload" href="views/eu.js">
   <link rel="modulepreload" href="views/jobboard.js">
@@ -80,10 +81,10 @@
   <main>
     <section class="cv-panel" id="jd-cv">
       <div id="jd-cv-empty">
-        <h2>Match roles to your CV</h2>
+        <div class="cv-title"><h2>Match roles to your CV</h2><button class="btn small" id="jd-cv-open" type="button">Add CV</button></div>
         <p class="hint">Upload once and every dashboard uses it. PDF, Word or text. It's read in your browser and never uploaded anywhere.</p>
         <div class="cv-actions">
-          <label class="btn file-btn">Upload CV<input type="file" id="jd-cv-file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden></label>
+          <label class="btn file-btn" id="jd-cv-upload" tabindex="0" role="button">Upload CV<input type="file" id="jd-cv-file" tabindex="-1" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden></label>
           <button class="btn ghost" id="jd-cv-paste-toggle" aria-expanded="false">Paste text instead</button>
         </div>
         <div class="samples" role="group" aria-labelledby="jd-samples-label">
@@ -111,7 +112,7 @@
     </section>
 
 
-    <div id="jd-view" class="view"><p class="loading" role="status">Loading jobs…</p></div>
+    <div id="jd-view" class="view"><p class="loading" role="status">Loading jobs…</p><div class="skeleton" aria-hidden="true"><span class="sk sk-headline"></span><span class="sk sk-search"></span><div class="sk-card"><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-short"></span></div><div class="sk-card"><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-short"></span></div><div class="sk-card"><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-short"></span></div><div class="sk-card"><span class="sk sk-title"></span><span class="sk sk-line"></span><span class="sk sk-short"></span></div></div></div>
 
     <section class="mylist" id="jd-mylist" hidden>
       <div class="cv-head">

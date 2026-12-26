@@ -9,6 +9,7 @@ import { makeStore, migrate, trackerToggle, trackerSet, resolveSaved, stageOf, f
 import { visit } from './lib/seen.js';
 import { startTour } from './lib/tour.js';
 import { normalise } from './lib/normalise.js';
+import { placeLabel } from './lib/places.js';
 import { buildProfile, readCvFile } from './lib/cv.js';
 import { meaningFor, fingerprintCv } from './lib/smart.js';
 import scaleup from './views/scaleup.js';
@@ -28,15 +29,22 @@ const store = makeStore();
 const todayIso = () => new Date().toISOString().slice(0, 10);
 const fmtDate = (iso) => (iso ? new Date(iso.slice(0, 10) + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }) : '');
 
-const S = { status: {}, raw: {}, byId: {}, anyId: {}, norm: {}, tracker: {}, cv: null, vocab: null, tax: null, current: null, ctx: null };
+const S = { failed: false, status: {}, raw: {}, byId: {}, anyId: {}, norm: {}, tracker: {}, cv: null, vocab: null, tax: null, current: null, ctx: null };
 const cache = new Map();
+// Paths that failed to download (offline, server error), as opposed to files that don't exist yet.
+const failed = new Set();
 
 function getJson(path, force = false, priority = 'auto') {
   if (force) cache.delete(path);
   if (!cache.has(path)) {
+    failed.delete(path);
     cache.set(path, fetch(path, { cache: force ? 'no-store' : 'no-cache', priority })
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null));
+      .then((r) => {
+        if (r.ok) return r.json();
+        if (r.status !== 404) failed.add(path);
+        return null;
+      })
+      .catch(() => { failed.add(path); return null; }));
   }
   return cache.get(path);
 }
@@ -66,6 +74,7 @@ async function loadData(force = false) {
     ...VIEW_ORDER.map((v) => getJson(`data/${v}/jobs.json`, force, v === first ? 'high' : 'low')),
   ]);
   S.status = status || { views: {} };
+  S.failed = failed.has('data/status.json') || VIEW_ORDER.some((v) => failed.has(`data/${v}/jobs.json`));
   VIEW_ORDER.forEach((v, i) => {
     S.raw[v] = Array.isArray(lists[i]) ? lists[i] : null;
     S.norm[v] = (S.raw[v] || []).map((r) => normalise(v, r));
@@ -85,9 +94,19 @@ async function loadMatchers() {
 
 // Header and toggle
 
+// Transferable is about kinds of work, so its tab counts role families; UK jobs counts the same openings.
+function countLabel(view, rows) {
+  if (view === 'transferable') {
+    const n = new Set(rows.map((r) => r.family).filter(Boolean)).size;
+    return `${n} role famil${n === 1 ? 'y' : 'ies'}`;
+  }
+  return `${rows.length.toLocaleString('en-GB')} roles`;
+}
+
 function renderHeader() {
   const when = S.status.updated_at ? new Date(S.status.updated_at) : null;
-  $('#jd-updated').textContent = when
+  $('#jd-updated').textContent = S.failed && !when ? 'Couldn’t reach the server'
+    : when
     ? `Updated ${when.toLocaleString('en-GB', { day: 'numeric', month: 'short' })}, ${when.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`
     : 'First daily update not run yet';
   for (const view of Object.keys(VIEWS)) {
@@ -95,9 +114,9 @@ function renderHeader() {
     const s = S.status.views?.[v];
     const w = $(`.switch [data-view=${view}] .when`);
     const fresh = s?.ok !== false && s?.refreshed_at;
-    w.textContent = !S.raw[v] ? 'No data yet' : fresh ? `Updated ${fmtDate(s.refreshed_at)}` : s?.ok === false ? 'Not refreshed today' : '';
+    w.textContent = !S.raw[v] ? (S.failed ? 'Couldn’t load' : 'No data yet') : fresh ? `Updated ${fmtDate(s.refreshed_at)}` : s?.ok === false ? 'Not refreshed today' : '';
     w.classList.toggle('stale', !S.raw[v] || s?.ok === false);
-    $(`.switch [data-view=${view}] .n`).textContent = S.raw[v] ? `${S.raw[v].length.toLocaleString('en-GB')} roles` : '';
+    $(`.switch [data-view=${view}] .n`).textContent = S.raw[v] ? countLabel(view, S.raw[v]) : '';
   }
   const n = Object.values(S.tracker).filter(listed).length;
   const due = Object.values(S.tracker).filter((t) => followUpDue(t, todayIso())).length;
@@ -130,7 +149,12 @@ function mount(view, shared = null) {
   host.replaceChildren();
   host.dataset.view = view;
   if (!S.raw[dataOf(view)]) {
-    host.append(el('p', { class: 'empty notice' }, "This dashboard hasn't been refreshed yet. Try again after the next daily update."));
+    host.append(S.failed
+      ? el('div', { class: 'empty notice', role: 'alert' },
+        el('p', { class: 'empty-title' }, 'Couldn’t load the jobs'),
+        el('p', {}, 'Check your connection, then try again. Nothing you saved has been lost.'),
+        el('p', { class: 'empty-actions' }, el('button', { type: 'button', class: 'btn', onclick: retry }, 'Try again')))
+      : el('p', { class: 'empty notice' }, "This dashboard hasn't been refreshed yet. Try again after the next daily update."));
     return;
   }
   S.ctx = makeCtx(view, shared);
@@ -240,7 +264,7 @@ function noteBox(job, t) {
 function row(job, { showView = false } = {}) {
   const t = S.tracker[job.id] || {};
   const listedNow = S.anyId[dataOf(job.view)]?.has(job.id);
-  const place = [job.employer, job.city, job.view === 'eu' && job.country && !job.city.includes(job.country) ? job.country : ''].filter(Boolean).join(' · ');
+  const place = [job.employer, job.view === 'eu' ? placeLabel(job.city, job.country) : job.city].filter(Boolean).join(' · ');
   const meta = [job.salaryText, job.posted ? `Posted ${fmtDate(job.posted)}` : ''].filter(Boolean).join(' · ');
   const stage = stageOf(t);
   const due = followUpDue(t, todayIso());
@@ -326,6 +350,8 @@ function resetCvFilters() {
 function cvStatus(t) { $('#jd-cv-status').textContent = t; }
 
 function renderCv() {
+  // On phones a returning visitor without a CV sees a one-line prompt, so the jobs start on the first screen.
+  $('#jd-cv').classList.toggle('compact', !S.cv && !S.cvOpen);
   $('#jd-cv-empty').hidden = !!S.cv;
   $('#jd-cv-loaded').hidden = !S.cv;
   $('#jd-smart-hint').hidden = !!store.get('model.ready');
@@ -396,8 +422,6 @@ function bind() {
   };
   $('#jd-cv-analyse').onclick = () => useText($('#jd-cv-text').value, 'pasted CV');
   const smart = $('#jd-smart');
-  smart.checked = store.get('smart', !navigator.connection?.saveData);
-  store.set('smart', smart.checked);
   smart.onchange = () => {
     store.set('smart', smart.checked);
     if (!S.cv) return;
@@ -412,6 +436,8 @@ function bind() {
       cvStatus('Matching by meaning starts with your next CV. Remove this one and add it again, or pick a sample.');
     }
   };
+  $('#jd-cv-upload').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#jd-cv-file').click(); } });
+  $('#jd-cv-open').onclick = () => { S.cvOpen = true; renderCv(); $('#jd-cv-upload').focus(); };
   $('#jd-cv-clear').onclick = () => {
     S.cv = null;
     store.del('cv');
@@ -427,15 +453,17 @@ function bind() {
   $('#jd-tour-btn').onclick = () => { showMyList(false); tour(); };
   for (const b of document.querySelectorAll('[data-sample]')) b.onclick = () => useSample(b.dataset.sample, b.textContent);
   $('#jd-mylist-export').onclick = exportMyList;
-  $('#jd-refresh').onclick = async () => {
-    const btn = $('#jd-refresh');
-    btn.classList.add('spin');
-    await loadData(true);
-    btn.classList.remove('spin');
-    renderHeader();
-    const v = S.current; S.current = null; mount(v);
-  };
+  $('#jd-refresh').onclick = retry;
   window.addEventListener('hashchange', route);
+}
+
+async function retry() {
+  const btn = $('#jd-refresh');
+  btn.classList.add('spin');
+  await loadData(true);
+  btn.classList.remove('spin');
+  renderHeader();
+  const v = S.current; S.current = null; mount(v);
 }
 
 function tour() {
@@ -455,6 +483,12 @@ async function useSample(name, label) {
 
 async function init() {
   const view = startingView();
+  // Set before the data arrives, so the box doesn't flick from off to on.
+  const smart = $('#jd-smart');
+  smart.checked = store.get('smart', !navigator.connection?.saveData);
+  store.set('smart', smart.checked);
+  if (store.get('visited') || store.get('tour.done')) document.documentElement.classList.add('returning');
+  store.set('visited', 1);
   if (view === 'transferable' || view === 'ukjobs' || store.get('cv')) getJson('taxonomy/taxonomy.json', false, 'high');
   if (store.get('cv')) getJson('skills.json');
   await loadData();
