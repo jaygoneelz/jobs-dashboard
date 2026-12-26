@@ -5,6 +5,7 @@ import { penalty } from '../lib/feedback.js';
 import { tailorNotes, tailorBox } from '../lib/tailor.js';
 import { makeExtras, makeShared } from '../lib/extras.js';
 import { inCity, cityLabel, urlFor, cityCounts, placesList } from '../lib/places.js';
+import { bindFilterToggle, showActive, countActive } from '../lib/filterbar.js';
 
 const PAGE = 40;
 const BAND_RANK = { Strong: 3, Moderate: 2, Stretch: 1 };
@@ -32,15 +33,15 @@ const TEMPLATE = `
   <h2 class="headline" id="headline"></h2>
   <section class="shared" id="shared" aria-label="Role shared with you" hidden></section>
   <p class="intro">Every UK opening we track, across all kinds of work, matched to your CV. For anyone who doesn't need a sponsored work visa: UK and Irish citizens, settled or pre-settled status, Graduate visa and dependant visa holders.</p>
-  <section class="card">
-    <div class="filters">
-      <label>Search<input id="uk-q" type="search" placeholder="Job title or employer"></label>
+  <section class="board">
+    <div class="search-row">
+      <input id="uk-q" type="search" placeholder="Search role, company, skill" aria-label="Search">
+      <button class="btn ghost" id="uk-toggle" type="button" aria-expanded="false" aria-controls="uk-filters">Filters</button>
+    </div>
+    <div class="filters" id="uk-filters" hidden>
       <label>Match to your CV<select id="uk-match">
         <option value="">All jobs</option><option value="Strong">Strong matches</option><option value="Moderate">Strong or moderate</option><option value="Stretch">Strong, moderate or stretch</option>
       </select></label>
-    </div>
-    <details class="more-filters"><summary>More filters</summary>
-    <div class="filters">
       <label>Kind of work<select id="uk-family"></select></label>
       <label>Seniority<select id="uk-seniority"></select></label>
       <label>City<select id="uk-city"></select></label>
@@ -51,15 +52,13 @@ const TEMPLATE = `
         <option value="">Any time</option><option value="new">New today (latest daily update)</option><option value="7">Posted in the last 7 days</option><option value="30">Posted in the last 30 days</option>
       </select></label>
       <label>Source<select id="uk-source"></select></label>
-    </div>
-    </details>
-    <div class="actions">
-      <span id="uk-count" class="muted"></span>
-      <button class="btn" id="uk-reset" type="button">Clear filters</button>
-      <button class="btn" id="uk-export" type="button">Export CSV</button>
+      <div class="filter-actions">
+        <button class="btn ghost" id="uk-reset" type="button">Reset</button>
+        <button class="btn" id="uk-export" type="button">Export CSV</button>
+      </div>
     </div>
     <div id="extras"></div>
-    <p class="muted small" id="uk-hint"></p>
+    <p class="result-line"><span id="uk-count"></span><span id="uk-hint"></span></p>
     <div class="split"><ul id="uk-jobs" class="jobs"></ul><aside class="detail" id="detail" tabindex="-1" aria-label="Role details" hidden></aside></div>
     <button class="btn wide" id="uk-more" type="button" hidden>Show more</button>
   </section>
@@ -173,13 +172,14 @@ function render() {
   $('#uk-match').disabled = !has;
   $('#uk-match').title = has ? '' : 'Add your CV above to filter by match';
   $('#uk-count').textContent = `${rows.length.toLocaleString('en-GB')} of ${S.jobs.length.toLocaleString('en-GB')} openings`;
-  $('#uk-hint').textContent = has ? 'Best matches to your CV first.' : 'Add your CV above to rank these by how well they fit you. Until then, newest first.';
+  $('#uk-hint').textContent = has ? ', best matches to your CV first' : ', newest first';
+  showActive($('#uk-toggle'), countActive(read()));
   const ul = $('#uk-jobs');
   const page = rows.slice(0, S.shown);
   shown.clear();
   page.forEach((j) => shown.set(ctx.normalise(j).id, j));
   ul.replaceChildren(...page.map((j) => card(j)));
-  if (!rows.length) ul.append(el('li', { class: 'empty muted' }, 'No openings match these filters.'));
+  if (!rows.length) ul.append(emptyState());
   split.sync([...shown.keys()]);
   const total = S.jobs.length.toLocaleString('en-GB');
   const fit = !has ? 0 : S.ranked
@@ -191,6 +191,15 @@ function render() {
   xf.update();
   showShared();
   $('#uk-more').hidden = rows.length <= S.shown;
+}
+
+// Name what emptied the list and offer the one step that brings roles back.
+function emptyState() {
+  const q = $('#uk-q').value.trim();
+  const clear = (text, fn) => el('p', { class: 'empty-actions' }, el('button', { class: 'btn small', type: 'button', onclick: fn }, text));
+  return q
+    ? el('li', { class: 'empty' }, `No openings match “${q}”. Try fewer or different words.`, clear('Clear search', () => { $('#uk-q').value = ''; onFilter(); $('#uk-q').focus(); }))
+    : el('li', { class: 'empty' }, 'No openings match these filters.', clear('Reset filters', () => $('#uk-reset').click()));
 }
 
 function onFilter() { ctx.filters.set(read()); S.shown = PAGE; render(); }
@@ -219,6 +228,7 @@ async function load() {
   for (const id of FILTERS) $('#' + id).addEventListener(id === 'uk-q' ? 'input' : 'change', onFilter);
   $('#uk-reset').addEventListener('click', () => { for (const id of FILTERS) $('#' + id).value = ''; onFilter(); });
   $('#uk-export').addEventListener('click', exportCsv);
+  bindFilterToggle($('#uk-toggle'), $('#uk-filters'));
   $('#uk-more').addEventListener('click', () => { S.shown += PAGE; render(); });
   ctx.onTracker(async () => { await refreshMeaning(); render(); });
   ctx.onProfile(async (info) => {

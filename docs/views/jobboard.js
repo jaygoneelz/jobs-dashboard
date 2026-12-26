@@ -4,6 +4,7 @@ import { penalty } from '../lib/feedback.js';
 import { tailorNotes, tailorBox } from '../lib/tailor.js';
 import { makeSplit, WIDE } from '../lib/split.js';
 import { makeExtras, makeShared } from '../lib/extras.js';
+import { bindFilterToggle, showActive, countActive } from '../lib/filterbar.js';
 
 const TIER_RANK = { Strong: 0, Good: 1, Some: 2, Low: 3 };
 const MATCH_MIN = { strong: 0, good: 1, some: 2 };
@@ -72,7 +73,7 @@ function template(cfg) {
     <p class="tally" id="stats"></p>
     <div class="search-row">
       <input type="search" id="q" placeholder="${cfg.searchPlaceholder || 'Search role, company, skill'}" aria-label="Search">
-      <button class="btn ghost" id="toggle-filters" aria-expanded="false">Filters</button>
+      <button class="btn ghost" id="toggle-filters" type="button" aria-expanded="false" aria-controls="filters">Filters</button>
     </div>
     <div class="filters" id="filters" hidden>
       <label id="match-filter">Match to CV
@@ -387,6 +388,7 @@ export function makeJobBoard(cfg) {
     xf.update();
     showShared();
     $('#result-line').textContent = `${rows.length} of ${jobs.length} roles` + (profile ? ', best matches first' : ', newest first');
+    showActive($('#toggle-filters'), countActive(filters, cfg.defaults));
     const early = jobs.filter((j) => EARLY.includes(j.Seniority)).length;
     const fresh = jobs.filter(isNew).length;
     const good = profile ? all.filter(({ sc }) => sc.tier === 'Strong' || sc.tier === 'Good').length : null;
@@ -452,11 +454,7 @@ export function makeJobBoard(cfg) {
     $('#reset').onclick = () => { filters = { ...cfg.defaults }; ctx.filters.set(filters); syncControls(); render(); };
     $('#export').onclick = exportCsv;
     $('#scope').onchange = renderOrgs;
-    $('#toggle-filters').onclick = (e) => {
-      const f = $('#filters');
-      f.hidden = !f.hidden;
-      e.currentTarget.setAttribute('aria-expanded', String(!f.hidden));
-    };
+    bindFilterToggle($('#toggle-filters'), $('#filters'));
     $$('.tab').forEach((t) => t.addEventListener('click', () => {
       $$('.tab').forEach((x) => { x.classList.toggle('active', x === t); x.setAttribute('aria-selected', String(x === t)); });
       $$('.panel').forEach((p) => { p.hidden = p.id !== `tab-${t.dataset.tab}`; });

@@ -134,6 +134,9 @@ main { max-width: var(--col); margin: 0 auto; padding: 16px; }
 .count { font-size: 13px; color: var(--muted); font-weight: 400; }
 .empty { text-align: center; color: var(--muted); padding: 24px; }
 .notice { padding: 20px; }
+.notice p { margin: 0; }
+.notice .empty-title { color: var(--ink); font-weight: 700; font-size: 17px; margin-bottom: 4px; }
+.notice .empty-actions { margin-top: 14px; }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -145,6 +148,15 @@ main { max-width: var(--col); margin: 0 auto; padding: 16px; }
 .btn.small { padding: 6px 12px; font-size: 14px; }
 .btn.done { border-color: var(--ok); color: var(--ok); }
 .file-btn { cursor: pointer; }
+.cv-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#jd-cv-open { display: none; }
+@media (max-width: 720px) {
+  .returning #jd-cv.compact { padding-block: 12px; }
+  .returning #jd-cv.compact #jd-cv-open { display: inline-flex; }
+  .returning #jd-cv.compact .cv-title h2 { font-size: 17px; margin: 0; }
+  .returning #jd-cv.compact :is(#jd-cv-empty > .hint, .cv-actions, .samples, #jd-cv-paste, .smart-opt) { display: none; }
+  .returning .intro { display: none; }
+}
 
 input[type=search], select, textarea {
   width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid var(--control); border-radius: 9px;
@@ -223,6 +235,8 @@ button.chip { cursor: pointer; }
 
 .search-row { display: flex; gap: 8px; margin-bottom: 8px; }
 .search-row .btn { flex: none; }
+.search-row input[type=search] { flex: 1 1 auto; min-width: 0; }
+.search-row .btn.on { border-color: var(--accent); color: var(--accent); font-weight: 700; }
 .filters {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;
   padding: 14px; margin-bottom: 8px;
@@ -292,8 +306,14 @@ button.chip { cursor: pointer; }
 .v-tr details summary { cursor: pointer; font-size: 14.5px; }
 .v-tr details ul { margin: 6px 0; padding-left: 18px; font-size: 14px; }
 .v-tr .salary { font-size: 14.5px; }
+.v-tr .salary .pay { font-size: 20px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.v-tr .openings { font-size: 14.5px; }
+.v-tr .openings .sub, .v-tr .salary .quartile { display: block; }
+.v-tr .esco .small + .small { margin-top: 6px; }
 .v-tr .fam-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 6px; }
-.v-tr .filters { background: transparent; border: 0; padding: 0; margin: 12px 0; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.v-tr .filters { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.v-tr .search-row { margin-top: 12px; }
+.v-tr .result-line .btn { margin-left: 8px; }
 .v-tr .jobs { list-style: none; padding: 0; margin: 0; }
 .v-tr .job { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; border-top: 1px solid var(--line); padding: 16px 0; }
 .v-tr .job-main { flex: 1 1 420px; min-width: 0; }
@@ -306,13 +326,12 @@ button.chip { cursor: pointer; }
 .v-tr .badge.nosponsor { border-style: dashed; }
 .v-tr .job-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
 .v-tr .empty { padding: 20px 0; }
+.cards > .empty, .jobs > .empty, .v-tr .jobs > .empty { border: 1px dashed var(--control); border-radius: 12px; padding: 32px 20px; color: var(--ink); }
 .v-tr .sp-search { display: flex; flex-direction: column; gap: 4px; margin: 12px 0 4px; }
 .v-tr .sp-results { list-style: none; margin: 0; padding: 0; }
 .v-tr .sp-results li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
 .v-tr .sp-results li > div { min-width: 0; }
 .v-tr .sp-name { font-weight: 700; }
-.v-uk .more-filters { margin: -4px 0 8px; }
-.v-uk .more-filters summary { color: var(--muted); }
 .v-uk .badge.match.strong { color: var(--ok); }
 .v-uk .badge.match.moderate { color: var(--warn); }
 .v-uk .badge.match.stretch { color: var(--new); }
@@ -387,6 +406,9 @@ ul.solo { list-style: none; margin: 0; padding: 0; }
 @media (min-width: 1040px) {
   .split { display: grid; grid-template-columns: minmax(340px, 410px) minmax(0, 1fr); gap: 18px; align-items: start; }
   .split > .cards, .split > .jobs { display: flex; flex-direction: column; gap: 8px; }
+  /* Nothing to show: the message takes the full width instead of sitting in the narrow list column. */
+  .split:has(> ul > .empty) { grid-template-columns: 1fr; }
+  .split:has(> ul > .empty) > .detail { display: none; }
   .split [data-jid] {
     position: relative; display: block; padding: 14px 16px; margin: 0;
     background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
@@ -470,4 +492,14 @@ ul.solo { list-style: none; margin: 0; padding: 0; }
 .page p, .page ul { margin: 0 2px 10px; max-width: 68ch; }
 .page li { margin: 4px 0; }
 .page-links { padding-left: 18px; }
-.loading { margin: 24px 2px; color: var(--muted); }
+.loading { margin: 24px 2px 12px; color: var(--muted); }
+/* Placeholder in the shape of the job list while the data downloads. */
+.skeleton { display: grid; gap: 10px; }
+.sk { display: block; border-radius: 6px; background: var(--line); animation: sk-pulse 1.4s ease-in-out infinite; }
+.sk-headline { height: 30px; width: min(520px, 80%); margin-bottom: 6px; }
+.sk-search { height: 46px; border-radius: 10px; margin-bottom: 6px; }
+.sk-card { display: grid; gap: 10px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.sk-title { height: 18px; width: 55%; }
+.sk-line { height: 13px; width: 40%; }
+.sk-short { height: 13px; width: 25%; }
+@keyframes sk-pulse { 50% { opacity: 0.45; } }

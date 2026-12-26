@@ -6,6 +6,7 @@ import { penalty } from '../lib/feedback.js';
 import { tailorNotes, tailorBox } from '../lib/tailor.js';
 import { makeExtras, makeShared } from '../lib/extras.js';
 import { inCity, cityLabel, urlFor, cityCounts, placesList } from '../lib/places.js';
+import { bindFilterToggle, showActive, countActive } from '../lib/filterbar.js';
 
 const PAGE = 40;
 const ROUTES = { S: 'Skilled Worker', U: 'Scale-up' };
@@ -49,7 +50,7 @@ const TEMPLATE = `
           <option value="Stretch">Strong, moderate and stretch</option>
           <option value="Moderate">Strong and moderate</option>
           <option value="Strong">Strong only</option>
-          <option value="all">All 27 families</option>
+          <option value="all" id="fam-all">All role families</option>
         </select>
       </label>
     </div>
@@ -60,8 +61,11 @@ const TEMPLATE = `
   <section id="jobs-section" class="card">
     <h2>Live UK openings</h2>
     <p class="muted" id="meta"></p>
-    <div class="filters" id="filters">
-      <label>Search<input id="f-q" type="search" placeholder="Title or employer"></label>
+    <div class="search-row">
+      <input id="f-q" type="search" placeholder="Search role, company, skill" aria-label="Search openings">
+      <button class="btn ghost" id="toggle-filters" type="button" aria-expanded="false" aria-controls="filters">Filters</button>
+    </div>
+    <div class="filters" id="filters" hidden>
       <label>Role family<select id="f-family"></select></label>
       <label>Transfer strength<select id="f-strength">
         <option value="">Any</option><option value="Strong">Strong</option><option value="Moderate+">Strong or moderate</option><option value="Stretch+">Strong, moderate or stretch</option>
@@ -78,14 +82,13 @@ const TEMPLATE = `
       <label>Visa sponsorship<select id="f-sponsor">
         <option value="">All jobs, sponsored or not</option><option value="yes">Licensed sponsors only</option><option value="no">Not on the sponsor register (e.g. Graduate visa)</option>
       </select></label>
-    </div>
-    <div class="actions">
-      <span id="count" class="muted"></span>
-      <button class="btn" id="clear-employer" type="button" hidden>Show all employers</button>
-      <button class="btn" id="reset" type="button">Clear filters</button>
-      <button class="btn" id="export" type="button">Export CSV</button>
+      <div class="filter-actions">
+        <button class="btn ghost" id="reset" type="button">Reset</button>
+        <button class="btn" id="export" type="button">Export CSV</button>
+      </div>
     </div>
     <div id="extras"></div>
+    <p class="result-line"><span id="count"></span> <button class="btn small ghost" id="clear-employer" type="button" hidden>Show all employers</button></p>
     <p class="muted small" id="sponsor-note" hidden>On a Graduate visa you can take any role, but if you plan to switch to a Skilled Worker visa later, the employer will need to be on the register. “Licensed sponsor” means the employer's name matches the Home Office register of licensed sponsors (Skilled Worker or Scale-up route). It doesn't mean this role will be sponsored: check the advert and confirm visa details on <a href="https://www.gov.uk/skilled-worker-visa" target="_blank" rel="noopener">gov.uk</a>.</p>
     <div class="split"><ul id="jobs" class="jobs"></ul><aside class="detail" id="detail" tabindex="-1" aria-label="Role details" hidden></aside></div>
     <button class="btn wide" id="more" type="button" hidden>Show more</button>
@@ -105,7 +108,7 @@ const TEMPLATE = `
     <details>
       <summary>Where the numbers come from</summary>
       <ul>
-        <li><strong>Skills taxonomy:</strong> 35 skill groups and 27 role families, each linked to an ESCO occupation and its essential skills, an O*NET occupation code and a UK SOC 2020 code. <a href="https://github.com/jaygoneelz/jobs-dashboard/blob/main/scrapers/transferable/TAXONOMY.md" target="_blank" rel="noopener">Full design and scoring rules</a>.</li>
+        <li><strong>Skills taxonomy:</strong> <span id="tax-counts">skill groups and role families</span>, each linked to an ESCO occupation and its essential skills, an O*NET occupation code and a UK SOC 2020 code. <a href="https://github.com/jaygoneelz/jobs-dashboard/blob/main/scrapers/transferable/TAXONOMY.md" target="_blank" rel="noopener">Full design and scoring rules</a>.</li>
         <li><strong>Pay:</strong> full-time gross annual pay for each family's SOC 2020 group, from ONS ASHE 2026 provisional, Table 14.7a (published 22 October 2026). The lower quartile covers everyone in that occupation, not only new starters, so treat it as the lower end of typical pay rather than a starting salary.</li>
         <li><strong>Openings:</strong> employers' own public job boards (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Teamtailor, Recruitee, Pinpoint, Workday) the official Reed API, the NHS Jobs search feed and the job feeds of 26 UK universities. Internal-only roles are left out. Refreshed daily. Every Apply button opens the original advert and names the site.</li>
         <li><strong>Salary filter thresholds:</strong> £41,700 is the Skilled Worker general salary threshold and £33,400 the reduced floor for new entrants, as published on <a href="https://www.gov.uk/skilled-worker-visa/your-job" target="_blank" rel="noopener">gov.uk</a> (checked 2 Dec 2026). The going rate for each occupation can be higher, so check gov.uk.</li>
@@ -193,9 +196,16 @@ function openings(fid) {
 
 function salaryLine(f) {
   const s = f.salary;
-  const src = el('a', { href: s.source_url, target: '_blank', rel: 'noopener' }, 'ONS ASHE 2026 provisional');
-  const main = s.p25 ? `Lower quartile ${gbp(s.p25)} · median ${gbp(s.median)}` : `Median ${gbp(s.median)} (lower quartile not published: sample too small)`;
-  return el('p', { class: 'salary' }, main, el('span', { class: 'muted small' }, ` · full-time, SOC ${f.soc} ${s.soc_title}. Source: `, src, `, published ${fmtDate(s.published)}.`));
+  return el('p', { class: 'salary' },
+    el('span', { class: 'pay' }, gbp(s.median)), el('span', { class: 'muted' }, ' typical full-time pay'),
+    s.p25 ? el('span', { class: 'muted small quartile' }, `Lower quartile ${gbp(s.p25)}`) : null);
+}
+
+function sourcesLine(f) {
+  const s = f.salary;
+  return el('p', { class: 'small muted' }, 'Pay: ', el('a', { href: s.source_url, target: '_blank', rel: 'noopener' }, 'ONS ASHE 2026 provisional'),
+    `, SOC ${f.soc} ${s.soc_title}, published ${fmtDate(s.published)}${s.p25 ? '' : ' (lower quartile not published: sample too small)'}. Skills: ESCO `,
+    el('a', { href: f.esco.uri, target: '_blank', rel: 'noopener' }, f.esco.label), ` (ISCO ${f.esco.isco}) · O*NET ${f.onet || 'no direct match'}.`);
 }
 
 function renderFamilies() {
@@ -205,8 +215,12 @@ function renderFamilies() {
   const scored = !!S.profile;
   $('#fam-intro').textContent = scored
     ? 'Ranked by how much of each family’s core and supporting skills your CV shows. “Not shown in your CV” means no matching words were found, not that you lack the skill.'
-    : 'Add your CV above to rank these. Until then, all role families are listed with pay and openings.';
+    : 'Add your CV above to rank these by fit. Until then, families with the most openings come first.';
   let fams = S.tax.families.slice();
+  if (!scored) {
+    const n = S.jobs.reduce((m, j) => m.set(j.family, (m.get(j.family) || 0) + 1), new Map());
+    fams.sort((a, b) => (n.get(b.id) || 0) - (n.get(a.id) || 0));
+  }
   if (scored) {
     fams.sort((a, b) => S.scores[b.id].score - S.scores[a.id].score);
     if (min !== 'all') fams = fams.filter((f) => (BAND_RANK[S.scores[f.id].band] || 0) >= BAND_RANK[min]);
@@ -221,7 +235,7 @@ function familyCard(f, r) {
     el('h3', {}, f.name),
     r && r.band ? el('span', { class: `band ${r.band.toLowerCase()}` }, r.band) : r ? el('span', { class: 'band weak' }, 'Weak match') : null,
     r && r.field ? el('span', { class: 'tag' }, 'Your field') : null);
-  const kids = [head];
+  const kids = [head, salaryLine(f)];
   if (r) {
     const fill = el('span');
     fill.style.width = `${Math.round(r.score * 100)}%`;
@@ -238,12 +252,12 @@ function familyCard(f, r) {
     }
   }
   kids.push(
-    el('details', { class: 'esco' }, el('summary', {}, `What employers look for (ESCO: ${f.esco.label})`),
+    el('details', { class: 'esco' }, el('summary', {}, 'What employers look for'),
       el('p', { class: 'small' }, f.esco.essential_skills.join(' · ')),
-      el('p', { class: 'small muted' }, 'ESCO ', el('a', { href: f.esco.uri, target: '_blank', rel: 'noopener' }, f.esco.label), ` (ISCO ${f.esco.isco}) · O*NET ${f.onet || 'no direct match'} · SOC 2020 ${f.soc}`)),
-    salaryLine(f),
+      sourcesLine(f)),
     el('div', { class: 'fam-foot' },
-      el('span', { class: 'muted small' }, `${o.all} live ${o.all === 1 ? 'opening' : 'openings'}${o.sponsor ? `, ${o.sponsor} at licensed sponsors` : ''}`),
+      el('span', { class: 'openings' }, el('strong', {}, o.all.toLocaleString('en-GB')), ` live ${o.all === 1 ? 'opening' : 'openings'}`,
+        o.sponsor ? el('span', { class: 'muted small sub' }, `${o.sponsor} at licensed sponsors`) : null),
       o.all ? el('button', { class: 'btn small-btn', type: 'button', onclick: () => showFamily(f.id) }, 'Show openings') : null));
   return el('article', { class: 'fam' }, kids);
 }
@@ -323,6 +337,14 @@ function renderMeta() {
   $('#meta').textContent = `${m.roles} openings, updated ${new Date(m.updated).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}. Employer boards read: ${m.boards.ok} of ${m.boards.total}. ${portals}.${reg}`;
 }
 
+function emptyState() {
+  const q = $('#f-q').value.trim();
+  const clear = (text, fn) => el('p', { class: 'empty-actions' }, el('button', { class: 'btn small', type: 'button', onclick: fn }, text));
+  return q
+    ? el('li', { class: 'empty' }, `No openings match “${q}”. Try fewer or different words.`, clear('Clear search', () => { $('#f-q').value = ''; onFilter(); $('#f-q').focus(); }))
+    : el('li', { class: 'empty' }, 'No openings match these filters.', clear('Reset filters', () => $('#reset').click()));
+}
+
 function renderJobs() {
   if (!live()) return;
   const list = filtered();
@@ -331,9 +353,12 @@ function renderJobs() {
   $('#sponsor-note').hidden = !$('#f-sponsor').value;
   $('#f-strength').disabled = !S.profile;
   $('#f-strength').title = S.profile ? '' : 'Add your CV to filter by transfer strength';
-  $('#count').textContent = `${list.length.toLocaleString('en-GB')} of ${S.jobs.length.toLocaleString('en-GB')} openings` + (S.employer ? ` at ${S.employer}` : '');
+  const fam = S.fam[$('#f-family').value];
+  $('#count').textContent = `${list.length.toLocaleString('en-GB')} of ${S.jobs.length.toLocaleString('en-GB')} openings`
+    + (fam ? ` in ${fam.name}` : '') + (S.employer ? ` at ${S.employer}` : '');
   $('#clear-employer').hidden = !S.employer;
-  if (!list.length) ul.append(el('li', { class: 'empty muted' }, 'No openings match these filters.'));
+  showActive($('#toggle-filters'), countActive(Object.fromEntries(FILTER_IDS.map((id) => [id, $('#' + id).value])), {}, ['f-q']));
+  if (!list.length) ul.append(emptyState());
   shown.clear();
   list.slice(0, S.shown).forEach((j) => { shown.set(ctx.normalise(j).id, j); ul.append(jobCard(j)); });
   split.sync([...shown.keys()]);
@@ -453,6 +478,7 @@ function bind() {
   $('#clear-employer').addEventListener('click', () => { S.employer = null; renderJobs(); });
   $('#reset').addEventListener('click', () => { S.employer = null; for (const id of FILTER_IDS) { const e = $('#' + id); if (e.type === 'checkbox') e.checked = false; else e.value = ''; } onFilter(); });
   $('#export').addEventListener('click', exportCsv);
+  bindFilterToggle($('#toggle-filters'), $('#filters'));
   $('#more').addEventListener('click', () => { S.shown += PAGE; renderJobs(); });
   ctx.onTracker(async () => { await refreshMeaning(); renderJobs(); });
   ctx.onProfile(async (info) => {
@@ -475,6 +501,8 @@ async function load() {
   S.newest = S.jobs.reduce((m, j) => (j.first_seen > m ? j.first_seen : m), '');
   tax.families.forEach((f) => { S.fam[f.id] = f; });
   tax.clusters.forEach((c) => { S.cl[c.id] = c; });
+  $('#fam-all').textContent = `All ${tax.families.length} role families`;
+  $('#tax-counts').textContent = `${tax.clusters.length} skill groups and ${tax.families.length} role families`;
   rescore();
   await refreshMeaning();
   if (!live()) return;

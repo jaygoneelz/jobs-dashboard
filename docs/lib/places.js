@@ -46,3 +46,13 @@ export function placesList(j, safeUrl) {
   d.append(s, ul);
   return d;
 }
+
+// "City, Country" with the country named once, whatever the careers site already put in the city field.
+export function placeLabel(city, country) {
+  const parts = String(city || '').split(',').map((s) => s.trim()).filter((s, i, a) => s && s !== a[i - 1]);
+  if (!country) return parts.join(', ');
+  const lc = country.toLowerCase();
+  if (parts.length > 1 && parts[0].toLowerCase() === lc) parts.push(parts.shift());
+  const has = parts.some((p) => new RegExp(`\\b${lc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(p));
+  return (has ? parts : [...parts, country]).join(', ');
+}

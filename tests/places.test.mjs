@@ -27,3 +27,17 @@ test('apply goes to the advert for the chosen place', () => {
 test('city counts include every place of a merged role', () => {
   assert.deepEqual([...cityCounts([one, many])].sort(), [['Bristol', 1], ['Leeds', 2], ['London', 1]]);
 });
+
+test('placeLabel names the country once', async () => {
+  const { placeLabel } = await import('../docs/lib/places.js');
+  assert.equal(placeLabel('Amsterdam, Netherlands', 'Netherlands'), 'Amsterdam, Netherlands');
+  assert.equal(placeLabel('Gibraltar', 'Gibraltar'), 'Gibraltar');
+  assert.equal(placeLabel('Germany (Remote)', 'Germany'), 'Germany (Remote)');
+  assert.equal(placeLabel('Republic of Ireland (Remote)', 'Ireland'), 'Republic of Ireland (Remote)');
+  assert.equal(placeLabel('Finland, Helsinki', 'Finland'), 'Helsinki, Finland');
+  assert.equal(placeLabel('Berlin, Berlin, Germany', 'Germany'), 'Berlin, Germany');
+  assert.equal(placeLabel('Cork', 'Ireland'), 'Cork, Ireland');
+  assert.equal(placeLabel('', 'Denmark'), 'Denmark');
+  assert.equal(placeLabel('Copenhagen', ''), 'Copenhagen');
+  assert.equal(placeLabel('Eindhoven', 'Netherlands'), 'Eindhoven, Netherlands');
+});

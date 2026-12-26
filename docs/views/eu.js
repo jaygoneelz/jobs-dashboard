@@ -1,4 +1,5 @@
 import { makeJobBoard, badge, safeUrl, fmtDate } from './jobboard.js';
+import { placeLabel } from '../lib/places.js';
 
 const SPONSOR_RE = /recognised sponsor|^[1-9]\d* Irish permits/;
 const DK_CA = 'Collective Agreement Scheme (needs SIRI-certified employer + collective agreement)';
@@ -123,7 +124,7 @@ export default makeJobBoard({
     return true;
   },
   hayExtra: (j) => [j.Country],
-  orgLine: (j) => `${j.Employer} · ${[j.City, j.Country].filter(Boolean).join(', ')}`,
+  orgLine: (j) => `${j.Employer} · ${placeLabel(j.City, j.Country)}`,
   salary: (j) => j.Salary,
   badges(j) {
     const out = [];
