@@ -1,8 +1,8 @@
 {
- "updated_at": "2026-12-25T12:57+00:00",
- "roles": 299,
- "out_of_scope_skipped": 390,
- "new_today": 0,
+ "updated_at": "2026-12-26T12:18+00:00",
+ "roles": 300,
+ "out_of_scope_skipped": 391,
+ "new_today": 1,
  "closed_since_last_run": 0,
  "boards_ok": 102,
  "boards_failed": [
@@ -29,7 +29,7 @@
   "Netherlands": 54,
   "Ireland": 17,
   "Finland": 10,
-  "Gibraltar": 19,
+  "Gibraltar": 20,
   "Denmark": 25
  }
 }

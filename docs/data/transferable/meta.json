@@ -1,13 +1,14 @@
 {
- "updated": "2026-12-25T12:42+00:00",
- "roles": 1784,
+ "updated": "2026-12-26T12:03+00:00",
+ "roles": 1781,
  "sponsor_roles": 578,
  "boards": {
   "total": 357,
-  "ok": 352,
+  "ok": 351,
   "failed": [
    "Chief AI Ltd",
    "Finster AI, UK",
+   "Garrison Technology Ltd",
    "Momentum Data Ltd",
    "Square Enix Ltd",
    "WellFish Tech Ltd"
@@ -17,13 +18,13 @@
   {
    "name": "Reed",
    "status": "ok",
-   "roles": 3097,
+   "roles": 3098,
    "calls": 68
   },
   {
    "name": "NHS Jobs",
    "status": "ok",
-   "roles": 210,
+   "roles": 213,
    "calls": 133
   },
   {
